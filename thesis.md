@@ -267,18 +267,19 @@ long-horizon tasks is only possible on RoboCasa.
   Internal diagnostics (180 decisions on identical states) show the
   world-model-on path runs correctly — expected shapes, no attention
   masks, the forecast in the same range as a real next frame (cosine
-  0.88) and contributing ~29% of the merged observation tokens — but the
-  action head barely reacts to it: replacing the forecast with the real
-  next frame, zeros, noise or another episode's forecast changes the
-  16-step action chunk by 0.06–0.29% (relative L2), against 133% between
-  consecutive decisions. A positive control shows the measurement can
-  detect an effect — swapping the whole image input changes the action by
-  up to 46% (90th percentile 20–36%), mostly early in the episode — but
-  replacing the *current* frame's tokens at the same input the forecast
-  uses barely matters either (zeros: 0.24%, another episode's frame:
-  0.02%). The action head ignores the visual tokens it receives directly,
-  forecast and current frame alike; vision reaches the action through the
-  VLM features.
+  0.88) and contributing ~29% of the merged observation tokens. *Corrected
+  2026-12-01:* the earlier figures (0.06–0.29%, against 133% between
+  consecutive decisions) were taken over 138 output dimensions, 109 of which
+  are unused padding holding the initial noise. On the 12 executed steps ×
+  29 used dimensions, replacing the forecast changes the action by a median
+  of 0.11–0.14% (oracle, zeros, noise, another episode's forecast; own
+  forecast vs placeholder 0.14%), but by tens of percent in single decisions
+  (maximum 5.9–48%); consecutive decisions differ by a median of 1.0%. The
+  whole-image swap changes it by a mean of 11–20%, and replacing the current
+  frame's tokens at the forecast's input by zeros by a mean of 1.8% (median
+  0.7%). So the head reacts little to this input in the typical decision;
+  that the rare large changes do not matter is not shown — Experiment 7
+  finds that a real current or previous frame in this slot costs 18–20 pp.
 
 ![Experiment 1. Closed-loop success after replacing or removing the forecast, with Wilson 95% intervals. Grey: the deployed policy on the same episodes.](figures/fig_exp1_ablation.png)
 
@@ -290,9 +291,13 @@ long-horizon tasks is only possible on RoboCasa.
 - **mimic-video:** the oracle's action is ~5–9× closer to the policy's own
   action than a zero-action guess; with Experiment 1, this suggests the
   model's own forecast is already close to correct.
-- **LDA-1B:** oracle and forecast actions are both worse than a zero-action
-  baseline (0.90 vs 0.75 L1), and far from each other: the content of the
-  fed-in future changes this pathway's output.
+- **LDA-1B: withdrawn 2026-12-01.** The reported 0.90 vs 0.75 L1 (oracle and
+  forecast actions against a zero-action baseline, "far from each other")
+  averages over all 138 output dimensions, 109 of them padding noise drawn
+  anew for every call: two independent draws differ by 1.13 on average and one
+  draw from zero by 0.80, which gives 0.89 and 0.63 for the padding alone.
+  The numbers are not a measurement of the policy and have to be recomputed
+  on the used dimensions (the figure shows them too).
 
 ![Experiment 2. Change of the action when the model is given the real future, next to a reference size for each model (live probes; actions are compared at identical states, never to dataset actions).](figures/fig_exp2_oracle.png)
 
