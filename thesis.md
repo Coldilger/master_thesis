@@ -418,8 +418,10 @@ p = 0.0012), t+4 49 (-8.7 pp, p = 0.060), t+16 (oracle) 52 (-6.7 pp
 [-14.0, +0.7], p = 0.12), t+48 52 (-6.7 pp, p = 0.13), t+96 57 (-3.3 pp,
 p = 0.59). Unlike F1-VLA, the slot's content can matter for this mode: a real
 past or current frame in place of the forecast costs ~20 pp. The true future
-does not help. Open: whether the loss comes from the "no change" content or
-from feeding an encoded image instead of forecast tokens.
+does not help. Feeding an encoded frame instead of forecast tokens is not the
+cause (same actions to 9e-6 on 180 decisions) and the arm's path is not
+shorter, so why a no-change frame costs success is open; a closed-loop test
+that executes only the hand or only the arm part is running.
 mimic-video: pending.
 
 ### 6.3 Experiment 8 — Instruction–foresight conflict
