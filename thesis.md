@@ -372,7 +372,7 @@ of the action's size); only the other-scene forecast exceeds that floor,
 by 15%. F1-VLA's action expert reads the forecast positions but not
 their content.
 
-*LDA-1B (running, 2026-11-28, `LDA-1B/eval/robocasa/experiment6_7_swap`).*
+*LDA-1B (2026-11-30, `LDA-1B/eval/robocasa/experiment6_7_swap`).*
 The deployed policy never reads a forecast, so the replacement runs in the
 world-model-on mode of Experiments 1 and 8, where the inverse-dynamics task
 acts on `video_gen()`'s latent forecast of the frame 16 steps ahead. Same
@@ -382,6 +382,12 @@ of another scene of the set, the forecast of another trained task
 in the same scene, each paired with a control that feeds back the own
 forecast. Future donors are simulated in a second environment put into the
 main one's exact state (checked to be bit-identical over 96 steps).
+Result (150 pairs, control 62/150): another scene's forecast 56 (-4.0 pp
+[-10.7, +2.7], p = 0.36), another task's forecast 57 (-3.3 pp [-10.7, +4.0],
+p = 0.49), the other instruction's forecast (Experiment 8) 62 (+0.0 pp
+[-8.7, +8.7]). No significant effect; losses up to ~11 pp are not excluded.
+In a single decision these donors change the action about twice as much as
+resampling the own forecast.
 mimic-video: pending.
 
 ### 6.2 Experiment 7 — Horizon-shifted foresight
@@ -401,10 +407,19 @@ rerun builds a fresh copy for every look ahead and matches the main
 environment exactly at all 32,400 such decisions. The first runs gave the
 same result.
 
-*LDA-1B (running, 2026-11-28, same runs as 6.1).* Own forecast 1–2
+*LDA-1B (2026-11-30, same runs as 6.1).* Own forecast 1–2
 decisions (12–24 steps) earlier or later; the real frame 12 steps before,
 now, and 4, 16 (the trained horizon, an oracle), 48 and 96 steps ahead,
 encoded by the action head's own DINOv3 as in Experiment 2.
+Own forecasts 2 / 1 decisions earlier and 1 / 2 later: 66 / 57 / 56 / 59 of
+150 (control 62; +2.7 to -4.0 pp, p >= 0.42). Real frames: t-12 32 (-20.0 pp
+[-29.3, -10.7], Holm p = 0.00095), t 35 (-18.0 pp [-26.0, -10.0], Holm
+p = 0.0012), t+4 49 (-8.7 pp, p = 0.060), t+16 (oracle) 52 (-6.7 pp
+[-14.0, +0.7], p = 0.12), t+48 52 (-6.7 pp, p = 0.13), t+96 57 (-3.3 pp,
+p = 0.59). Unlike F1-VLA, the slot's content can matter for this mode: a real
+past or current frame in place of the forecast costs ~20 pp. The true future
+does not help. Open: whether the loss comes from the "no change" content or
+from feeding an encoded image instead of forecast tokens.
 mimic-video: pending.
 
 ### 6.3 Experiment 8 — Instruction–foresight conflict
