@@ -296,8 +296,15 @@ long-horizon tasks is only possible on RoboCasa.
   averages over all 138 output dimensions, 109 of them padding noise drawn
   anew for every call: two independent draws differ by 1.13 on average and one
   draw from zero by 0.80, which gives 0.89 and 0.63 for the padding alone.
-  The numbers are not a measurement of the policy and have to be recomputed
-  on the used dimensions (the figure shows them too).
+  They are not a measurement of the policy. *Recomputed on the executed 12 x 29
+  dimensions with matched noise (150 scenes, 8850 decisions, 2026-12-01):* the
+  real frame 16 steps ahead changes the action by 0.29% (95% CI 0.25–0.33) of
+  its norm, the model's own forecast by 0.22%, the current frame by 0.65%,
+  another episode's future by 0.50%, and another action noise draw by 1.58%
+  (medians 0.13–0.15%, policy2 0.90%). In a typical decision the content of the
+  slot does not matter more than noise; the tail is larger (up to 47–113%).
+  (The figure still shows the withdrawn numbers and has to be redrawn when all
+  three models are done.)
 
 ![Experiment 2. Change of the action when the model is given the real future, next to a reference size for each model (live probes; actions are compared at identical states, never to dataset actions).](figures/fig_exp2_oracle.png)
 
