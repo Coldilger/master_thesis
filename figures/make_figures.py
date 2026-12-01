@@ -78,36 +78,49 @@ def exp1():
 
 
 # ---------------------------------------------------------------- Experiment 2
-# Live oracle probes (actions compared at identical live states, never to
-# dataset actions): F1-VLA eval/bridge/experiment2_oracle/ORACLE_EXPERIMENT.md
-# (job 631445), mimic-video .../ORACLE_EXPERIMENT.md (job 634004, stop=1),
-# LDA-1B eval/robocasa/internals/README.md (180 decisions).
+# Same protocol for the three models (same observation, same action noise, only
+# the forecast replaced): experiment2_oracle/README.md and
+# exp2_oracle_summary.json of each repository. (label, mean, CI low, CI high,
+# median), all in % of the norm of the reference action.
 def exp2():
-    fig, axes = plt.subplots(1, 3, figsize=(12, 3.6))
     panels = [
-        (axes[0], "F1-VLA", C["f1"], [("oracle vs.\nown action", 0.02021), ("size of the\naction itself", 0.11030)], "action L1"),
-        (axes[1], "mimic-video (k=1)", C["mimic"], [("oracle vs.\nown action", 0.03080), ("zero action vs.\nown action", 0.28982)], "action L1"),
+        ("F1-VLA: change vs. own-forecast action", C["f1"], [
+            ("other action noise", 79.0, 76.5, 81.4, 76.4),
+            ("own forecast, other seed", 0.26, 0.24, 0.29, 0.19),
+            ("real future (+3)", 0.26, 0.24, 0.28, 0.19),
+            ("current frame", 0.26, 0.24, 0.29, 0.19),
+            ("other episode's frame", 0.26, 0.24, 0.28, 0.19)]),
+        ("mimic-video: change vs. own-forecast action", C["mimic"], [
+            ("other decoder noise", 26.1, 25.2, 27.0, 25.2),
+            ("own forecast, other seed", 8.4, 7.6, 9.3, 4.3),
+            ("real future (56 frames)", 10.4, 9.4, 11.7, 5.6),
+            ("current frame repeated", 26.4, 24.8, 28.0, 17.2),
+            ("other episode's future", 13.7, 12.3, 15.2, 6.0)]),
+        ("LDA-1B: change vs. deployed action (no forecast)", C["lda"], [
+            ("other action noise", 1.58, 1.47, 1.71, 0.90),
+            ("own forecast", 0.22, 0.20, 0.25, 0.14),
+            ("real future (+16)", 0.29, 0.25, 0.33, 0.13),
+            ("current frame", 0.65, 0.58, 0.72, 0.13),
+            ("other episode's frame", 0.50, 0.41, 0.61, 0.15)]),
     ]
-    for ax, title, col, rows, yl in panels:
-        ax.bar([0, 1], [r[1] for r in rows], color=[col, C["base"]], width=0.6)
-        for i, r in enumerate(rows):
-            ax.text(i, r[1], f"{r[1]:.3f}", ha="center", va="bottom", fontsize=9)
-        ax.set_xticks([0, 1], [r[0] for r in rows])
-        ax.set_ylabel(yl)
+    fig, axes = plt.subplots(3, 1, figsize=(8.4, 8.6), sharex=True)
+    for ax, (title, col, rows) in zip(axes, panels):
+        for i, (label, m, lo, hi, med) in enumerate(rows):
+            c = C["base"] if i == 0 else col
+            if lo is not None and hi > lo:
+                ax.plot([lo, hi], [i, i], color=c, lw=2, solid_capstyle="round", zorder=2)
+            ax.plot(m, i, "o", ms=8, color=c, mec="white", mew=1.2, zorder=3)
+            ax.plot(med, i, "o", ms=7, mfc="white", mec=c, mew=1.4, zorder=3 if med != m else 2)
+            ax.text(250, i, f"{m:g}%", va="center", ha="right", fontsize=9, color=C["ink"])
+        ax.set_yticks(range(5), [r[0] for r in rows])
+        ax.set_ylim(4.6, -0.6)
+        ax.set_xscale("log")
+        ax.set_xlim(0.08, 300)
+        ax.xaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f"{v:g}%"))
         ax.set_title(title)
-        ax.grid(axis="x", visible=False)
-    ax = axes[2]
-    rows = [("real next\nframe", 0.29), ("zeros", 0.06), ("noise", 0.11), ("other\nepisode", 0.12), ("consecutive\ndecisions", 133.0)]
-    ax.bar(range(5), [r[1] for r in rows], color=[C["lda"]] * 4 + [C["base"]], width=0.65)
-    for i, r in enumerate(rows):
-        ax.text(i, r[1] * 1.15, f"{r[1]:g}%", ha="center", va="bottom", fontsize=9)
-    ax.set_yscale("log")
-    ax.set_ylim(0.02, 600)
-    ax.set_xticks(range(5), [r[0] for r in rows], fontsize=8.5)
-    ax.set_ylabel("change of the action chunk, % (log)")
-    ax.set_title("LDA-1B: forecast slot replaced by …")
-    ax.grid(axis="x", visible=False)
-    fig.suptitle("Experiment 2 — give the model the real future: how far does the action move?", x=0.01, ha="left", fontweight="bold")
+        ax.grid(axis="y", visible=False)
+    axes[2].set_xlabel("change of the action, % of its norm (log scale)\nfilled dot and number = mean, line = 95% CI, open dot = median")
+    fig.suptitle("Experiment 2 \u2014 replace the forecast: how far does the action move?", x=0.01, ha="left", fontweight="bold")
     fig.tight_layout()
     save(fig, "fig_exp2_oracle.png")
 

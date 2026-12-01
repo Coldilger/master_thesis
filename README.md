@@ -77,9 +77,10 @@ replacement, LDA-1B is unaffected. Thesis §5.1 ·
 
 ![Experiment 2](figures/fig_exp2_oracle.png)
 
-Given the real next frame, each model's action stays close to what it did
-with its own forecast. Live probes on single tasks; this section of the
-thesis (§5.2) is the oldest and is marked for re-checking. Offline
+In a typical decision the content of the forecast does not change F1-VLA's or
+LDA-1B's action (the real future moves it no more than other replacements);
+mimic-video's action does react to the content of its future tokens. Recomputed
+2026-12-01 (matched observation and noise, all episodes). Offline
 comparisons with dataset actions are not used anywhere. ·
 [F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment2_oracle/ORACLE_EXPERIMENT.md) ·
 [mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment2_oracle/ORACLE_EXPERIMENT.md) ·

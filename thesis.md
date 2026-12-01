@@ -293,9 +293,16 @@ long-horizon tasks is only possible on RoboCasa.
   paired differences within ±0.03 pp); another action start noise changes it by
   79%. In a typical decision the content of the forecast positions does not
   change the action (tail up to 44%).
-- **mimic-video:** the oracle's action is ~5–9× closer to the policy's own
-  action than a zero-action guess; with Experiment 1, this suggests the
-  model's own forecast is already close to correct.
+- **mimic-video** *(recomputed 2026-12-01 with matched observation, state and
+  seeds, 96 episodes, 1440 decisions)*: the real future changes the action by
+  10.4% of its norm (95% CI 9.4–11.7), against 8.4% for another sample of the
+  model's own forecast, 13.7% for another episode's future, 26.4% for the
+  current frame repeated (43.1% where all 56 real future frames exist) and
+  26.1% for another decoder noise. Paired, oracle − own resample is +2.0 pp
+  [+1.2, +3.0] (the oracle context is built differently from the sampler's,
+  and that difference was not measured separately) and oracle − static −16.0
+  pp [−17.3, −14.7]: here the content of the future tokens does move the
+  action, but these tokens also carry what the model saw.
 - **LDA-1B: withdrawn 2026-12-01.** The reported 0.90 vs 0.75 L1 (oracle and
   forecast actions against a zero-action baseline, "far from each other")
   averages over all 138 output dimensions, 109 of them padding noise drawn
@@ -308,12 +315,10 @@ long-horizon tasks is only possible on RoboCasa.
   another episode's future by 0.50%, and another action noise draw by 1.58%
   (medians 0.13–0.15%, policy2 0.90%). In a typical decision the content of the
   slot does not matter more than noise; the tail is larger (up to 47–113%).
-  (The figure still shows the withdrawn numbers and has to be redrawn when all
-  three models are done.)
 
-![Experiment 2. Change of the action when the model is given the real future, next to a reference size for each model (live probes; actions are compared at identical states, never to dataset actions).](figures/fig_exp2_oracle.png)
+![Experiment 2. Change of the action when the model is given the real future, next to a reference size for each model (actions compared at identical states, never to dataset actions).](figures/fig_exp2_oracle.png)
 
-*Figure: Experiment 2. Change of the action when the model is given the real future, next to a reference size for each model (live probes; actions are compared at identical states, never to dataset actions).*
+*Figure: Experiment 2. Change of the action when the forecast is replaced (filled dot and number: mean; open dot: median; line: 95% CI). Same observation and action noise; log scale. The size is relative to each model's own action representation, so panels are not compared with each other. LDA-1B is measured against its deployed mode without a forecast.*
 
 ### 5.3 Experiment 3 — Cost per decision
 F1-VLA 215.7 ms median per control step; mimic-video 1060 ms per decision
