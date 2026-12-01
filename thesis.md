@@ -286,8 +286,13 @@ long-horizon tasks is only possible on RoboCasa.
 *Figure: Experiment 1. Closed-loop success after replacing or removing the forecast, with Wilson 95% intervals. Grey: the deployed policy on the same episodes.*
 
 ### 5.2 Experiment 2 — Oracle injection
-- **F1-VLA:** the oracle's action is close to the real policy's own
-  action — consistent with content mattering little.
+- **F1-VLA** *(recomputed 2026-12-01 with matched observation and noise, 288
+  episodes, 5400 decisions)*: the real frame 3 steps ahead changes the action
+  by 0.3% of its norm, exactly like another sample of the model's own forecast,
+  the current frame or another episode's frame (0.3% each, medians 0.2%;
+  paired differences within ±0.03 pp); another action start noise changes it by
+  79%. In a typical decision the content of the forecast positions does not
+  change the action (tail up to 44%).
 - **mimic-video:** the oracle's action is ~5–9× closer to the policy's own
   action than a zero-action guess; with Experiment 1, this suggests the
   model's own forecast is already close to correct.
