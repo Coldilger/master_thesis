@@ -522,9 +522,10 @@ The spliced action lands on the unspliced one of the future tokens' prompt
 (median distance d(AB, BB) = 0.008 and d(BA, AA) = 0.008 against
 d(BB, AA) = 0.118 and a seed noise floor of 0.032), and the reverse splice
 runs the task as well as the deployed policy. This agrees with
-Experiment 1's finding that the decoder puts 14% of its attention on the
-observed-frame tokens and changes its action by only 5% when they are
-dropped. The same caveat as in Experiment 1 applies: at the
+Experiment 1's finding that the decoder puts 12-14% of its attention on the
+observed-frame tokens (12.3% on 1440 decisions of simulator rollouts, 14% on
+16 real Bridge clips; a uniform reader would put 12.5% there) and changes its
+action by only 5% when they are dropped. The same caveat as in Experiment 1 applies: at the
 deployed operating point the future tokens are also the decoder's main view
 of the scene, so the experiment shows that the instruction reaches the
 action through the future part of the context, not that a predicted future
