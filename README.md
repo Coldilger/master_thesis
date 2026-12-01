@@ -78,13 +78,13 @@ replacement, LDA-1B is unaffected. Thesis §5.1 ·
 ![Experiment 2](figures/fig_exp2_oracle.png)
 
 In a typical decision the content of the forecast does not change F1-VLA's or
-LDA-1B's action (the real future moves it no more than other replacements);
+LDA-1B's action (medians 0.1–0.2% for every replacement, below another action noise draw);
 mimic-video's action does react to the content of its future tokens. Recomputed
 2026-12-01 (matched observation and noise, all episodes). Offline
 comparisons with dataset actions are not used anywhere. ·
-[F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment2_oracle/ORACLE_EXPERIMENT.md) ·
-[mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment2_oracle/ORACLE_EXPERIMENT.md) ·
-[LDA-1B](https://github.com/Coldilger/LDA-1B/blob/bridge-finetune/eval/robocasa/internals/README.md)
+[F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment2_oracle/README.md) ·
+[mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment2_oracle/README.md) ·
+[LDA-1B](https://github.com/Coldilger/LDA-1B/blob/bridge-finetune/eval/robocasa/experiment2_oracle/README.md)
 
 ### Experiment 3 — Cost of one decision
 
