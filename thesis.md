@@ -425,8 +425,12 @@ p = 0.59). Unlike F1-VLA, the slot's content can matter for this mode: a real
 past or current frame in place of the forecast costs ~20 pp. The true future
 does not help. Feeding an encoded frame instead of forecast tokens is not the
 cause (same actions to 9e-6 on 180 decisions) and the arm's path is not
-shorter, so why a no-change frame costs success is open; a closed-loop test
-that executes only the hand or only the arm part is running.
+shorter, so the reason was tested in closed loop by executing the `real:0` action only
+in some dimensions (150 scenes each): hand dims only 59/150 (-2.0 pp vs control
+[-6.7, +3.3], p = 0.61), arm + waist dims only 30/150 (-21.3 pp [-30.0, -13.3],
+Holm p = 1.3e-05; vs the full real-frame action -3.3 pp, p = 0.18). The loss sits
+in the arm + waist part, although the hand carries 98% of the action distance.
+Why the arm/waist command is worse is not shown.
 mimic-video: pending.
 
 ### 6.3 Experiment 8 — Instruction–foresight conflict
