@@ -410,7 +410,18 @@ p = 0.49), the other instruction's forecast (Experiment 8) 62 (+0.0 pp
 [-8.7, +8.7]). No significant effect; losses up to ~11 pp are not excluded.
 In a single decision these donors change the action about twice as much as
 resampling the own forecast.
-mimic-video: pending.
+
+*mimic-video (2026-12-02, `mimic-video/eval/bridge/experiment6_7_swap`).*
+Only the 16,800 future tokens of the decoder's context are replaced; the
+observed tokens, state, instruction and decoder seed stay the decision's own.
+Donors use the same start noise, so they differ by content. 4 tasks × 24
+episodes, paired with a control that feeds back the own tokens (46/96, the
+same outcome as the deployed policy in every episode). Another episode of the
+same task: 18/96 (−29.2 pp [−38.5, −19.8], Holm p = 7e-07); another task on the
+same table: 8/72 against 25/72 (−23.6 pp, Holm p = 4e-04); the other scene:
+0/96 (−47.9 pp). Unlike F1-VLA and LDA-1B, every wrong forecast breaks the
+policy. The donors' tokens also carry what the donor saw, so this alone does
+not separate forecast from perception (6.2 has the cleaner pair).
 
 ### 6.2 Experiment 7 — Horizon-shifted foresight
 Inject futures predicted for earlier or later horizons than the action
@@ -448,7 +459,18 @@ in some dimensions (150 scenes each): hand dims only 59/150 (-2.0 pp vs control
 Holm p = 1.3e-05; vs the full real-frame action -3.3 pp, p = 0.18). The loss sits
 in the arm + waist part, although the hand carries 98% of the action distance.
 Why the arm/waist command is worse is not shown.
-mimic-video: pending.
+
+*mimic-video (2026-12-02, same runs as 6.1).* Own future tokens from 2 / 1
+decisions earlier and 1 / 2 later (5 steps per decision): 1 / 13 / 13 / 0 of 96
+(control 46; −34 to −48 pp, all Holm p ≤ 4e-07). Future tokens built from real
+video with the training construction: the current frame repeated (no motion)
+1/96 (−46.9 pp), the true next 56 frames 44/96 (−2.1 pp [−10.4, +6.2],
+p = 0.82). The last pair has the same construction and the same observed
+tokens and differs only in the motion of the future, so the decoder reads
+the motion in the future tokens, and it has to match the episode's actual next
+moments: one decision off costs about a third of the successes. The real
+future does not do better than the model's own forecast. (A still video is
+unusual input; seed 0 only.)
 
 ### 6.3 Experiment 8 — Instruction–foresight conflict
 Keep the observation, change the instruction, compare futures and actions;
