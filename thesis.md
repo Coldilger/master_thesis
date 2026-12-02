@@ -202,9 +202,27 @@ zero. *Older runs predate this rule; their baselines will be re-run.*
 
 ### 4.5 Reporting by task type (shared rule)
 Results are reported per task and per task type, not only as an average.
-SimplerEnv-Bridge offers only four short pick-and-place tasks (stacking is
-the most contact-heavy), so a full split into reaching, contact-heavy and
-long-horizon tasks is only possible on RoboCasa.
+Task types are defined by what success requires:
+- **reaching:** bringing the hand to a target is enough; no object is
+  moved;
+- **contact-rich:** besides grasping and releasing an object, success needs
+  sustained contact or force on it (pushing, closing a door or drawer,
+  inserting);
+- **long-horizon:** two or more subgoals in sequence, each of which is
+  checked.
+
+By these definitions the four SimplerEnv-Bridge tasks are one type: short,
+single-stage pick-and-place. Stacking needs a more precise placement but no
+contact beyond the grasp, and Eggplant has more steps (120 instead of 60)
+because of its other scene, not more subgoals. For F1-VLA and mimic-video
+results are therefore split by task, not by type. On RoboCasa-GR1 the 24
+tasks the LDA-1B checkpoint was trained on fall into two groups: 18 are
+single-stage pick-and-place, and 6 are "place it and close the door or
+drawer". The 6 are long-horizon and contact-rich at the same time, so the two
+properties cannot be separated there. Tasks that are only "close the door"
+exist in RoboCasa but are not among the trained ones, and no benchmark used
+here has a reaching task. The comparison by type is thus one contrast, for
+LDA-1B only: short single-stage pick-and-place against place-and-close.
 
 ---
 
