@@ -26,26 +26,28 @@ tokens vs. future-frame tokens, each computed under A or B.
 
 ## Results
 
-Single decisions, share of the way towards the forecast's goal (mirrored B,
-range over the four tasks, 95% bootstrap CIs within): F1-VLA 0.009–0.013
-[0.004, 0.021]; mimic-video 0.86–0.93 [0.83, 0.94].
+Mirrored B; closed loop scores task A over 96 episodes (Wilson 95% CI), with
+the paired difference against the control (bootstrap 95% CI, exact McNemar).
 
-Closed loop, task A completed (Wilson 95% CI); paired difference against the
-control (bootstrap 95% CI, exact McNemar):
-
-| cell | F1-VLA | vs control | mimic-video | vs control |
-|---|---|---|---|---|
-| A + forecast of A (control) | 41/96 [33, 53]% | — | 46/96 [38, 58]% | — |
-| A + forecast of B | 42/96 [34, 54]% | +1.0 pp [−7.3, +9.4], p = 1.0 | 0/96 [0, 4]% | −47.9 pp [−56.2, −39.6], p < 1e-13 |
-| B + forecast of A | 0/96 [0, 4]% | −42.7 pp [−52.1, −33.3], p < 1e-11 | 48/96 [40, 60]% | +2.1 pp [−3.1, +7.3], p = 0.73 |
-| B + forecast of B | 0/96 [0, 4]% | −42.7 pp [−52.1, −33.3], p < 1e-11 | 0/96 [0, 4]% | −47.9 pp [−56.2, −39.6], p < 1e-13 |
-
-Under B the robot goes for B's object: F1-VLA moves the other object in
-40/96 [32, 52]% episodes in both B rows; mimic-video in 20/96 [14, 30]%
-(A + forecast of B) and 18/96 [12, 28]% (B + forecast of B), and never in the
-two rows with the forecast of A.
-On Carrot and Eggplant B's "object" is the plate or the basket, which the
-robot almost never moves, so these counts come from Spoon and Stack.
+- **F1-VLA**
+  - single decisions: the action moves 0.009–0.013 of the way towards the
+    forecast's goal (95% CIs within [0.004, 0.021]);
+  - control (A + forecast of A): 41/96 [33, 53]%;
+  - A + forecast of B: 42/96 [34, 54]%, +1.0 pp [−7.3, +9.4], p = 1.0;
+  - B + forecast of A and B + forecast of B: 0/96 [0, 4]% each, −42.7 pp
+    [−52.1, −33.3], p < 1e-11; the robot moves B's object in 40/96
+    [32, 52]% in both.
+- **mimic-video**
+  - single decisions: 0.86–0.93 of the way towards the future tokens' goal
+    (95% CIs within [0.83, 0.94]);
+  - control (A + future of A): 46/96 [38, 58]%;
+  - A + future of B: 0/96 [0, 4]%, −47.9 pp [−56.2, −39.6], p < 1e-13;
+    moves B's object in 20/96 [14, 30]%;
+  - B + future of A: 48/96 [40, 60]%, +2.1 pp [−3.1, +7.3], p = 0.73;
+  - B + future of B: 0/96 [0, 4]%, −47.9 pp [−56.2, −39.6], p < 1e-13;
+    moves B's object in 18/96 [12, 28]%.
+- B's object is moved only on Spoon and Stack: on Carrot and Eggplant it is
+  the plate or the basket, which the robot almost never moves.
 
 LDA-1B: in progress (B names a vegetable that is present in every scene).
 
