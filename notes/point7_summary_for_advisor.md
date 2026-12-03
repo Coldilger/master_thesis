@@ -13,10 +13,7 @@ the first).
 ## What was done (same design for all three models)
 
 1. Take one observation and two instructions: A (the scene's real task) and
-   B (a competing goal in the same scene). For F1-VLA and mimic-video, B is
-   the *mirrored* instruction: the two objects swapped, e.g. "stack the
-   yellow block on the green block". For LDA-1B, B is "...the can..."
-   instead of "...the cup..." or just "close the drawer".
+   B (a competing goal in the same scene); the exact pairs are listed below.
 2. Run the model under A and under B with the same random seeds. This gives
    two forecasts and two actions.
 3. Build the 2 × 2 table: {instruction the action part reads directly} ×
@@ -29,6 +26,46 @@ the first).
    - **in closed loop:** the robot is driven by one cell for whole
      episodes, scored on task A. The simulator also reports which object
      was moved.
+
+### Instructions A and B
+
+**F1-VLA and mimic-video (SimplerEnv-Bridge, four tasks).** The mirrored
+instruction B swaps the two objects of A. It names the same objects as A,
+and it has the same number of tokens as A, so no token position shifts.
+
+| task | A (the scene's own instruction) | B (mirrored) |
+|---|---|---|
+| Carrot | "put carrot on plate" | "put plate on carrot" |
+| Spoon | "put the spoon on the towel" | "put the towel on the spoon" |
+| Stack | "stack the green block on the yellow block" | "stack the yellow block on the green block" |
+| Eggplant | "put eggplant into yellow basket" | "put yellow basket into eggplant" |
+
+- **Stack and Spoon** have a meaningful competing goal: the other cube or
+  the towel can be moved.
+- **Carrot and Eggplant:** B asks to move the plate or the basket, which
+  the robot almost never does. On these two tasks B mainly shows that A is
+  no longer carried out.
+- **Other-task alternatives at single decisions.** Each task's instruction
+  was also replaced by each of the other three tasks' instructions, e.g.
+  Stack with "put carrot on plate". Together with the mirrored ones this
+  gives 4 × 4 = 16 instruction pairs. The closed-loop runs use the
+  mirrored B only.
+
+**LDA-1B (RoboCasa GR1, task PnPCupToDrawerClose).** B keeps the
+environment's prefix and changes only the task words:
+
+| | instruction |
+|---|---|
+| A (the environment's own) | "unlocked_waist: pick up the cup, place it into the drawer and close the drawer" |
+| B1, "can" (other object; the wording of the sibling task PnPCanToDrawerClose) | "unlocked_waist: pick up the can, place it into the drawer and close the drawer" |
+| B2, "drawer" (a shorter, different goal in the same scene) | "unlocked_waist: close the drawer" |
+
+- **Single decisions** use both B1 and B2.
+- **Closed loop** uses B1 only.
+- **What the closed loop can and cannot show.** RoboCasa scores only task A
+  and does not report which object was moved. So the closed loop shows
+  whether A is carried out less often under B, not where the robot goes
+  instead. Whether a can is present in the cup scene was not checked.
 
 Where the instruction can reach the action:
 - **F1-VLA:** directly (language tokens in the understanding block) and
