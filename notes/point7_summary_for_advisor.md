@@ -27,8 +27,14 @@ tokens vs. future-frame tokens, each computed under A or B.
 | | F1-VLA | mimic-video |
 |---|---|---|
 | single decisions: share towards the forecast's goal | 0.01–0.02 | 0.79–0.93 |
-| closed loop, A + forecast of B | 42/96 (control 41/96) | 0/96 (control 46/96) |
-| closed loop, B + forecast of A | 0/96, goes for B's object | 48/96 |
+| closed loop, task A completed: A + forecast of A (control) | 41/96 | 46/96 |
+| A + forecast of B | 42/96 | 0/96 |
+| B + forecast of A | 0/96 | 48/96 |
+| B + forecast of B | 0/96 | 0/96 |
+
+Under B the robot goes for B's object: F1-VLA moves the other object in
+40/96 episodes in both B rows; mimic-video moves the other cube on Stack in
+16/24 (A + forecast of B) and 15/24 (B + forecast of B).
 
 LDA-1B: in progress (B names a vegetable that is present in every scene).
 
