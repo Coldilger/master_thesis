@@ -319,6 +319,22 @@ LDA-1B only: short single-stage pick-and-place against place-and-close.
   per-task effects (above ~15 pp) would be detected, and three tasks per
   type do not represent the type as a whole.
 
+*By task, SimplerEnv-Bridge (Section 4.5).* For F1-VLA and mimic-video every
+key condition of Experiments 1 and 6–11 was split into the four tasks
+(pairs: task × seed × episode, 72 per task for F1-VLA, 24 for mimic-video)
+and tested for a difference between tasks (exact permutation test on the
+discordant pairs). No effect differs significantly between tasks (F1-VLA:
+heterogeneity p ≥ 0.12 over 11 conditions; mimic-video: p ≥ 0.056,
+uncorrected, over 17). F1-VLA's zero costs most on Stack (29 → 10 of 72,
+−26.4 pp [−38.9, −13.9]) against −6.9 to −13.9 pp elsewhere (p = 0.24
+for the difference); all other F1-VLA conditions stay within ±8.3 pp of
+their reference on every task, except the action-only finetune (Carrot
++9.7, Stack −12.5 pp, p = 0.12). Every mimic-video condition that collapses
+the policy does so on all four tasks (0–1 of 24 each); a forecast taken from
+another Eggplant episode still succeeds on Eggplant (18/24 vs 21/24) while
+the same swap gives 0/24 on the other three tasks (p = 0.056). Tables:
+`eval/bridge/point10_by_task/` in both repositories.
+
 ![Experiment 1. Closed-loop success after replacing or removing the forecast, with Wilson 95% intervals. Grey: the deployed policy on the same episodes.](figures/fig_exp1_ablation.png)
 
 *Figure: Experiment 1. Closed-loop success after replacing or removing the forecast, with Wilson 95% intervals. Grey: the deployed policy on the same episodes.*
