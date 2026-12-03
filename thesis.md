@@ -299,6 +299,26 @@ LDA-1B only: short single-stage pick-and-place against place-and-close.
   that the rare large changes do not matter is not shown — Experiment 7
   finds that a real current or previous frame in this slot costs 18–20 pp.
 
+  *By task type (Section 4.5).* The same comparison on five more trained
+  tasks (50 paired scenes each), three of each type:
+
+  | task | type | no forecast | forecast on | paired diff [95% CI] | McNemar p (Holm) |
+  |---|---|---|---|---|---|
+  | Cup → drawer | place-and-close | 67/150 | 62/150 | −3.3 pp [−12.7, +6.0] | 0.58 (1.00) |
+  | Potato → microwave | place-and-close | 19/50 | 22/50 | +6.0 pp [−8.0, +22.0] | 0.61 (1.00) |
+  | Bottle → cabinet | place-and-close | 37/50 | 31/50 | −12.0 pp [−24.0, 0.0] | 0.11 (0.66) |
+  | Plate → bowl | pick-and-place | 26/50 | 25/50 | −2.0 pp [−20.0, +16.0] | 1.00 (1.00) |
+  | Tray → pot | pick-and-place | 19/50 | 21/50 | +4.0 pp [−10.0, +18.0] | 0.79 (1.00) |
+  | Cutting board → basket | pick-and-place | 30/50 | 27/50 | −6.0 pp [−26.0, +14.0] | 0.70 (1.00) |
+
+  Per type, weighting the three tasks equally: place-and-close −3.1 pp
+  [−10.2, +4.0] (250 pairs), pick-and-place −1.3 pp [−11.3, +8.7] (150
+  pairs); the difference between the types is −1.8 pp [−14.2, +10.4]. The
+  forecast has no measurable effect on any task or type, although the
+  tasks' base success differs (38–74%). With 50 pairs a task, only large
+  per-task effects (above ~15 pp) would be detected, and three tasks per
+  type do not represent the type as a whole.
+
 ![Experiment 1. Closed-loop success after replacing or removing the forecast, with Wilson 95% intervals. Grey: the deployed policy on the same episodes.](figures/fig_exp1_ablation.png)
 
 *Figure: Experiment 1. Closed-loop success after replacing or removing the forecast, with Wilson 95% intervals. Grey: the deployed policy on the same episodes.*
