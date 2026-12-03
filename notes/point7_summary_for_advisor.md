@@ -14,9 +14,11 @@ Cue-conflict design (Geirhos et al., 2019) via interchange interventions
 2. Run the model under A and under B with the same seeds. Then take
    {instruction read directly by the action part} × {instruction the forecast
    was made under}; the crossed cells are the swap.
-3. Measure at single decisions (how far the action moves towards the
-   forecast's goal: 0 = follows the text it reads, 1 = follows the
-   forecast) and in closed loop (whole episodes driven by one cell).
+3. Measure at single decisions and in closed loop (whole episodes driven by
+   one cell). At a single decision, the crossed cell's action is compared with
+   the two uncrossed ones by L2 distance over the action chunk; the measure is
+   its relative closeness to them, from 0 (same as all-A: follows the text it
+   reads) to 1 (same as all-B: follows the forecast), averaged over decisions.
 
 mimic-video has no direct text route to the action (the instruction is the
 video model's prompt), so its decoder context is split instead: observed-frame
