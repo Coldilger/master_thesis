@@ -33,8 +33,10 @@ tokens vs. future-frame tokens, each computed under A or B.
 | B + forecast of B | 0/96 | 0/96 |
 
 Under B the robot goes for B's object: F1-VLA moves the other object in
-40/96 episodes in both B rows; mimic-video moves the other cube on Stack in
-16/24 (A + forecast of B) and 15/24 (B + forecast of B).
+40/96 episodes in both B rows; mimic-video in 20/96 (A + forecast of B) and
+18/96 (B + forecast of B), and never in the two rows with the forecast of A.
+On Carrot and Eggplant B's "object" is the plate or the basket, which the
+robot almost never moves, so these counts come from Spoon and Stack.
 
 LDA-1B: in progress (B names a vegetable that is present in every scene).
 
