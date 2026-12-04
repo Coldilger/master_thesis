@@ -635,6 +635,18 @@ text A with the forecast of B succeeds exactly as often as the
 world-model-on policy (62/150, +0.0 pp [−8.7, +8.7]); text B costs about
 16 pp whichever forecast is used (36/150 with the forecast of A, 39/150
 with that of B; their difference −2.0 pp [−8.0, +4.0]).
+This test is weaker than for the other two models. The cup scene has no
+second goal LDA-1B can carry out: a can is never present, RoboCasa scores
+only task A, and a B naming objects that are present ("the vegetable";
+1–4 vegetables per scene) was not followed either (6-episode check under
+text B / forecast B: the cup moved in all 6 episodes, a vegetable in 1,
+not visibly grasped). The forecast swap is also small: the forecast made
+under B differs from the one under A by 0.165 [0.161, 0.169] (relative
+L2), less than a forecast under A with another noise seed (0.296
+[0.290, 0.302]). So the result shows that the text LDA-1B reads disturbs
+its action and the forecast does not, but not that either drives it
+towards B. We keep the cup scene, used by all other LDA-1B experiments,
+rather than switch to tasks whose scenes hold a second object.
 
 **Across the three models.** F1-VLA and LDA-1B act on the instruction they
 read directly and ignore a forecast generated for a competing goal;
