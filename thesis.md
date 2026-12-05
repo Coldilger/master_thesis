@@ -211,18 +211,22 @@ Task types are defined by what success requires:
 - **long-horizon:** two or more subgoals in sequence, each of which is
   checked.
 
-By these definitions the four SimplerEnv-Bridge tasks are one type: short,
-single-stage pick-and-place. Stacking needs a more precise placement but no
-contact beyond the grasp, and Eggplant has more steps (120 instead of 60)
-because of its other scene, not more subgoals. For F1-VLA and mimic-video
-results are therefore split by task, not by type. On RoboCasa-GR1 the 24
-tasks the LDA-1B checkpoint was trained on fall into two groups: 18 are
-single-stage pick-and-place, and 6 are "place it and close the door or
-drawer". The 6 are long-horizon and contact-rich at the same time, so the two
-properties cannot be separated there. Tasks that are only "close the door"
-exist in RoboCasa but are not among the trained ones, and no benchmark used
-here has a reaching task. The comparison by type is thus one contrast, for
-LDA-1B only: short single-stage pick-and-place against place-and-close.
+The comparison is made within the task samples every experiment uses, not
+on tasks drawn for it. By these definitions both samples hold one type
+only. The four SimplerEnv-Bridge tasks are short, single-stage
+pick-and-place: stacking needs a more precise placement but no contact
+beyond the grasp, and Eggplant has more steps (120 instead of 60) because of
+its other scene, not more subgoals. LDA-1B's RoboCasa-GR1 scene (cup into
+drawer, then close it) is a single place-and-close task, long-horizon and
+contact-rich at once. No sample has a reaching task. A comparison by type is
+therefore not possible here; for F1-VLA and mimic-video results are split
+by task and tested for a difference between tasks, and for LDA-1B, with one
+task, no split exists.
+
+As a supplementary check outside the shared samples, LDA-1B's Experiment 1
+was repeated on five more of the 24 tasks its checkpoint was trained on,
+chosen to cover both groups present there (place-and-close and single-stage
+pick-and-place). These tasks are used in no other experiment.
 
 ---
 
@@ -299,8 +303,9 @@ LDA-1B only: short single-stage pick-and-place against place-and-close.
   that the rare large changes do not matter is not shown — Experiment 7
   finds that a real current or previous frame in this slot costs 18–20 pp.
 
-  *By task type (Section 4.5).* The same comparison on five more trained
-  tasks (50 paired scenes each), three of each type:
+  *Supplementary: five more trained tasks (Section 4.5).* Outside the
+  shared sample, the same comparison on five more trained tasks (50 paired
+  scenes each), giving three of each group:
 
   | task | type | no forecast | forecast on | paired diff [95% CI] | McNemar p (Holm) |
   |---|---|---|---|---|---|
@@ -316,8 +321,9 @@ LDA-1B only: short single-stage pick-and-place against place-and-close.
   pairs); the difference between the types is −1.8 pp [−14.2, +10.4]. The
   forecast has no measurable effect on any task or type, although the
   tasks' base success differs (38–74%). With 50 pairs a task, only large
-  per-task effects (above ~15 pp) would be detected, and three tasks per
-  type do not represent the type as a whole.
+  per-task effects (above ~15 pp) would be detected, three tasks per
+  type do not represent the type as a whole, and the result belongs to this
+  extra sample, not to the cup scene used everywhere else.
 
 *By task, SimplerEnv-Bridge (Section 4.5).* For F1-VLA and mimic-video every
 key condition of Experiments 1 and 6–11 was split into the four tasks
