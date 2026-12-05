@@ -646,7 +646,12 @@ L2), less than a forecast under A with another noise seed (0.296
 [0.290, 0.302]). So the result shows that the text LDA-1B reads disturbs
 its action and the forecast does not, but not that either drives it
 towards B. We keep the cup scene, used by all other LDA-1B experiments,
-rather than switch to tasks whose scenes hold a second object.
+rather than switch to tasks whose scenes hold a second object. With
+B = "close the drawer" (the last subgoal of A) no closed-loop cell differs
+from the control (text A / forecast B 61/150, −0.7 pp [−8.7, +7.3]; text B
+/ forecast A 50/150, −8.0 pp [−18.0, +2.0]; text B / forecast B 59/150,
+−2.0 pp [−11.3, +7.3]; 150 paired episodes each), so that B cannot
+separate the two routes.
 
 **Across the three models.** F1-VLA and LDA-1B act on the instruction they
 read directly and ignore a forecast generated for a competing goal;
