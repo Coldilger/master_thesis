@@ -51,6 +51,11 @@
   sample holds one type.
 - Per task, no result of points 1, 4–7 is carried by a single task; the
   conclusions hold across all four Bridge tasks.
+- Supplementary LDA-1B run: the forecast has no effect in either type, so
+  there is no effect for the type to change; the interval of the
+  difference between types (±12 pp) does not rule out a moderate
+  difference. This is no evidence that task type does not matter in
+  general.
 
 Limits: 24 (mimic-video) to 72 (F1-VLA) pairs per task detect only large
 differences between tasks; the supplementary LDA-1B run has 50 pairs per
