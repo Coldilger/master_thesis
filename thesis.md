@@ -444,8 +444,7 @@ repository; `LDA-1B/eval/robocasa/RESULTS.md`.*
 
 Follow-ups that ask a new question get their own experiment number.
 Status 2026-12-06: all done for the three models except Experiment 10
-(not started) and Experiment 9's replanning frequency for F1-VLA and
-LDA-1B (running). The
+(not started). The
 ablation sanity check stays part of Experiment 1, and paired statistics
 and per-task reporting are shared rules (Sections 4.4–4.5).
 
@@ -788,9 +787,25 @@ and falling for mimic-video beyond the shallowest steps.
 
 *Figure: Experiment 9, all three models: task success against latency per decision. F1-VLA: number of forecast scales, with the action tokens' positions matched (solid) or shifted (dashed); mimic-video: denoising steps of the video model; LDA-1B: denoising steps of the forecast (none = the authors' policy). * marks the deployed setting.*
 
-Replanning frequency for F1-VLA (1 or 2 of its 4 planned actions executed
-per decision, deployed 4) and LDA-1B (4, 8 or 16 of 16, deployed 12) is
-running on the same paired episodes.
+*Replanning frequency, F1-VLA and LDA-1B (same paired episodes).* F1-VLA
+plans 4 actions and executes all 4; executing only the first 2 before the
+next decision gives 150/288, +3.5 pp [−3.1, +10.1] (p = 0.34), executing
+only the first one 95/288 = 33.0% [27.8, 38.6], −15.6 pp [−22.2, −9.0]
+(p < 0.0001), lower on all four tasks. Why replanning at every step hurts
+was not tested; the policy wrapper only changes how often a new plan is
+requested. LDA-1B plans 16 actions and executes 12; executing 4 / 8 / 16
+gives 65 / 56 / 54 of 150 against 62/150 deployed (+2.0, −4.0, −5.3 pp, all
+intervals contain 0).
+
+**Replanning, across the three models.** Replanning more often than
+deployed buys no success in any model, although it multiplies the
+inference time per executed action. Replanning at every step costs
+F1-VLA 15.6 pp and breaks mimic-video (0/96, the grasp sits in later plan
+steps); LDA-1B is flat from 4 to 16 executed actions.
+
+![Experiment 9, replanning frequency for all three models: task success against the number of planned actions executed per decision (second tick line: inference time per executed action). * marks the deployed setting; the last mimic-video bar replans at every step but executes plan step 5.](figures/fig_exp9_replanning_three_models.png)
+
+*Figure: Experiment 9, replanning frequency for all three models: task success against the number of planned actions executed per decision (second tick line: inference time per executed action). * marks the deployed setting; the last mimic-video bar replans at every step but executes plan step 5.*
 
 ### 6.5 Experiment 10 — Perturbed starts and object displacement
 Evaluate from perturbed starting states or after moving an object mid-

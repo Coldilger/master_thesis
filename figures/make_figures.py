@@ -441,6 +441,36 @@ def exp9_three():
     save(fig, "fig_exp9_three_models.png")
 
 
+# --------------------------------------- Experiment 9 replanning, all models
+# F1-VLA eval/bridge/experiment9_scales/README.md (exec1/exec2 vs Exp 1
+# baseline), mimic-video eval/bridge/experiment9_depth/README.md, LDA-1B
+# eval/robocasa/closed_loop/RESULTS_exp8_exp9.md (n_action_steps 4/8/16 vs 12)
+def exp9_replan_three():
+    fig, axes = plt.subplots(1, 3, figsize=(14, 4.2), sharey=True,
+                             gridspec_kw={"width_ratios": [3, 5, 4]})
+    lat_mimic = 1000 * LAT[1]
+    panels = [
+        ("F1-VLA (plan of 4; Bridge, 288 ep.)", C["f1"], 213.2,
+         [(1, 95, 288, False), (2, 150, 288, False), (4, 140, 288, True)]),
+        ("mimic-video (plan of 15, k=1; Bridge, 96 ep.)", C["mimic"], lat_mimic,
+         [(1, 0, 96, False), (2, 0, 96, False), (5, 46, 96, True), (10, 38, 96, False)]),
+        ("LDA-1B (plan of 16; RoboCasa, 150 ep.)", C["lda"], 430.1,
+         [(4, 65, 150, False), (8, 56, 150, False), (12, 62, 150, True), (16, 54, 150, False)]),
+    ]
+    for ax, (title, color, lat, rows) in zip(axes, panels):
+        bars = [(f"{e}{'*' if b else ''}\n{lat / e:.0f} ms/act", k, n, b) for e, k, n, b in rows]
+        if title.startswith("mimic"):
+            bars.append(("1, plan\nstep 5", 17, 96, False))
+        success_bars(ax, bars, color, title)
+        ax.title.set_fontsize(10)
+        ax.set_xlabel("actions executed per decision\n(and inference time per executed action)")
+    axes[0].set_ylabel("task success, % (Wilson 95% CI)")
+    fig.suptitle("Experiment 9 — replanning frequency (* = deployed): replanning more often does not help any model",
+                 x=0.01, ha="left", fontweight="bold")
+    fig.tight_layout()
+    save(fig, "fig_exp9_replanning_three_models.png")
+
+
 def exp8_three():
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.2), gridspec_kw={"width_ratios": [1, 1.6]})
     ax = axes[0]
@@ -547,4 +577,4 @@ def exp11_three():
 
 if __name__ == "__main__":
     overview(); exp1(); exp2(); exp3(); exp4(); exp5(); camera(); exp9_open()
-    exp9_closed(extra_replan=[("1, plan\nstep 5", 17, 96)]); exp8(); exp8_closed(); exp9_three(); exp8_three(); exp67_three(); exp11_three()
+    exp9_closed(extra_replan=[("1, plan\nstep 5", 17, 96)]); exp8(); exp8_closed(); exp9_three(); exp9_replan_three(); exp8_three(); exp67_three(); exp11_three()

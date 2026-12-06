@@ -153,6 +153,13 @@ forecast steps, 150 paired episodes each) are flat: more forecast compute
 costs latency and buys no success. [F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment9_scales/README.md) ·
 [LDA-1B](https://github.com/Coldilger/LDA-1B/blob/bridge-finetune/eval/robocasa/closed_loop/RESULTS_exp8_exp9.md).
 
+![Experiment 9, replanning frequency](figures/fig_exp9_replanning_three_models.png)
+
+Replanning more often than deployed buys no success in any model.
+Replanning at every step costs F1-VLA −15.6 pp [−22.2, −9.0] (95/288 vs.
+140/288) and gives mimic-video 0/96; LDA-1B stays within noise from 4 to
+16 executed actions (54–65 of 150 vs. 62/150). Thesis §6.4.
+
 ### Experiment 8 — Instruction–foresight conflict (all three models)
 
 ![Experiment 8, single decisions](figures/fig_exp8_conflict.png)
@@ -232,7 +239,6 @@ five more trained tasks finds no forecast effect in either type. Thesis
 
 | Experiment | Question | Thesis |
 |---|---|---|
-| 9 — replanning frequency, F1-VLA and LDA-1B | Does replanning more or less often change success? (mimic-video done) | §6.4 — running |
 | 10 — Perturbed starts | Is foresight useful when the robot has to adapt? | §6.5 — not started |
 
 ## Rebuilding the figures
