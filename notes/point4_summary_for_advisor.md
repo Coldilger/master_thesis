@@ -1,9 +1,11 @@
 # Point 4 — compute vs. performance (Experiment 9)
 
-**Point:** Vary generation steps, prediction detail and replanning
-frequency; plot task success against full inference latency. Builds on
-mimic-video's own denoising-depth analysis and on F1-VLA's own variation of
-forecast scales (F1 paper: 2 / 4 / 6 scales, one run, no intervals).
+**Point:** Vary generation steps, prediction detail, and replanning
+frequency. Plot task success against full inference latency.
+
+Prior work: mimic-video's own denoising-depth analysis; F1-VLA's own
+variation of forecast scales (F1 paper: 2 / 4 / 6 scales, one run, no
+intervals).
 
 ## What was done
 
@@ -60,6 +62,15 @@ Success with Wilson 95% CI; paired difference against the deployed setting
   - 4 steps: 62/150 [34, 49]%, −3.3 pp [−12.7, +6.0], p = 0.58; 430 ms;
   - 16 steps: 63/150 [34, 50]%, −2.7 pp [−12.0, +6.0], p = 0.68; 803 ms.
 
+## Figures
+
+- `figures/fig_exp9_three_models.png`: task success (Wilson 95% CI)
+  against latency per decision for all three models (F1-VLA: forecast
+  scales; mimic-video: denoising depth; LDA-1B: forecast steps; * =
+  deployed).
+- Replanning frequency for all three models: figure added when the F1-VLA
+  and LDA-1B runs are in.
+
 ## Interpretation
 
 - **More forecast compute buys no success in any model.** F1-VLA and LDA-1B
@@ -71,7 +82,7 @@ Success with Wilson 95% CI; paired difference against the deployed setting
   closer to the real future) and the decoder follows it. The deployed
   shallowest setting is also the best one.
 
-Limits: replanning frequency was varied only for mimic-video; prediction
-detail for F1-VLA only (for mimic-video resolution and clip length are
-fixed by the decoder's training, for LDA-1B by the checkpoint); one seed
-for mimic-video.
+Limits: prediction detail is varied for F1-VLA only (for mimic-video
+resolution and clip length are fixed by the decoder's training, for LDA-1B
+by the checkpoint); one seed for mimic-video. Replanning frequency for
+F1-VLA and LDA-1B: running (same episodes as above).
