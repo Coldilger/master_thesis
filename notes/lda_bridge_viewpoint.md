@@ -1,5 +1,7 @@
 # LDA-1B on Bridge: what is known, what is not (2026-11-15)
 
+> **Update 2026-12-06:** check 2 is done — Experiment 12 found a 90° orientation bug in our LDA-1B Bridge wrapper, but a new finetune scores 0/288 with and without the fix, so the Bridge 0% stays unexplained (thesis §6.7). The RoboCasa baseline below (48%) was an unseeded run; on the seeded paired scenes it is 67/150 = 44.7%. Check 3 (camera sweep) was not run.
+
 ## Facts
 
 - F1-VLA and mimic-video were published with Bridge results; LDA-1B was

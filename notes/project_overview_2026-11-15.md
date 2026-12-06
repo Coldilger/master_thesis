@@ -1,5 +1,7 @@
 # Состояние проекта и разбор пересказа (2026-11-15)
 
+> **Update 2026-12-06 (snapshot of 2026-11-15; text below not rewritten).** Since then: version B was measured — Experiment 11 done for all three models (F1: action-only finetune 139/288 vs 140/288; LDA: action-only 42/150 vs co-trained 24/150; mimic: no Bridge video finetune 1/96 vs 46/96, confounded with domain adaptation). Experiment 2 recomputed 2026-12-01 under the paired protocol. Experiments 6–9 and 12 done; only Experiment 10 is not started. Current status: `advisor_tasks_status.md`, thesis README.
+
 Сверено с `~/thesis/thesis.md` (разделы 3–7) и `notes/advisor_tasks_status.md`.
 
 ## Главный вопрос

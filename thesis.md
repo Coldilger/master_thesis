@@ -1,9 +1,10 @@
 # Does Foresight Drive Action? Testing Whether Inference-Time World Models Are Causally Used by Vision-Language-Action Policies (working title)
 
-*Working draft — skeleton. Each section holds a short placeholder text that
-says what the section will argue. Numbers are copied from the experiment
-records in the three model repositories (linked per section); where a
-result is under re-check, the text says so.*
+*Working draft. Chapters 4–6 hold the results as they land; the abstract,
+the discussion (Chapter 7) and the conclusion (Chapter 8) are not yet
+written in full. Numbers are copied from the experiment records in the
+three model repositories (linked per section); where a result is under
+re-check, the text says so.*
 
 ---
 
@@ -16,27 +17,34 @@ report better performance than action-only policies, but it is not clear
 what to do, or training to forecast simply teaches better internal
 representations, and the forecast itself is unused at inference time.
 
-This thesis separates these two explanations with one shared set of five
-experiments, applied to three architecturally different models: F1-VLA,
-mimic-video, and LDA-1B. We remove or replace the forecast (ablation),
-feed the true future instead (oracle injection), measure what the forecast
-costs (latency), probe what the internal representation encodes
-(probing), and erase confounding information from it (concept erasure).
+This thesis separates these two explanations with one shared protocol
+applied to three architecturally different models, F1-VLA, mimic-video and
+LDA-1B, one from each class of a recent survey of world-action models. In
+closed-loop simulation, on paired episodes, we remove or replace the
+forecast (with other episodes', other tasks', mistimed or real future
+ones), give the model a forecast made for a competing instruction, vary
+how much compute goes into the forecast, and retrain without the
+forecasting objective; probing and concept erasure examine what the
+internal representation encodes.
 
-*Headline finding (to be finalized):* the three models disagree. F1-VLA
-is blind to the content of its forecast: a wrong episode's forecast or the
-task-average forecast leave success unchanged (+1.4 pp and −0.3 pp, 95% CIs
-within about ±6 pp); removing the forecast tokens costs 14 pp, but only
-because it changes the input's shape. mimic-video's decoder depends entirely on
-its video model's context: every replacement, including on-distribution
-ones that keep the decoder working normally, drops success from 48% to 0%.
-But at its deployed operating point the forecast and the view of the
-current scene live in the same tokens and cannot be removed separately, so
-this does not show use of *predicted future* content. LDA-1B does not use
-its forecast at inference at all: its action head barely reacts even to
-the real next frame, or to its current frame given through the same input
-(it sees the scene through its VLM instead), and turning the forecast on
-does not help.
+*Headline finding (to be finalized):* no model shows that a future it
+predicts itself is what makes its actions succeed, and the three depend
+on their forecasts in different ways. F1-VLA reads the forecast's
+positions but not their content: no replacement, not even the real
+future, changes success (all within ±2.4 pp), a forecast made for another
+instruction does not redirect the action, and a finetune without the
+forecasting loss succeeds as often (139/288 vs. 140/288); the 14 pp cost
+of deleting the forecast tokens comes from the missing input, since the
+action-only model loses the same. mimic-video acts on its future tokens:
+wrong or mistimed ones break the policy, its action follows the
+instruction encoded in them, and it reads the motion they carry (real
+next frames 44/96, a still future 1/96, control 46/96) — but these tokens
+are also its main view of the scene, and the real future does no better
+than its own forecast. LDA-1B's deployed policy does not forecast;
+switching the forecast on adds 30–212% latency and no success, and
+training with the forecasting objectives makes the policy worse at equal
+compute (24/150 vs. 42/150). Removing a forecast, the usual evidence for
+its use, overstates (F1-VLA) or confounds (mimic-video) its role.
 
 ---
 
@@ -61,8 +69,10 @@ closed-loop simulation. Causal claims come only from closed-loop success
 prediction error on training data, which memorization can explain.
 
 ### 1.4 Contributions
-1. A shared, model-agnostic protocol of five experiments for testing
-   whether a policy uses its own foresight.
+1. A shared, model-agnostic protocol for testing whether a policy uses
+   its own foresight: five core experiments (Chapter 5) and seven
+   follow-ups (Chapter 6), all on paired episodes with confidence
+   intervals.
 2. Its application to three models with different foresight mechanisms
    (image tokens, video-diffusion features, latent dynamics).
 3. Evidence that "uses its world model" is not one property: the three
@@ -166,15 +176,16 @@ to the inverse-dynamics task, which in training only ever saw the real
 future frame. Pretraining data is mostly egocentric (the paper names this
 as a limitation) but includes Open X-Embodiment. Our Bridge finetunes
 reached 0%, cause not established (Section 5.6); experiments run on the
-authors' RoboCasa checkpoint (48% baseline).
+authors' RoboCasa checkpoint (67/150 = 44.7% on our seeded scenes).
 
 ---
 
 ## 4. Shared Experimental Protocol
 
 ### 4.1 Benchmarks and tasks
-SimplerEnv-Bridge, four tasks × 24 episodes (F1-VLA, mimic-video);
-RoboCasa-GR1 tabletop tasks, 50 episodes (LDA-1B).
+SimplerEnv-Bridge, four tasks × 24 episodes: F1-VLA with three seeds
+(288 episodes), mimic-video with the authors' fixed seed (96). RoboCasa-GR1
+tabletop, the cup-to-drawer task, 150 seeded scenes (LDA-1B).
 
 ### 4.2 The five experiments
 1. **Ablation** — remove or replace the forecast; measure closed-loop
@@ -198,7 +209,8 @@ its baseline. For RoboCasa this required seeding the scene of every
 episode ourselves: the published evaluation client leaves it random. We report successes out of total trials, paired differences
 between conditions, and confidence intervals (Agarwal et al., 2021). Small
 gaps such as 48.6% vs 50.0% are only interpreted if the interval excludes
-zero. *Older runs predate this rule; their baselines will be re-run.*
+zero. Experiment 1 was rerun under this rule for all three models, and
+every later closed-loop experiment follows it.
 
 ### 4.5 Reporting by task type (shared rule)
 Results are reported per task and per task type, not only as an average.
@@ -428,9 +440,12 @@ repository; `LDA-1B/eval/robocasa/RESULTS.md`.*
 
 ---
 
-## 6. New Experiments (from the advisor's list, in progress)
+## 6. New Experiments (from the advisor's list)
 
-Follow-ups that ask a new question get their own experiment number. The
+Follow-ups that ask a new question get their own experiment number.
+Status 2026-12-06: all done for the three models except Experiment 10
+(not started) and Experiment 9's replanning frequency for F1-VLA and
+LDA-1B (running). The
 ablation sanity check stays part of Experiment 1, and paired statistics
 and per-task reporting are shared rules (Sections 4.4–4.5).
 
@@ -531,6 +546,10 @@ the motion in the future tokens, and it has to match the episode's actual next
 moments: one decision off costs about a third of the successes. The real
 future does not do better than the model's own forecast. (A still video is
 unusual input; seed 0 only.)
+
+![Experiments 6–7, all three models: closed-loop success when the forecast is replaced (Wilson 95% intervals; grey: control that feeds back the decision's own forecast; black tick: the control of the other-task subset).](figures/fig_exp67_three_models.png)
+
+*Figure: Experiments 6–7, all three models: closed-loop success when the forecast is replaced (Wilson 95% intervals; grey: control that feeds back the decision's own forecast; black tick: the control of the other-task subset).*
 
 ### 6.3 Experiment 8 — Instruction–foresight conflict
 Keep the observation, change the instruction, compare futures and actions;
@@ -769,11 +788,15 @@ and falling for mimic-video beyond the shallowest steps.
 
 *Figure: Experiment 9, all three models: task success against latency per decision. F1-VLA: number of forecast scales, with the action tokens' positions matched (solid) or shifted (dashed); mimic-video: denoising steps of the video model; LDA-1B: denoising steps of the forecast (none = the authors' policy). * marks the deployed setting.*
 
+Replanning frequency for F1-VLA (1 or 2 of its 4 planned actions executed
+per decision, deployed 4) and LDA-1B (4, 8 or 16 of 16, deployed 12) is
+running on the same paired episodes.
+
 ### 6.5 Experiment 10 — Perturbed starts and object displacement
 Evaluate from perturbed starting states or after moving an object mid-
 episode: is foresight most useful when the robot has to adapt?
 
-### 6.6 Experiment 11 — Matched action-only baseline (if compute permits)
+### 6.6 Experiment 11 — Matched action-only baseline
 Same data and training budget without a generation branch (for F1-VLA:
 π0), compared with the jointly trained model with and without its
 generation branch at inference. A matched action-only model is the
@@ -849,6 +872,10 @@ forecast at inference, so this tests the "useful only in training" half of
 the question directly
 (`LDA-1B/eval/robocasa/experiment11/README.md`).
 
+![Experiment 11, all three models: closed-loop success with and without forecasting in training (grey: with forecasting; Wilson 95% intervals).](figures/fig_exp11_three_models.png)
+
+*Figure: Experiment 11, all three models: closed-loop success with and without forecasting in training (grey: with forecasting; Wilson 95% intervals).*
+
 ### 6.7 Experiment 12 — BridgeData pipeline audit
 Episode overlap, language annotations, frame sampling, action coordinates
 and orientation conventions for the three models' Bridge data
@@ -887,14 +914,27 @@ named in 1.0%, 0.8%, 0.2% and 0% (Eggplant) of the training instructions.
 ## 7. Discussion
 
 ### 7.1 Three models, three kinds of dependence
-Content-blind but shape-dependent (F1-VLA), context-dependent with
-forecast and perception inseparable (mimic-video), and unused at inference
-(LDA-1B). A methodological lesson from both forecast-using models: removing
-or zeroing the forecast breaks the decoder's input distribution and
-overstates (F1) or confounds (mimic-video) the effect; on-distribution
-replacements are the reliable test, and only where the forecast is
-carried separately from perception (F1's foresight tokens, LDA's
-next-observation slot).
+*Content-blind (F1-VLA).* The action expert attends to the forecast
+positions, but no replacement of their content — other episodes, tasks or
+scenes, its own forecast from other decisions, the real future, a forecast
+made for another instruction — changes success, and training without the
+forecasting loss does not either (Experiments 1, 6–8, 11).
+*Acting on the future tokens (mimic-video).* Wrong, mistimed or
+other-instruction future tokens break the policy, and with the same
+observed tokens the real next frames work while a still future does not,
+so the decoder reads the motion in them (Experiments 6–8). These tokens are
+also its main view of the scene, the real future does not beat its own
+forecast, and deeper, more committed forecasts hurt (Experiment 9).
+*Unused by the deployed policy (LDA-1B).* The authors' policy does not
+forecast; in our forecast-on composition other forecasts and the real
+future make no significant difference, a real past or current frame in
+the slot costs ~20 pp (Experiment 7), and co-training with forecasting
+hurts the policy at equal compute (Experiment 11).
+A methodological lesson from both forecast-using models: removing or
+zeroing the forecast breaks the decoder's input distribution and
+overstates (F1-VLA: the action-only finetune loses the same 14 pp) or
+confounds (mimic-video) the effect; on-distribution replacements are the
+reliable test.
 
 ![Deployed success of each model next to its cleanest forecast-changing condition.](figures/fig_overview.png)
 

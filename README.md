@@ -18,7 +18,7 @@ shared set of experiments.
 |---|---|
 | [`thesis.md`](thesis.md) | The thesis text. Updated whenever a result lands in one of the model repositories. |
 | [`figures/`](figures) | One figure per experiment, plus [`make_figures.py`](figures/make_figures.py), which rebuilds all of them from the reported numbers (no raw data needed). |
-| [`notes/`](notes) | Working notes: status of the advisor's task list, explanations of individual checks. Partly in Russian. |
+| [`notes/`](notes) | Working notes: status of the advisor's task list ([`advisor_tasks_status.md`](notes/advisor_tasks_status.md)), summaries of individual points for the advisor (`point*_summary_for_advisor.md`), explanations of individual checks. Partly in Russian; dated notes are snapshots of that day. |
 
 Code, logs and the full per-experiment write-ups live in the three model
 repositories:
@@ -34,27 +34,39 @@ checked against its Tables 1–2.
 
 ## Findings so far
 
-None of the three models gives evidence that the *predicted future* is what
-drives the action.
+None of the three models gives evidence that a *predicted future* it
+generated itself is what makes its actions succeed; how each one depends on
+its forecast differs.
 
-- **F1-VLA needs the forecast's slot, not its content.** Replacing the
-  forecast with the task average leaves success unchanged (139/288 vs.
-  140/288). Removing the tokens costs 14 pp, but only because the input
-  becomes shorter than anything seen in training. In the released code only
-  4 of the 10 scales are generated (30 tokens, finest grid 4×4) and the pixel
-  decoder is commented out ([note](notes/f1_category_code_check.md)).
-- **mimic-video depends on its video model's context, and deeper forecasts
-  hurt.** Every replacement of the context gives 0/96, but at the deployed
-  setting (one denoising step) forecast and perception share the same tokens.
-  Generating the forecast further lowers success (9/96 at 16 steps) because
-  the decoder commits to one imagined future; averaging over four futures
-  brings it back to 47/96.
-- **LDA-1B does not use its forecast at inference.** Switching the dormant
-  forecast on gives 62/150 vs. 67/150; replacing it with the real next
-  frame changes the action by 0.3%.
+- **F1-VLA reads the forecast's positions, not its content.** Every
+  replacement of the forecast — another episode, another task, another
+  scene, its own forecast from earlier or later, even the real future frame
+  — leaves success within ±2.4 pp of the control (Experiments 1, 6–7);
+  a forecast made for a competing instruction does not redirect the action
+  (Experiment 8); more forecast scales buy nothing (Experiment 9); and a
+  finetune without the forecasting loss succeeds as often (139/288 vs.
+  140/288, Experiment 11). Removing the forecast tokens costs 14 pp, but the
+  action-only finetune loses the same, so the cost comes from the missing
+  input, not from lost forecast content.
+- **mimic-video acts on its future tokens.** Replacing them breaks the
+  policy (another episode of the same task 18/96, one decision too early or
+  late 13/96, against 46/96), its action follows the instruction encoded in
+  them (Experiment 8), and with the same observed tokens the real next
+  frames give 44/96 while a still future gives 1/96 (Experiment 7): the
+  decoder reads the motion in these tokens. They are, however, also its
+  main view of the scene, and the real future does not beat its own
+  forecast. Deeper forecasts hurt (9/96 at 16 denoising steps,
+  Experiment 9).
+- **LDA-1B's deployed policy does not forecast at all.** Switching the
+  forecast on changes nothing measurable (62/150 vs. 67/150), costs 30–212%
+  more time per decision, and replacing it with other forecasts or the real
+  future has no significant effect; only a real past or current frame in that slot
+  hurts (−18 to −20 pp). Co-training with forecasting objectives makes the
+  policy worse at equal compute (24/150 vs. 42/150 action-only,
+  Experiment 11).
 
-Whether forecasting helped *during training* has not been measured for any
-model (Experiment 11, not started).
+All closed-loop numbers are paired (same episodes and seeds) with Wilson
+and bootstrap 95% intervals and exact McNemar tests (thesis §4.4).
 
 ## Experiments
 
@@ -166,15 +178,62 @@ with the future of the mirrored instruction it never completes the task.
 [mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment8_conflict/README.md) ·
 [LDA-1B](https://github.com/Coldilger/LDA-1B/blob/bridge-finetune/eval/robocasa/closed_loop/RESULTS_exp8_exp9.md).
 
-### Planned, no results yet
+### Experiments 6–7 — Replace the forecast, shift its horizon (all three models)
+
+![Experiments 6-7, all three models](figures/fig_exp67_three_models.png)
+
+The forecast is replaced in closed loop by one from another episode,
+another task, another scene, the model's own forecast from earlier or later
+decisions, or a real camera frame from the past, present or future. F1-VLA
+is unaffected by all of them; mimic-video collapses under every wrong
+forecast but works with the real next frames; LDA-1B (forecast-on mode) is
+unaffected except by real past or current frames. Thesis §6.1–6.2 ·
+[F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment6_7_swap/README.md) ·
+[mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment6_7_swap/README.md) ·
+[LDA-1B](https://github.com/Coldilger/LDA-1B/blob/bridge-finetune/eval/robocasa/experiment6_7_swap/README.md)
+
+### Experiment 11 — Training without forecasting (all three models)
+
+![Experiment 11, all three models](figures/fig_exp11_three_models.png)
+
+F1-VLA finetuned without its forecasting loss: 139/288 vs. 140/288.
+mimic-video without its Bridge video finetune: 1/96 vs. 46/96, but that
+stage is also its only adaptation to Bridge images. LDA-1B trained on
+actions only: 42/150 vs. 24/150 co-trained (+12.0 pp [+4.0, +20.0]); at an
+equal number of policy samples (34/150) co-training is at most 1.3 pp
+better. Thesis §6.6 ·
+[F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment11_nogenloss/README.md) ·
+[mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment11_backbone/README.md) ·
+[LDA-1B](https://github.com/Coldilger/LDA-1B/blob/bridge-finetune/eval/robocasa/experiment11/README.md)
+
+### Experiment 12 — BridgeData pipeline audit
+
+LDA-1B's Bridge wrapper had a 90° orientation-convention bug (the arm moved
+77° off the true direction on ground-truth deltas); fixing it leaves
+success at 0/288, so LDA-1B's 0% on Bridge stays unexplained. F1-VLA's two
+departures from training (approximate rotation state, history spacing)
+change success by +4.9 pp [−1.0, +10.4] and +0.3 pp. Thesis §6.7 ·
+[LDA-1B](https://github.com/Coldilger/LDA-1B/blob/bridge-finetune/eval/bridge/experiment12_audit/README.md)
+
+### Results by task (advisor's point 10)
+
+All four Bridge tasks are one type (short single-stage pick-and-place) and
+LDA-1B's RoboCasa sample is one task, so no comparison by task type is
+possible within the shared samples. Split by task, no effect of
+Experiments 1 and 6–11 differs significantly between the four Bridge tasks
+(F1-VLA p ≥ 0.12, mimic-video p ≥ 0.056). A supplementary LDA-1B run on
+five more trained tasks finds no forecast effect in either type. Thesis
+§4.5, §5.1 ·
+[F1-VLA](https://github.com/Coldilger/F1-VLA/tree/bridge-finetune/eval/bridge/point10_by_task) ·
+[mimic-video](https://github.com/Coldilger/mimic-video/tree/main/eval/bridge/point10_by_task) ·
+[LDA-1B](https://github.com/Coldilger/LDA-1B/blob/bridge-finetune/eval/robocasa/closed_loop/RESULTS_by_task_type.md)
+
+### Not done yet
 
 | Experiment | Question | Thesis |
 |---|---|---|
-| 6 — Graded foresight replacement | How wrong may the forecast be? | §6.1 |
-| 7 — Horizon-shifted foresight | Does the timing of the forecast matter? | §6.2 |
-| 10 — Perturbed starts | Is foresight useful when the robot has to adapt? | §6.5 |
-| 11 — Matched action-only baseline | Did forecasting help during training? | §6.6 |
-| 12 — BridgeData pipeline audit | Is LDA-1B's 0% on Bridge a data-processing difference? | §6.7 |
+| 9 — replanning frequency, F1-VLA and LDA-1B | Does replanning more or less often change success? (mimic-video done) | §6.4 — running |
+| 10 — Perturbed starts | Is foresight useful when the robot has to adapt? | §6.5 — not started |
 
 ## Rebuilding the figures
 

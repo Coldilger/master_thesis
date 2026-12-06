@@ -1,5 +1,7 @@
 # Experiment 8 (advisor's point 7) for F1-VLA — design (2026-11-15)
 
+> **Update 2026-12-06:** step 2 (closed loop) finished for all three models; results in thesis §6.3 and `point7_summary_for_advisor.md`. This note is the design as of 2026-11-15.
+
 Steps 0–1 done on 2026-11-16 (results: F1-VLA `eval/bridge/experiment8_conflict/README.md`, thesis §6.3); step 2 running.
 The forecast part of the generation block is 29 positions (the inputs of scales 2–4); 30 tokens are sampled. Extends the cue-conflict design of Geirhos et al. (2019) and
 interchange interventions (Geiger et al., 2021) to a policy's forecast.
