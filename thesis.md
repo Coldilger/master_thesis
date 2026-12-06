@@ -964,5 +964,4 @@ future world-model policy should be tested for.*
   scripts that rebuild every environment and dataset.
 - **B. Debugging records.** Operating-point correction for mimic-video
   (`stop=1` vs `stop=23`), LDA-1B's Bridge 0% diagnostic trail.
-- **C. Negative results.** chunk size 8/30 for F1-VLA; offline probes
-  (excluded from evidence, kept for the record).
+- **C. Negative results.** chunk size 8/30 for F1-VLA.
