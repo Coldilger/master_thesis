@@ -473,15 +473,15 @@ The deployed policy never reads a forecast, so the replacement runs in the
 world-model-on mode of Experiments 1 and 8, where the inverse-dynamics task
 acts on `video_gen()`'s latent forecast of the frame 16 steps ahead. Same
 design as for F1-VLA on the 150 paired RoboCasa episodes: the own forecast
-of another scene of the set, the forecast of another trained task
-(milk to microwave), and Experiment 8's forecast under another instruction
-in the same scene, each paired with a control that feeds back the own
-forecast. Future donors are simulated in a second environment put into the
+of another scene of the set (same task), Experiment 8's forecast under
+another instruction in the same scene (another task, same scene), and the
+forecast of another trained task in another scene (milk to microwave),
+each paired with a control that feeds back the own forecast. Future donors are simulated in a second environment put into the
 main one's exact state (checked to be bit-identical over 96 steps).
-Result (150 pairs, control 62/150): another scene's forecast 56 (-4.0 pp
-[-10.7, +2.7], p = 0.36), another task's forecast 57 (-3.3 pp [-10.7, +4.0],
-p = 0.49), the other instruction's forecast (Experiment 8) 62 (+0.0 pp
-[-8.7, +8.7]). No significant effect; losses up to ~11 pp are not excluded.
+Result (150 pairs, control 62/150): same task, another scene 56 (-4.0 pp
+[-10.7, +2.7], p = 0.36); another task, same scene (Experiment 8) 62
+(+0.0 pp [-8.7, +8.7]); another task and scene 57 (-3.3 pp [-10.7, +4.0],
+p = 0.49). No significant effect; losses up to ~11 pp are not excluded.
 In a single decision these donors change the action about twice as much as
 resampling the own forecast.
 
