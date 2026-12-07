@@ -1,6 +1,8 @@
 # Point 10 — results by task type
 
-**Point:** (advisor's exact wording)
+**Point:** Report results separately for reaching, contact-heavy
+manipulation, and longer-horizon tasks rather than relying only on average
+success.
 
 ## What was done
 

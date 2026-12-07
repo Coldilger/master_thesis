@@ -1,13 +1,8 @@
 # Point 5 — action-only model (Experiment 11)
 
-**Point:** (advisor's exact wording)
-
-Prior work: a matched action-only model is the standard control for
-auxiliary objectives (Jaderberg et al., 2017). F1-VLA's own "No-Gen"
-variant (F1 paper: Bridge 27.1% vs. 59.4%) also skips pretraining stages
-and changes the input layout, so it is not matched; LDA-1B's authors
-compare policy-only and co-trained models by held-out action error
-(Sec. V-C, Fig. 10), not by task success.
+**Point:** If compute permits, train an otherwise matched action-only
+baseline with the same data and training budget. Compare it with a jointly
+trained model both with and without its generation branch at inference.
 
 ## What was done
 
