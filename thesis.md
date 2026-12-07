@@ -497,6 +497,10 @@ same table: 8/72 against 25/72 (−23.6 pp, Holm p = 4e-04); the other scene:
 policy. The donors' tokens also carry what the donor saw, so this alone does
 not separate forecast from perception (6.2 has the cleaner pair).
 
+![Experiment 6, all three models: closed-loop success when the forecast is replaced by one from another episode, task or scene (Wilson 95% intervals; grey: control that feeds back the decision's own forecast; black tick: the control of the other-task subset).](figures/fig_exp6_three_models.png)
+
+*Figure: Experiment 6, all three models: closed-loop success when the forecast is replaced by one from another episode, task or scene (Wilson 95% intervals; grey: control that feeds back the decision's own forecast; black tick: the control of the other-task subset).*
+
 ### 6.2 Experiment 7 — Horizon-shifted foresight
 Inject futures predicted for earlier or later horizons than the action
 branch expects: does the *timing* of the predicted event matter?
@@ -546,9 +550,9 @@ moments: one decision off costs about a third of the successes. The real
 future does not do better than the model's own forecast. (A still video is
 unusual input; seed 0 only.)
 
-![Experiments 6–7, all three models: closed-loop success when the forecast is replaced (Wilson 95% intervals; grey: control that feeds back the decision's own forecast; black tick: the control of the other-task subset).](figures/fig_exp67_three_models.png)
+![Experiment 7, all three models: closed-loop success when the forecast is replaced by the model's own forecast from earlier or later decisions or by a real camera frame (Wilson 95% intervals; grey: control).](figures/fig_exp7_three_models.png)
 
-*Figure: Experiments 6–7, all three models: closed-loop success when the forecast is replaced (Wilson 95% intervals; grey: control that feeds back the decision's own forecast; black tick: the control of the other-task subset).*
+*Figure: Experiment 7, all three models: closed-loop success when the forecast is replaced by the model's own forecast from earlier or later decisions or by a real camera frame (Wilson 95% intervals; grey: control).*
 
 ### 6.3 Experiment 8 — Instruction–foresight conflict
 Keep the observation, change the instruction, compare futures and actions;

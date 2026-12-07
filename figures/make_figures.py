@@ -512,31 +512,34 @@ def exp8_three():
     save(fig, "fig_exp8_three_models.png")
 
 
-# ---------------------------------------------- Experiments 6 and 7, all models
+# ------------------------------------- Experiments 6 and 7, all models
 # F1-VLA eval/bridge/experiment6_7_swap/README.md, mimic-video
 # eval/bridge/experiment6_7_swap/README.md, LDA-1B
-# eval/robocasa/experiment6_7_swap/README.md (thesis 6.1-6.2). Closed loop,
+# eval/robocasa/experiment6_7_swap/README.md (thesis 6.1, 6.2). Closed loop,
 # paired with a control that feeds back the decision's own forecast.
 # (label, successes, n); "other task" runs on the 3 table tasks only (F1/mimic).
-def exp67_three():
-    panels = [
-        ("F1-VLA (Bridge, 288 ep.; control 124/288)", C["f1"], ("control", 124, 288), [
-            ("own\n-2", 121, 288), ("own\n-1", 128, 288), ("own\n+1", 126, 288), ("own\n+2", 124, 288),
-            ("same task,\nother ep.", 131, 288), ("other task\n(ctrl 73/216)", 78, 216), ("other\nscene", 125, 288),
-            ("real\nt-4", 121, 288), ("real\nt", 129, 288), ("real\nt+1", 119, 288), ("real t+3\n(oracle)", 123, 288),
-            ("real\nt+8", 123, 288), ("real\nt+16", 125, 288)]),
-        ("mimic-video (Bridge, 96 ep.; control 46/96)", C["mimic"], ("control", 46, 96), [
-            ("own\n-2", 1, 96), ("own\n-1", 13, 96), ("own\n+1", 13, 96), ("own\n+2", 0, 96),
-            ("same task,\nother ep.", 18, 96), ("other task\n(ctrl 25/72)", 8, 72), ("other\nscene", 0, 96),
-            ("real t\nrepeated", 1, 96), ("real next\n56 frames", 44, 96)]),
-        ("LDA-1B, forecast-on mode (RoboCasa, 150 ep.; control 62/150)", C["lda"], ("control", 62, 150), [
-            ("own\n-2", 66, 150), ("own\n-1", 57, 150), ("own\n+1", 56, 150), ("own\n+2", 59, 150),
-            ("other\nscene", 56, 150), ("other task\n(milk)", 57, 150), ("other\ninstruction", 62, 150),
-            ("real\nt-12", 32, 150), ("real\nt", 35, 150), ("real\nt+4", 49, 150), ("real t+16\n(oracle)", 52, 150),
-            ("real\nt+48", 52, 150), ("real\nt+96", 57, 150)]),
-    ]
-    fig, axes = plt.subplots(3, 1, figsize=(13, 10.5))
-    for ax, (title, color, ctrl, rows) in zip(axes, panels):
+EXP67_PANELS = [
+    ("F1-VLA (Bridge, 288 ep.; control 124/288)", C["f1"], ("control", 124, 288), [
+        ("own\n-2", 121, 288), ("own\n-1", 128, 288), ("own\n+1", 126, 288), ("own\n+2", 124, 288),
+        ("same task,\nother ep.", 131, 288), ("other task\n(ctrl 73/216)", 78, 216), ("other\nscene", 125, 288),
+        ("real\nt-4", 121, 288), ("real\nt", 129, 288), ("real\nt+1", 119, 288), ("real t+3\n(oracle)", 123, 288),
+        ("real\nt+8", 123, 288), ("real\nt+16", 125, 288)]),
+    ("mimic-video (Bridge, 96 ep.; control 46/96)", C["mimic"], ("control", 46, 96), [
+        ("own\n-2", 1, 96), ("own\n-1", 13, 96), ("own\n+1", 13, 96), ("own\n+2", 0, 96),
+        ("same task,\nother ep.", 18, 96), ("other task\n(ctrl 25/72)", 8, 72), ("other\nscene", 0, 96),
+        ("real t\nrepeated", 1, 96), ("real next\n56 frames", 44, 96)]),
+    ("LDA-1B, forecast-on mode (RoboCasa, 150 ep.; control 62/150)", C["lda"], ("control", 62, 150), [
+        ("own\n-2", 66, 150), ("own\n-1", 57, 150), ("own\n+1", 56, 150), ("own\n+2", 59, 150),
+        ("other\nscene", 56, 150), ("other task\n(milk)", 57, 150), ("other\ninstruction", 62, 150),
+        ("real\nt-12", 32, 150), ("real\nt", 35, 150), ("real\nt+4", 49, 150), ("real t+16\n(oracle)", 52, 150),
+        ("real\nt+48", 52, 150), ("real\nt+96", 57, 150)]),
+]
+
+
+def _exp67_figure(keep, suptitle, name, height):
+    fig, axes = plt.subplots(3, 1, figsize=(13 if keep is None else 9, height))
+    for ax, (title, color, ctrl, rows) in zip(axes, EXP67_PANELS):
+        rows = [r for r in rows if keep is None or keep(r[0])]
         success_bars(ax, [(ctrl[0], ctrl[1], ctrl[2], True)] + [(a, k, n, False) for a, k, n in rows], color, title)
         ax.axhline(100 * ctrl[1] / ctrl[2], color=C["base"], lw=0.8, ls=":")
         for i, (lab, _k, _n) in enumerate(rows, start=1):  # "other task" has its own control
@@ -544,10 +547,27 @@ def exp67_three():
                 ck, cn = map(int, lab.split("ctrl ")[1].rstrip(")").split("/"))
                 ax.plot([i - 0.34, i + 0.34], [100 * ck / cn] * 2, color=C["ink"], lw=2)
         ax.set_ylabel("task success, %")
-    fig.suptitle("Experiments 6-7 — replacing the forecast: no effect for F1-VLA, collapse for mimic-video, "
-                 "only real past/current frames hurt LDA-1B (Wilson 95% CI; black tick = that subset's control)", x=0.01, ha="left", fontweight="bold")
+    fig.suptitle(suptitle, x=0.01, ha="left", fontweight="bold")
     fig.tight_layout()
-    save(fig, "fig_exp67_three_models.png")
+    save(fig, name)
+
+
+def _is_exp6(label: str) -> bool:
+    """Experiment 6 = forecast from another episode / task / scene /
+    instruction (advisor's point 1); the rest (own forecast from other
+    decisions, real frames) is Experiment 7 (point 6)."""
+    return label.startswith(("same task", "other"))
+
+
+def exp6_three():
+    _exp67_figure(_is_exp6, "Experiment 6 — forecast from another episode, task or scene: no effect for F1-VLA and LDA-1B,\n"
+                  "collapse for mimic-video (Wilson 95% CI; black tick = that subset's control)", "fig_exp6_three_models.png", 9.5)
+
+
+def exp7_three():
+    _exp67_figure(lambda l: not _is_exp6(l), "Experiment 7 — forecast for an earlier or later horizon, or a real frame: no effect for F1-VLA,\n"
+                  "only the real next frames work for mimic-video, real past/current frames hurt LDA-1B (Wilson 95% CI)",
+                  "fig_exp7_three_models.png", 10.5)
 
 
 # ------------------------------------------------- Experiment 11, all models
@@ -577,4 +597,4 @@ def exp11_three():
 
 if __name__ == "__main__":
     overview(); exp1(); exp2(); exp3(); exp4(); exp5(); camera(); exp9_open()
-    exp9_closed(extra_replan=[("1, plan\nstep 5", 17, 96)]); exp8(); exp8_closed(); exp9_three(); exp9_replan_three(); exp8_three(); exp67_three(); exp11_three()
+    exp9_closed(extra_replan=[("1, plan\nstep 5", 17, 96)]); exp8(); exp8_closed(); exp9_three(); exp9_replan_three(); exp8_three(); exp6_three(); exp7_three(); exp11_three()
