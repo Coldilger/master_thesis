@@ -42,9 +42,10 @@ event matters.
 ## Results
 
 Success with Wilson 95% CI; paired difference against the control
-(bootstrap 95% CI, exact McNemar p; Holm-corrected over all conditions of
-the experiment for mimic-video and LDA-1B, uncorrected for F1-VLA, where
-nothing is significant either way). Single decision: change of the action
+(bootstrap 95% CI, exact McNemar p; for mimic-video Holm-corrected over all
+conditions of the experiment; for LDA-1B uncorrected, with the Holm-corrected
+value added where the uncorrected one is below 0.1; for F1-VLA uncorrected,
+where nothing is significant either way). Single decision: change of the action
 as a multiple of the change from re-drawing the own forecast.
 
 - **F1-VLA** (288 episodes; control 124/288 [37, 49]%)
@@ -81,8 +82,8 @@ as a multiple of the change from re-drawing the own forecast.
     [−12.0, +4.0], p = 0.42; 59/150 [32, 47]%, −2.0 pp [−10.0, +6.0],
     p = 0.74;
   - real frame t−12: 32/150 [16, 29]%, −20.0 pp [−29.3, −10.7],
-    Holm p = 0.0010; real frame t: 35/150 [17, 31]%, −18.0 pp
-    [−26.0, −10.0], Holm p = 0.0012;
+    p < 0.0001 (Holm 0.0010); real frame t: 35/150 [17, 31]%, −18.0 pp
+    [−26.0, −10.0], p < 0.0001 (Holm 0.0012);
   - real frame t+4: 49/150 [26, 41]%, −8.7 pp [−16.7, −0.7], p = 0.06
     (Holm 0.66);
   - real frame t+16 (trained horizon, true future): 52/150 [28, 43]%,
@@ -93,8 +94,8 @@ as a multiple of the change from re-drawing the own forecast.
     5.9× (t+4);
   - where the loss of the current frame sits: executing only the arm and
     waist part of its action (the rest from the own forecast) gives 30/150,
-    −21.3 pp [−30.0, −13.3] against the control; only the hand part gives
-    59/150, −2.0 pp [−6.7, +3.3].
+    −21.3 pp [−30.0, −13.3], p < 0.0001, against the control; only the
+    hand part gives 59/150, −2.0 pp [−6.7, +3.3], p = 0.61.
 
 ## Figures
 
