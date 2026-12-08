@@ -475,7 +475,7 @@ def exp8_three():
     fig, axes = plt.subplots(1, 2, figsize=(13, 4.2), gridspec_kw={"width_ratios": [1, 1.6]})
     ax = axes[0]
     models = ["F1-VLA", "mimic-video", "LDA-1B"]
-    lo = [0.009, 0.86, 0.014]; hi = [0.012, 0.93, 0.016]
+    lo = [0.009, 0.86, 0.014]; hi = [0.013, 0.93, 0.016]
     mid = [(a + b) / 2 for a, b in zip(lo, hi)]
     ax.bar(range(3), mid, color=[C["f1"], C["mimic"], C["lda"]], width=0.6)
     ax.errorbar(range(3), mid, yerr=[[m - a for m, a in zip(mid, lo)], [b - m for m, b in zip(mid, hi)]],
