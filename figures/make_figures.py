@@ -577,19 +577,22 @@ def exp7_three():
 def exp11_three():
     panels = [
         ("F1-VLA: Bridge finetune (288 ep.)", C["f1"], [
-            ("forecast loss 0.1\n(deployed)", 140, 288, True), ("forecast loss 0\n(action only)", 139, 288, False)]),
+            ("forecast loss 0.1\n(deployed)", 140, 288, True), ("forecast loss 0.1,\nforecast removed", 100, 288, False),
+            ("forecast loss 0\n(action only)", 139, 288, False)]),
         ("mimic-video: video model (96 ep.)", C["mimic"], [
-            ("Bridge video\nfinetune (deployed)", 46, 96, True), ("no Bridge video\nfinetune", 1, 96, False)]),
+            ("Bridge video\nfinetune (deployed)", 46, 96, True), ("same, k = 0\n(no denoising step)", 43, 96, False),
+            ("no Bridge video\nfinetune", 1, 96, False)]),
         ("LDA-1B: RoboCasa finetune (150 ep.)", C["lda"], [
-            ("all 4 objectives\n100k", 24, 150, True), ("action only\n100k", 42, 150, False),
+            ("all 4 objectives\n100k (deployed mode:\nforecast off)", 24, 150, True),
+            ("all 4 objectives\n100k, forecast on", 28, 150, False), ("action only\n100k", 42, 150, False),
             ("action only\n25k (= policy samples)", 34, 150, False)]),
     ]
-    fig, axes = plt.subplots(1, 3, figsize=(13, 4), gridspec_kw={"width_ratios": [2, 2, 3]}, sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(15, 4.6), gridspec_kw={"width_ratios": [3, 3, 4]}, sharey=True)
     for ax, (title, color, rows) in zip(axes, panels):
         success_bars(ax, rows, color, title)
     axes[0].set_ylabel("task success, % (Wilson 95% CI)")
-    fig.suptitle("Experiment 11 — training without forecasting: no loss for F1-VLA, better for LDA-1B; "
-                 "mimic-video's pair also removes Bridge adaptation (grey = with forecasting)",
+    fig.suptitle("Experiment 11 — training without forecasting: no loss for F1-VLA, better for LDA-1B; mimic-video's pair also\n"
+                 "removes Bridge adaptation (grey = trained with forecasting, deployed mode; next bar = its forecast off / on for LDA-1B)",
                  x=0.01, ha="left", fontweight="bold", fontsize=10.5)
     fig.tight_layout()
     save(fig, "fig_exp11_three_models.png")

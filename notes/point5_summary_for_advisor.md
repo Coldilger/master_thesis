@@ -45,7 +45,8 @@ trained model both with and without its generation branch at inference.
 ## Results
 
 Success with Wilson 95% CI; paired difference against the model trained
-with forecasting, forecast on (bootstrap 95% CI, exact McNemar).
+with forecasting in its deployed inference mode (F1-VLA and mimic-video:
+forecast on; LDA-1B: forecast off), bootstrap 95% CI, exact McNemar.
 
 - **F1-VLA** (288 episodes)
   - trained with forecasting, forecast on (deployed): 140/288 [43, 54]%;
@@ -68,12 +69,13 @@ with forecasting, forecast on (bootstrap 95% CI, exact McNemar).
     p < 0.0001; the robot grasps the object in 11/96 episodes vs. 61/96.
 - **LDA-1B** (RoboCasa, 150 episodes)
   - co-trained, forecast off: 24/150 [11, 23]%;
-  - co-trained, forecast on: running;
-  - actions only, 100k: 42/150 [21, 36]%, +12.0 pp [+4.0, +20.0] against
-    co-trained (forecast off), p = 0.008;
-  - actions only, 25k: 34/150 [17, 30]%, +6.7 pp [−1.3, +15.3] against
-    co-trained, p = 0.16; −5.3 pp [−13.3, +2.7] against 100k actions only,
-    p = 0.26;
+  - co-trained, forecast on: 28/150 [13, 26]%, +2.7 pp [−3.3, +8.7],
+    p = 0.52;
+  - actions only, 100k: 42/150 [21, 36]%, +12.0 pp [+4.0, +20.0], p = 0.008;
+    against co-trained with forecast on +9.3 pp [+1.3, +18.0], p = 0.044;
+  - actions only, 25k: 34/150 [17, 30]%, +6.7 pp [−1.3, +15.3], p = 0.16;
+    against co-trained with forecast on +4.0 pp [−4.0, +12.0], p = 0.43;
+    −5.3 pp [−13.3, +2.7] against 100k actions only, p = 0.26;
   - for reference, the authors' RoboCasa checkpoint (co-trained, more
     tasks and its own training length, so not matched): forecast off
     67/150 [37, 53]%, on 62/150 [34, 49]%, −3.3 pp [−12.7, +6.0], p = 0.58
@@ -81,9 +83,10 @@ with forecasting, forecast on (bootstrap 95% CI, exact McNemar).
 
 ## Figures
 
-- `figures/fig_exp11_three_models.png`: task success (Wilson 95% CI) with
-  and without forecasting in training for all three models (grey: with
-  forecasting).
+- `figures/fig_exp11_three_models.png`: task success (Wilson 95% CI) for
+  all three models: the model trained with forecasting in its deployed
+  inference mode (grey), the same model with its forecast switched off
+  (on for LDA-1B), and the models trained without forecasting.
 
 ## Interpretation
 
@@ -102,6 +105,8 @@ with forecasting, forecast on (bootstrap 95% CI, exact McNemar).
   compute** (−12 pp). At an equal number of policy samples co-training is
   at most 1.3 pp better (upper end of the CI), so the forecasting
   objectives give the policy no measurable benefit per policy sample.
+  Switching the forecast on at inference does not change this (28/150,
+  still 9 pp below 100k action-only training).
 
 Limits: one training run per variant (run-to-run training noise not
 measured). F1-VLA: only the finetune is varied; both models inherit

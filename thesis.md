@@ -888,14 +888,20 @@ fewer policy samples and the forecasting objectives themselves stays open.
 What the control does bound: at an equal number of policy samples,
 co-training is at most 1.3 pp better (upper end of the 95% CI), so the
 forecasting objectives give the policy no measurable benefit per policy
-sample. One training seed per run. The deployed LDA-1B policy does not
+sample. With its forecast switched on at inference (the world-model-on
+mode of Experiment 1), the co-trained model reaches 28/150 (18.7%
+[13.2, 25.7]; +2.7 pp [−3.3, +8.7], p = 0.52 against forecast off), still
+below 100k action-only training (−9.3 pp [−18.0, −1.3], p = 0.044) and not
+distinguishable from 25k action-only training (−4.0 pp [−12.0, +4.0],
+p = 0.43): forecasting at inference does not make up for what co-training
+cost. One training seed per run. The deployed LDA-1B policy does not
 forecast at inference, so this tests the "useful only in training" half of
 the question directly
 (`LDA-1B/eval/robocasa/experiment11/README.md`).
 
-![Experiment 11, all three models: closed-loop success with and without forecasting in training (grey: with forecasting; Wilson 95% intervals).](figures/fig_exp11_three_models.png)
+![Experiment 11, all three models: closed-loop success of the model trained with forecasting (grey: deployed inference mode; next bar: its forecast switched off, or on for LDA-1B) and of models trained without forecasting (Wilson 95% intervals).](figures/fig_exp11_three_models.png)
 
-*Figure: Experiment 11, all three models: closed-loop success with and without forecasting in training (grey: with forecasting; Wilson 95% intervals).*
+*Figure: Experiment 11, all three models: closed-loop success of the model trained with forecasting (grey: deployed inference mode; next bar: its forecast switched off, or on for LDA-1B) and of models trained without forecasting (Wilson 95% intervals).*
 
 ### 6.7 Experiment 12 — BridgeData pipeline audit
 Episode overlap, language annotations, frame sampling, action coordinates

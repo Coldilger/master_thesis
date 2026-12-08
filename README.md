@@ -244,7 +244,9 @@ mimic-video without its Bridge video finetune: 1/96 vs. 46/96, but that
 stage is also its only adaptation to Bridge images. LDA-1B trained on
 actions only: 42/150 vs. 24/150 co-trained (+12.0 pp [+4.0, +20.0]); at an
 equal number of policy samples (34/150) co-training is at most 1.3 pp
-better. Thesis §6.6 ·
+better; with its forecast on at inference the co-trained model reaches
+28/150 (+2.7 pp [−3.3, +8.7]), still below action-only (−9.3 pp,
+p = 0.044). Thesis §6.6 ·
 [F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment11_nogenloss/README.md) ·
 [mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment11_backbone/README.md) ·
 [LDA-1B](https://github.com/Coldilger/LDA-1B/blob/bridge-finetune/eval/robocasa/experiment11/README.md)
