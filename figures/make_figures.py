@@ -530,7 +530,7 @@ EXP67_PANELS = [
         ("real t\nrepeated", 1, 96), ("real next\n56 frames", 44, 96)]),
     ("LDA-1B, forecast-on mode (RoboCasa, 150 ep.; control 62/150)", C["lda"], ("control", 62, 150), [
         ("own\n-2", 66, 150), ("own\n-1", 57, 150), ("own\n+1", 56, 150), ("own\n+2", 59, 150),
-        ("same task,\nother scene", 56, 150), ("same scene,\nother task", 62, 150), ("other scene\nand task (milk)", 57, 150),
+        ("same task,\nother scene", 56, 150), ("same scene,\nother instr.\n(= Exp. 8)", 62, 150), ("other scene\nand task (milk)", 57, 150),
         ("real\nt-12", 32, 150), ("real\nt", 35, 150), ("real\nt+4", 49, 150), ("real t+16\n(oracle)", 52, 150),
         ("real\nt+48", 52, 150), ("real\nt+96", 57, 150)]),
 ]

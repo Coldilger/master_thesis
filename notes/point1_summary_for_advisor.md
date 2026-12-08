@@ -25,19 +25,21 @@ conditions in closed loop.
      216 episodes for F1-VLA, 72 for mimic-video); unrelated scene = Eggplant's forecast for
      the table tasks and Carrot's for Eggplant.
    - RoboCasa (LDA-1B, cup task): each episode is its own generated
-     kitchen, so same task = the next scene of our set; different task,
-     same scene = the same scene with the forecast generated for the
-     instruction "pick up the can …" (the run of point 7; no can is present,
-     so this other task cannot be carried out, see point 7's limitation);
-     unrelated scene = the forecast of
+     kitchen, so same task = the next scene of our set. No other task
+     exists in the same kitchen, so the only possible "different task, same
+     scene" donor is the same kitchen with the forecast generated for
+     another instruction, "pick up the can …". This is exactly the
+     instruction swap of Experiment 8; its run is reused here, not
+     repeated (no can is present, so this other task cannot be carried
+     out, see Experiment 8's limitation). Unrelated scene = the forecast of
      another trained task, milk to microwave (another fixture and object).
 3. What "forecast" means per model:
-   - F1-VLA: the forecast image tokens (as in point 7);
+   - F1-VLA: the forecast image tokens (as in Experiment 8);
    - mimic-video: the future part of what the action decoder reads from
      the video model; the part for the observed frames stays its own;
    - LDA-1B: the deployed policy does not forecast, so this runs in the
      mode where it forecasts the frame 16 steps ahead and the action is
-     computed from it (as in points 4 and 7).
+     computed from it (as in Experiments 8 and 9).
 4. **Identical saved states:** at every decision the action is computed
    twice from the same state and the same action noise: once with the own
    forecast, once with the donor's. The change is compared with the change
@@ -77,8 +79,9 @@ forecast, as a multiple of the change from re-drawing the own forecast.
 - **LDA-1B** (RoboCasa, 150 episodes; control 62/150 [34, 49]%)
   - same task, another scene: 56/150 [30, 45]%, −4.0 pp [−10.7, +2.7],
     p = 0.36; single decision 2.3×;
-  - same scene, another task: 62/150 [34, 49]%, +0.0 pp [−8.7, +8.7],
-    p = 1.0 (single decision: see point 7);
+  - same scene, another instruction (Experiment 8's run): 62/150
+    [34, 49]%, +0.0 pp [−8.7, +8.7], p = 1.0 (single decision: see
+    Experiment 8);
   - other scene and task: 57/150 [31, 46]%, −3.3 pp [−10.7, +4.0],
     p = 0.49; 2.6×.
 
@@ -98,15 +101,15 @@ forecast, as a multiple of the change from re-drawing the own forecast.
 - **mimic-video fails with any forecast that is not its own**, and the
   further the donor is from the episode, the worse: another episode of
   the same task keeps 18 of 46 successes, the other scene none.
-- This agrees with point 7: a forecast made for another goal does not
+- This agrees with Experiment 8 (instruction swap): a forecast made for another goal does not
   redirect F1-VLA's or LDA-1B's action. Their actions are not driven by
   the forecast's content.
 
 Limits: in mimic-video the donor's future part is computed from the
 donor's own images and instruction, so it also carries what the donor
 saw, not only what it forecast; a drop cannot be read as "the decoder
-needs the correct forecast" without this caveat (point 6 has the cleaner
-test). LDA-1B is tested in the forecasting mode, not in the deployed one;
+needs the correct forecast" without this caveat (Experiment 7, forecasts
+for other horizons, is the cleaner test). LDA-1B is tested in the forecasting mode, not in the deployed one;
 its intervals allow losses of up to 11 pp. mimic-video one seed; at the
 first decisions of an episode a missing donor is replaced by the nearest
 one (up to 20% of decisions for the other scene), which can only make the

@@ -155,7 +155,9 @@ The forecast is replaced in closed loop by one made for another episode of
 the same task, for another task in the same scene, or for another scene.
 F1-VLA is unaffected (125–131 of 288 against 124/288); mimic-video
 collapses under every replacement (18/96, 8/72, 0/96 against 46/96);
-LDA-1B (forecast-on mode) is unaffected (56–62 of 150 against 62/150).
+LDA-1B (forecast-on mode) is unaffected (56–62 of 150 against 62/150);
+its "another task, same scene" donor is Experiment 8's instruction swap
+(same run, shown again), since each RoboCasa episode is its own kitchen.
 Thesis §6.1 ·
 [F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment6_7_swap/README.md) ·
 [mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment6_7_swap/README.md) ·
