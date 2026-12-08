@@ -51,7 +51,7 @@ forecast on; LDA-1B: forecast off), bootstrap 95% CI, exact McNemar.
 - **F1-VLA** (288 episodes)
   - trained with forecasting, forecast on (deployed): 140/288 [43, 54]%;
   - trained with forecasting, forecast positions removed: 100/288
-    [29, 40]%, −13.9 pp [−20.5, −7.6], p < 0.0001;
+    [29, 40]%, −13.9 pp [−20.1, −7.3], p < 0.0001;
   - trained for actions only: 139/288 [43, 54]%, −0.3 pp [−6.6, +5.9],
     p = 1.0;
   - the forecast of the actions-only model is no longer a forecast: the
