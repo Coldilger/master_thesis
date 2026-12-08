@@ -99,12 +99,20 @@ The three models are chosen to cover the three classes of the taxonomy in
 "World Action Models: A Survey" (Shen et al., 2026, arXiv:2606.20781),
 which sorts methods by what they must generate at inference:
 *Render-and-Decode* (the video backbone runs to pixel output before the
-action — F1-VLA), *Latent-Only* (the inference path stops before pixel
+action — F1-VLA as described in its paper; in the released code it does not,
+see below), *Latent-Only* (the inference path stops before pixel
 decoding — mimic-video) and *Video-Generation-Free* (no video-generation
 backbone on the predictive path; forecasting is learned in a feature latent
 — LDA-1B). The survey argues the field is moving toward generating less of
 the future while keeping what control needs; our Experiment 9 tests this
-directly for mimic-video. *TODO: check each model's placement against the
+directly for mimic-video. In the released code F1-VLA does not render: the
+image decoder is never called (`modeling_f1.py` L636 is commented out), the
+action expert reads only the keys and values of the forecast tokens, and only
+4 of the 10 scales are generated (finest grid 4×4, not the full 16×16 token
+map an image needs; Section 3.1). In practice it therefore acts on a coarse
+latent forecast, like mimic-video, and the two differ in the kind of latent
+(discrete image tokens vs. video-diffusion features) rather than in whether
+pixels are produced. *TODO: check each model's placement against the
 survey's Tables 1–2.*
 
 Models that predict future observations and condition actions on them:

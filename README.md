@@ -29,7 +29,16 @@ repositories:
 | mimic-video | Latent-Only | [Coldilger/mimic-video @ `main`](https://github.com/Coldilger/mimic-video/tree/main) | [`eval/bridge/`](https://github.com/Coldilger/mimic-video/tree/main/eval/bridge) |
 | LDA-1B | Video-Generation-Free | [Coldilger/LDA-1B @ `bridge-finetune`](https://github.com/Coldilger/LDA-1B/tree/bridge-finetune) | [`eval/bridge/`](https://github.com/Coldilger/LDA-1B/tree/bridge-finetune/eval/bridge), [`eval/robocasa/`](https://github.com/Coldilger/LDA-1B/tree/bridge-finetune/eval/robocasa) |
 
-The placement of the three models in the survey's classes still has to be
+F1-VLA is "Render-and-Decode" as its paper describes it. In the released
+code it does not render: the image decoder is never called
+([`modeling_f1.py#L636`](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/f1_vla/src/models/modeling_f1.py#L636)),
+the action expert reads only the keys and values of the forecast tokens, and
+only 4 of the 10 scales are generated
+([`#L610`](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/f1_vla/src/models/modeling_f1.py#L610)),
+too coarse for an image. In practice it acts on a coarse latent forecast,
+like mimic-video (thesis §2.2, §3.1;
+[`notes/f1_category_code_check.md`](notes/f1_category_code_check.md)). The
+placement of the three models in the survey's classes still has to be
 checked against its Tables 1–2.
 
 ## Findings so far
