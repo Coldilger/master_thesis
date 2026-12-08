@@ -20,14 +20,14 @@ success.
    - No sample has a reaching task.
 3. Each sample therefore holds one type, and a comparison between types is
    not possible within them. Instead, for F1-VLA and mimic-video every key
-   closed-loop condition of points 1, 4, 5, 6, 7 and Experiment 1 was split
+   closed-loop condition of Experiments 1, 6, 7, 8, 9 and 11 was split
    by task and tested for whether its effect differs between the four tasks
    (pairs: task × seed × episode; exact permutation test on the episodes
    where only one of the two conditions succeeded).
 
 ## Results
 
-- **F1-VLA** (72 pairs per task, 24 for point 7; 11 conditions): no effect differs
+- **F1-VLA** (72 pairs per task, 24 for Experiment 8; 11 conditions): no effect differs
   significantly between tasks (heterogeneity p ≥ 0.12). Largest spread:
   removing the forecast (zero) costs most on Stack, 29 → 10 of 72,
   −26.4 pp [−38.9, −13.9], against −6.9 to −13.9 pp on the other tasks
@@ -51,7 +51,7 @@ success.
 
 - Within our samples the question by type cannot be answered: each model's
   sample holds one type.
-- Per task, no result of points 1, 4–7 is carried by a single task; the
+- Per task, no result of Experiments 1, 6–9 and 11 is carried by a single task; the
   conclusions hold across all four Bridge tasks.
 - Supplementary LDA-1B run: the forecast has no effect in either type, so
   there is no effect for the type to change; the interval of the
