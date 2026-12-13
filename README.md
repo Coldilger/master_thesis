@@ -183,7 +183,7 @@ Thesis §5.5 ·
 
 ![Experiment 6, all three models](slides/fig/q2_exp6.png)
 
-*Same layout for every closed-loop figure: grey = control (dashed line at its level), Wilson 95% intervals, the paired difference above each bar or n.s., faded bars not significant. Black tick: control of the 3-task subset. Last bar: the real future at the trained horizon (oracle, from Experiment 7).*
+*Same layout for every closed-loop figure: grey = control (dashed line at its level), Wilson 95% intervals, the paired difference above each bar or n.s., faded bars not significant. Black tick: control of the 3-task subset. Last bar: the real future at the trained horizon (oracle, Experiment 2 in closed loop).*
 
 The forecast is replaced in closed loop by one made for another episode of
 the same task, for another task in the same scene, or for another scene.
@@ -202,7 +202,7 @@ Thesis §6.1 ·
 
 ![Experiment 7, all three models](slides/fig/q3_exp7.png)
 
-*Same layout for every closed-loop figure: grey = control (dashed line at its level), Wilson 95% intervals, the paired difference above each bar or n.s., faded bars not significant. −2…+2: own forecast from that many decisions earlier or later; real now = current frame repeated (no motion); the oracle is in the Experiment 6 figure. All real-frame offsets: [`fig_exp7_three_models.png`](figures/fig_exp7_three_models.png).*
+*Same layout for every closed-loop figure: grey = control (dashed line at its level), Wilson 95% intervals, the paired difference above each bar or n.s., faded bars not significant. −2…+2: own forecast from that many decisions earlier or later; real now = current frame repeated (no motion); the oracle (Experiment 2) is in the Experiment 6 figure. All real-frame offsets: [`fig_exp7_three_models.png`](figures/fig_exp7_three_models.png).*
 
 The forecast is replaced by the model's own forecast from 1–2 decisions
 earlier or later, or by a real camera frame from the past, the present or

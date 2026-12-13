@@ -536,7 +536,7 @@ not separate forecast from perception (6.2 has the cleaner pair).
 
 ![Experiment 6, all three models](slides/fig/q2_exp6.png)
 
-*Figure: Experiment 6. Closed-loop success when the forecast comes from another episode, task or scene, and (last bar, Experiment 7's oracle) when it is the real future at the trained horizon; the control feeds back the decision's own forecast. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant. Black tick: control of the 3-task subset.*
+*Figure: Experiment 6. Closed-loop success when the forecast comes from another episode, task or scene, and (last bar, Experiment 2's oracle in closed loop) when it is the real future at the trained horizon; the control feeds back the decision's own forecast. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant. Black tick: control of the 3-task subset.*
 
 ### 6.2 Experiment 7 — Horizon-shifted foresight
 Inject futures predicted for earlier or later horizons than the action
