@@ -1,0 +1,12 @@
+<section id="q2b">
+<p class="eyebrow">Experiment 2 · Same saved state, observation and action noise; only the forecast replaced · 2 of 2</p>
+<h2>Does the content of the forecast matter?</h2>
+<p class="metric"><b>Metric:</b> change of the action, % of its size (mean, log scale). Grey: another action-noise draw, for scale. Panels are not comparable with each other.</p>
+<div class="takeaways">
+<div class="tk f1"><h3>F1-VLA</h3><p>Every replacement moves the action by 0.3%; another noise moves it by 79%.</p></div>
+<div class="tk mimic"><h3>mimic-video</h3><p>Real future 10%, wrong episode 14%, still frame 26%: content moves the action.</p></div>
+<div class="tk lda"><h3>LDA-1B</h3><p>0.2–0.7%, below another noise (1.6%), in a typical decision.</p></div>
+</div>
+<img class="fig" src="/_blob/87ad963f3bc8aed64fcf86b2b8ae0031" alt="Dot plots of the change of the action on a log scale. F1-VLA: 0.26% for every replacement against 79% for another noise. mimic-video: 8.4% own resample, 10.4% oracle, 13.7% other episode, 26.4% real now, 26.1% other noise. LDA-1B: 0.22% own forecast, 0.29% oracle, 0.5% other episode, 0.65% real now, 1.58% other noise." style="width:1520px;height:532px">
+<aside>Each decision of the closed-loop runs is saved and replayed with the same observation, state and action start noise; only the forecast is replaced, and the change is ||a′ − a|| / ||a||. Own resample: the model’s own forecast drawn again with another seed (LDA: its own forecast against the deployed action without one). Oracle: the real future at the trained horizon. Other episode: the forecast or frame of another episode. Real now: the current frame in place of the future. F1: 288 episodes, 5400 decisions; mimic: 96 episodes, 1440 decisions; LDA: 150 scenes, 8850 decisions. Medians are lower (F1 0.19%, LDA 0.13–0.15%); single decisions can change by tens of percent. Sizes are relative to each model’s own action representation, so only the comparison inside a panel is meaningful.</aside>
+</section>

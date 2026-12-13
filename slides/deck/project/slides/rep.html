@@ -1,13 +1,14 @@
 <section id="rep">
-<p class="eyebrow">Experiments 4–5 · Pose probes on held-out episodes · LEACE concept erasure</p>
+<p class="eyebrow">Experiments 4–5 · Pose probes on frozen hidden states · LEACE concept erasure</p>
 <h2>What does the representation encode?</h2>
+<p class="metric"><b>Metric:</b> gain of a small probe head, trained on frozen hidden states to predict the end-effector pose, over a constant predictor (% lower error on held-out episodes). Below 0: the pose cannot be read.</p>
 <div class="split">
-<img src="/_blob/5b77e5969ec7984f43026f704642b2c9" alt="Probe gain over a constant predictor: F1-VLA −254% current and −19% future pose; mimic-video −251% and +1%; LDA-1B linear −229% and +41%; LDA-1B MLP +59% and +66%." style="width:880px;height:458px;object-fit:contain">
+<img src="/_blob/5b77e5969ec7984f43026f704642b2c9" alt="Probe gain over a constant predictor: F1-VLA −254% current and −19% future pose; mimic-video −251% and +1%; LDA-1B linear −229% and +41%; LDA-1B MLP +59% and +66%." style="width:860px;height:447px;object-fit:contain">
 <div class="col">
-<div class="point f1"><h3>F1-VLA, mimic-video</h3><p>End-effector pose cannot be read, linear or MLP. Erasing episode identity does not reveal it.</p></div>
-<div class="point lda"><h3>LDA-1B</h3><p>An MLP reads current and future pose. Mostly one linear direction: erasing it drops current pose from +59% to −11%.</p></div>
-<div class="point neutral"><h3>Reading</h3><p>Probing shows what is encoded, not what is used; the causal tests are the closed-loop experiments.</p></div>
+<div class="point f1"><h3>F1-VLA, mimic-video</h3><p>Pose cannot be read, by a linear or a small nonlinear probe. Erasing episode identity does not reveal it.</p></div>
+<div class="point lda"><h3>LDA-1B</h3><p>A nonlinear probe reads current and future pose; erasing one linear direction removes most of it.</p></div>
+<div class="point neutral"><h3>Under re-check</h3><p>The linear probes likely lack an intercept, which alone would explain the −250% bars. Test running.</p></div>
 </div>
 </div>
-<aside>Gain = improvement of the probe over the best constant predictor on held-out episodes; below zero the pose cannot be read. Future pose = 5 steps ahead. LDA future pose keeps a smaller residual after erasure (+65.7% → +13.4%).</aside>
+<aside>Probe = a small head (linear ridge or a 2-layer MLP) trained from scratch on hidden states extracted from the frozen model, with a train/validation split by episode. F1-VLA: the generation expert’s output tokens; mimic-video: the video model’s features read by the decoder; LDA-1B: the shared backbone’s tokens. Experiment 5 erases a concept with LEACE and probes again: erasing episode identity does not make pose readable in F1 or mimic; in LDA, erasing current pose’s linear direction drops the MLP from +59% to −11%. Suspected flaw: the ridge probe predicts with mean zero on the training split (standardised features, no intercept, uncentred targets), so it cannot output the average pose; MLPs have a bias and give −0.1% (F1), −7.7% (mimic), +60% (LDA). A rerun of the original and corrected probe on re-extracted F1 features is running.</aside>
 </section>

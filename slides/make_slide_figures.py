@@ -186,9 +186,9 @@ def q6_training():
     three("q6_exp11", [
         ("F1-VLA", ("with forecast\nloss", 140, 288), [("without\n(action only)", 139, 288, False)]),
         ("mimic-video", ("Bridge video\nfinetune", 46, 96), [("no Bridge\nvideo finetune", 1, 96, True)]),
-        ("LDA-1B", ("co-trained", 24, 150), [
-            ("co-trained,\nforecast on", 28, 150, False), ("action only,\nsame compute", 42, 150, True),
-            ("action only,\nsame # actions", 34, 150, False)]),
+        ("LDA-1B", ("co-trained\n100k", 24, 150), [
+            ("co-trained,\nforecast on", 28, 150, False), ("action only\n100k", 42, 150, True),
+            ("action only\n25k", 34, 150, False)]),
     ], widths=[2.4, 2.4, 4.4])
 
 
@@ -231,6 +231,40 @@ def rep_probing():
     plt.close(fig)
 
 
+# --- Q2b, Experiment 2: action shift at single decisions ---------------------------
+def q2b_shift():
+    """Change of the action when only the forecast is replaced (same state,\n    observation and action noise), % of the action's norm; mean and 95% CI.\n    Grey = another action-noise draw, the reference for 'a lot'."""
+    panels = [
+        ("F1-VLA", [("own\nresample", 0.26, 0.24, 0.29), ("oracle", 0.26, 0.24, 0.28),
+                    ("other\nepisode", 0.26, 0.24, 0.28), ("real\nnow", 0.26, 0.24, 0.29)], ("other\nnoise", 79.0, 76.5, 81.4)),
+        ("mimic-video", [("own\nresample", 8.4, 7.6, 9.3), ("oracle", 10.4, 9.4, 11.7),
+                         ("other\nepisode", 13.7, 12.3, 15.2), ("real\nnow", 26.4, 24.8, 28.0)], ("other\nnoise", 26.1, 25.2, 27.0)),
+        ("LDA-1B", [("own\nforecast", 0.22, 0.20, 0.25), ("oracle", 0.29, 0.25, 0.33),
+                    ("other\nepisode", 0.50, 0.41, 0.61), ("real\nnow", 0.65, 0.58, 0.72)], ("other\nnoise", 1.58, 1.47, 1.71)),
+    ]
+    fig, axes = plt.subplots(1, 3, figsize=(16, 5.6))
+    for ax, (model, rows, ref) in zip(axes, panels):
+        c = COL[model]
+        allr = rows + [ref]
+        for i, (lab, m, lo, hi) in enumerate(allr):
+            col = CTRL if i == len(allr) - 1 else c
+            ax.plot([i, i], [lo, hi], color=INK, lw=1.2, zorder=2)
+            ax.plot(i, m, "o", ms=13, color=col, zorder=3)
+            ax.text(i, hi * 1.45, f"{m:g}%", ha="center", va="bottom", fontsize=16, fontweight="bold")
+        ax.axhline(ref[1], color=SOFT, lw=1.2, ls=(0, (4, 3)), zorder=1)
+        ax.set_yscale("log")
+        ax.set_ylim(0.1, 400)
+        ax.set_yticks([0.1, 1, 10, 100], ["0.1%", "1%", "10%", "100%"])
+        ax.minorticks_off()
+        ax.set_xticks(range(len(allr)), [r[0] for r in allr], fontsize=13.5)
+        ax.tick_params(axis="x", length=0, pad=8)
+        ax.set_xlim(-0.6, len(allr) - 0.4)
+        ax.set_title(model, color=c)
+    fig.tight_layout(w_pad=3)
+    fig.savefig(OUT / "q2b_exp2.png")
+    plt.close(fig)
+
+
 if __name__ == "__main__":
-    q1_needed(); q2_content(); q3_timing(); q4_goal(); q5_compute(); q6_training(); q7_adapt(); rep_probing()
+    q1_needed(); q2_content(); q3_timing(); q4_goal(); q5_compute(); q6_training(); q7_adapt(); rep_probing(); q2b_shift()
     print(sorted(p.name for p in OUT.glob("*.png")))

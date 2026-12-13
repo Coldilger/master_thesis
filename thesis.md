@@ -387,6 +387,15 @@ the same swap gives 0/24 on the other three tasks (p = 0.056). Tables:
   and that difference was not measured separately) and oracle − static −16.0
   pp [−17.3, −14.7]: here the content of the future tokens does move the
   action, but these tokens also carry what the model saw.
+
+*Closed loop (run together with Experiment 7, same paired episodes and
+control).* Driving the robot with the real future at the trained horizon in
+place of the forecast does not raise success for any model: F1-VLA 123/288
+against 124/288 (the frame 3 steps ahead); mimic-video 44/96 against 46/96
+(−2.1 pp [−10.4, +6.2], p = 0.82; the true next 56 frames through the
+training construction); LDA-1B 52/150 against 62/150 (−6.7 pp [−14.0, +0.7],
+p = 0.12; the frame 16 steps ahead, forecast-on mode). The true future is no
+better than the model's own forecast.
 - **LDA-1B: withdrawn 2026-12-01.** The reported 0.90 vs 0.75 L1 (oracle and
   forecast actions against a zero-action baseline, "far from each other")
   averages over all 138 output dimensions, 109 of them padding noise drawn
@@ -536,7 +545,7 @@ branch expects: does the *timing* of the predicted event matter?
 *F1-VLA (2026-11-25, "later" conditions rerun 2026-11-28; same runs as
 6.1).* F1's own forecast from 1–2 decisions earlier or later, and the real
 camera frame from 4 steps before to 16 steps after the current one,
-including the trained horizon t+3 (an oracle of the true future), all stay
+including the trained horizon t+3 (the oracle condition, reported with Experiment 2 in §5.2), all stay
 within ±1.7 pp of the control (119–129/288, all p ≥ 0.50). Timing does not
 matter, and neither does knowing the real future. The "later" conditions
 simulate the future in a separate copy of the environment that replays the

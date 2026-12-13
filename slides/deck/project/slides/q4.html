@@ -1,11 +1,13 @@
 <section id="q4">
-<p class="eyebrow">Experiment 8 · Instruction the action reads · instruction the forecast was made for (A = task, B = competing)</p>
+<p class="eyebrow">Experiment 8 · Instruction–forecast conflict · A = the scene’s task, B = a competing instruction</p>
 <h2>Does the action follow the goal or the forecast?</h2>
+<p class="metric"><b>Metric:</b> success on task A, % of paired episodes. Bar label = instruction the action reads · instruction the forecast was made for.</p>
+<p class="defs">B for F1-VLA and mimic-video: the mirrored instruction, objects swapped (“green cube on yellow” → “yellow cube on green”). B for LDA-1B: “can” instead of “cup”; there is no can in the scene.</p>
 <div class="takeaways">
-<div class="tk f1"><h3>F1-VLA</h3><p>The goal it reads. A forecast made for B changes nothing.</p></div>
-<div class="tk mimic"><h3>mimic-video</h3><p>The forecast: with no direct route, it follows the instruction encoded in its future tokens.</p></div>
-<div class="tk lda"><h3>LDA-1B</h3><p>The text it reads (−16 pp under B, either forecast). Weak test: no second feasible goal.</p></div>
+<div class="tk f1"><h3>F1-VLA</h3><p>The goal it reads. Under B it moves the other object; a forecast made for B changes nothing.</p></div>
+<div class="tk mimic"><h3>mimic-video</h3><p>The forecast: with no direct route, it follows the instruction in its future tokens.</p></div>
+<div class="tk lda"><h3>LDA-1B</h3><p>The text it reads (−16 pp under B, either forecast). B is not doable, so it still does A, worse.</p></div>
 </div>
-<img class="fig" src="/_blob/1563f25b4b3994baa4ebed1f60195997" alt="Bar charts of task-A success for the four combinations of read instruction and forecast instruction. F1-VLA: 43%, 44%, 0%, 0%. mimic-video: 48%, 0%, 50%, 0%. LDA-1B: 41%, 41%, 24%, 26%." style="width:1600px;height:560px">
-<aside>Cue-conflict design (Geirhos et al., 2019); the swap is an interchange intervention (Geiger et al., 2021). B for Bridge = the mirrored instruction (objects swapped). F1, 96 episodes: A·B 42 vs 41; under B the robot moves the other object (40/96). mimic: the “read” part is the observed-frame tokens; observed A with future B never completes A (0/96), observed B with future A 48/96. Single decisions: mimic’s action moves 79–93% toward the future tokens’ instruction, F1’s 1–2%, LDA’s 1–3%. LDA: the cup scene has no second goal LDA can carry out, so this shows only that text disturbs the action and the forecast does not.</aside>
+<img class="fig" src="/_blob/1563f25b4b3994baa4ebed1f60195997" alt="Bar charts of task-A success for the four combinations of read instruction and forecast instruction. F1-VLA: 43%, 44%, 0%, 0%. mimic-video: 48%, 0%, 50%, 0%. LDA-1B: 41%, 41%, 24%, 26%." style="width:1400px;height:490px">
+<aside>Cue-conflict design (Geirhos et al., 2019); the swap is an interchange intervention (Geiger et al., 2021). F1 and mimic: on Bridge, B is a real competing goal (on Spoon and Stack the robot moves the other object in 19/24 episodes under B), so 0% on A means the model obeyed B. F1, 96 episodes: A·B 42 vs 41. mimic has no direct text route: “read” is the observed-frame tokens computed under A or B, the forecast is the future-frame tokens; observed A + future B never completes A (0/96), observed B + future A 48/96. LDA, 150 episodes: the cup scene has no second feasible goal. Three Bs were tried: “can” (shown), “the vegetable” (6-episode check: the robot still went to the cup) and “close the drawer” (the last subgoal of A; no cell differed from the control). Its RoboCasa checkpoint was trained on tasks that each have their own scene, so the scene largely fixes the task. So for LDA the test shows that the text disturbs the action and the forecast does not, not that it would go for another goal.</aside>
 </section>

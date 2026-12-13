@@ -1,11 +1,12 @@
 <section id="q3">
 <p class="eyebrow">Experiment 7 · Own forecast from 1–2 decisions earlier (−) or later (+), or the real current frame (no motion)</p>
 <h2>Does the timing of the forecast matter?</h2>
+<p class="metric"><b>Metric:</b> task success in closed loop, % of paired episodes. Control: the model’s own forecast, on time.</p>
 <div class="takeaways">
 <div class="tk f1"><h3>F1-VLA</h3><p>No. Shifted forecasts and a still frame give the same success.</p></div>
 <div class="tk mimic"><h3>mimic-video</h3><p>Yes. One decision off costs ~34 pp, a still frame 47 pp: it reads the motion.</p></div>
 <div class="tk lda"><h3>LDA-1B</h3><p>Own shifts: no effect. A real current frame costs 18 pp.</p></div>
 </div>
-<img class="fig" src="/_blob/c06ec1fa186ae932535f98897ac7d07f" alt="Bar charts of success with time-shifted forecasts: F1-VLA flat around 43%; mimic-video 1% to 14% for shifted forecasts and 1% for the still current frame; LDA-1B flat except 23% for the real current frame." style="width:1600px;height:560px">
-<aside>Closed loop, same runs and controls as the previous slide. F1 control 124/288: all conditions 119–129, p ≥ 0.50; real frames 4 steps back to 16 ahead give the same. mimic control 46/96: own −2/−1/+1/+2 = 1/13/13/0 (Holm p ≤ 4e-07); the real current frame repeated (no motion) 1/96, while the real next frames with the same construction give 44/96 (previous slide), so the decoder reads the motion in its future tokens and it has to match the episode’s actual next moments. LDA control 62/150: own shifts 56–66 (n.s.); real frame now 35 (−18.0 pp, Holm p = 0.001), 12 steps back 32 (−20 pp); frames further ahead (t+48, t+96) n.s. The LDA loss sits in the arm and waist part of the action.</aside>
+<img class="fig" src="/_blob/c06ec1fa186ae932535f98897ac7d07f" alt="Bar charts of success with time-shifted forecasts: F1-VLA flat around 43%; mimic-video 1% to 14% for shifted forecasts and 1% for the still current frame; LDA-1B flat except 23% for the real current frame." style="width:1520px;height:532px">
+<aside>Same runs and controls as the content slide. Real now: the current frame put where the future should be, i.e. the model is told “nothing will move”. F1 control 124/288: all conditions 119–129, p ≥ 0.50; real frames from 4 steps back to 16 ahead give the same. mimic control 46/96: own −2/−1/+1/+2 = 1/13/13/0 (Holm p ≤ 4e-07); the still frame 1/96, while the real next frames built the same way give 44/96, so the decoder reads the motion in its future tokens. Its decoder is an inverse-dynamics model (“which action turns now into this future?”); a still future answers “do nothing”. LDA control 62/150: own shifts 56–66 (n.s.); real frame now 35 (−18.0 pp, Holm p = 0.001), 12 steps back 32 (−20 pp), 4 ahead 49 (−8.7 pp), 48 and 96 ahead n.s. The loss sits in the arm and waist commands. Reading it as the same “no motion” signal fits, but why it hurts was not tested.</aside>
 </section>

@@ -1,11 +1,12 @@
 <section id="q5">
 <p class="eyebrow">Experiments 9 and 3 · Forecast compute vs success and latency</p>
 <h2>Does more forecast compute buy success?</h2>
+<p class="metric"><b>Metric:</b> task success in closed loop, % of paired episodes, against seconds per decision.</p>
 <div class="takeaways">
 <div class="tk f1"><h3>F1-VLA</h3><p>No. Flat from 1 to 6 forecast scales.</p></div>
 <div class="tk mimic"><h3>mimic-video</h3><p>No. Best at the shallowest steps; deeper forecasts commit to one wrong future.</p></div>
 <div class="tk lda"><h3>LDA-1B</h3><p>No. The forecast adds 30–212% latency and no success.</p></div>
 </div>
-<img class="fig" src="/_blob/d312eb9a90e1c0d275e4cfc271860f67" alt="Success against seconds per decision: F1-VLA flat near 48% from 0.17 to 0.24 s; mimic-video falls from 48% at 1.4 s to 9% at 9.3 s; LDA-1B flat near 40% from 0.26 to 0.8 s." style="width:1600px;height:520px">
+<img class="fig" src="/_blob/d312eb9a90e1c0d275e4cfc271860f67" alt="Success against seconds per decision: F1-VLA flat near 48% from 0.17 to 0.24 s; mimic-video falls from 48% at 1.4 s to 9% at 9.3 s; LDA-1B flat near 40% from 0.26 to 0.8 s." style="width:1520px;height:494px">
 <aside>F1 with action positions matched to the deployed layout: 143/136/140/143 of 288 for 1/2/4/6 scales. mimic: k = 0–4 flat, k = 8 31% (−16.7 pp), k = 16 9% (−38.5 pp); averaging the action over 4 video seeds at k = 16 restores 49%, so the collapse is the decoder committing to one imagined future. LDA: none 67, 1/4/16 steps 57/62/63 of 150. Replanning more often helps no model either: F1 replanning every step −15.6 pp, mimic 0/96 (the grasp sits in later plan steps), LDA flat from 4 to 16 executed actions. Shaded band: Wilson 95% CI.</aside>
 </section>

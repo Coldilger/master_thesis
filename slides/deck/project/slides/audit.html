@@ -1,15 +1,14 @@
 <section id="audit">
-<p class="eyebrow">Experiment 12 · The two Bridge processing pipelines, at training and at evaluation</p>
-<h2>Are the data pipelines consistent?</h2>
+<p class="eyebrow">Experiment 12 · Advisor’s point 9 · Checked at training and at evaluation</p>
+<h2>Do the two BridgeData pipelines agree?</h2>
 <table class="tbl">
-<tr><th style="width:20%">Check</th><th style="width:44%">Finding</th><th style="width:36%">Closed-loop effect</th></tr>
-<tr><td>Orientation</td><td>Our LDA Bridge wrapper moved the arm 77° off (bug, fixed)</td><td>0/288 before and after the fix</td></tr>
-<tr><td>Rotation state</td><td>F1 state 28° off</td><td>+4.9 pp with the exact state, n.s.</td></tr>
-<tr><td>Frame sampling</td><td>F1 history 0.6 s in training, 0.2 s at evaluation</td><td>+0.3 pp with training spacing, n.s.</td></tr>
-<tr><td>Episodes</td><td>LDA drops the 27% without an instruction</td><td>–</td></tr>
-<tr><td>Language</td><td>Evaluation objects appear in ≤1% of training instructions</td><td>–</td></tr>
-<tr><td>mimic-video</td><td>Trains in the simulator’s convention</td><td>–</td></tr>
+<tr><th style="width:20%">Item</th><th style="width:44%">OXE export (F1-VLA; LDA-1B uses a copy)</th><th style="width:36%">Raw-data export (mimic-video)</th></tr>
+<tr><td>Episode overlap</td><td>53,192 episodes; LDA’s copy identical, minus the 27% without an instruction</td><td>Same raw episodes; overlap not countable</td></tr>
+<tr><td>Language</td><td>Same instructions; task objects named in ≤1% of them</td><td>Authors’ annotations (from code)</td></tr>
+<tr><td>Frame sampling</td><td>F1 history 0.6 s in training, 0.2 s at test: no effect</td><td>Matches</td></tr>
+<tr><td>Action coordinates</td><td>World-frame steps (F1); tool-frame steps (LDA)</td><td>Simulator convention, matches</td></tr>
+<tr><td>Orientation</td><td>Bridge pose 90° off the simulator’s; correcting it changes no result</td><td>Trained in the simulator’s convention</td></tr>
 </table>
-<p class="note">Open: LDA-1B scores 0% on Bridge; the cause is not found. All LDA experiments use RoboCasa.</p>
-<aside>Pipelines: OXE bridge_orig_lerobot for F1 (and LDA via a converted copy), raw-data export for mimic. With a third-person camera on RoboCasa, LDA also drops from 48% to 0/50, so its representation does not transfer across viewpoint; that does not explain Bridge, where it was finetuned on third-person frames.</aside>
+<p class="note">No pipeline difference explains any of our results. LDA-1B’s 0% on Bridge stays unexplained, so its experiments use RoboCasa.</p>
+<aside>Two pipelines: the Open X-Embodiment export bridge_orig_lerobot (F1; our LDA Bridge finetunes use a converted copy, compared on 300 episodes) and the authors’ export of the raw BridgeData V2 (mimic; its data is not released, so it was checked from code). Every mismatch was tested in closed loop on 288 paired episodes: F1 with the training history spacing +0.3 pp; F1 with the exact rotation state +4.9 pp (n.s.); our LDA Bridge wrapper missed the 90° rotation (arm moved 77° off), fixed: still 0/288.</aside>
 </section>
