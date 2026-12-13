@@ -19,5 +19,15 @@
 <p>Simulation only, one short task type per benchmark, 96–288 episodes per condition, one training run per variant. Real robots, longer tasks or other training runs could behave differently.</p>
 </div>
 </div>
-<aside>mimic seed check (2026-12-09): the wrapper reproduces seed 0 on all 96 episodes; video seed 2 with decoder seed 0 gives 44/96 (n.s.), video seed 0 with decoder seed 2 gives 1/96. Next: more decoder seeds to see how typical seed 0 is.</aside>
+<aside>What “seed” means for each model. The Bridge simulator (SimplerEnv) has no seed at all: the object layout of an episode is fixed by its index, 24 per task, identical in every run and for both models; that is what makes conditions paired. So on Bridge a seed is always the seed of the policy’s own randomness, never of the scene.
+
+F1-VLA samples its forecast tokens and starts its action from random noise. Its seed is set once when the policy starts; after that the generator gives new noise at every decision, and the run is reproducible. Seeds 0, 1, 2 are three runs over the same 96 scenes with three different random streams: 4 tasks × 24 episodes × 3 seeds = 288.
+
+mimic-video’s pipeline creates a new generator with the same seed at every call, i.e. at every decision. So with seed s it gets the same noise at every decision of every episode: one frozen noise sample, not a random stream. Both diffusion parts take their noise from it, the video model and the action decoder.
+
+LDA-1B on RoboCasa: there the seed (bases 1000/2000/3000) fixes the scene, i.e. which kitchen and where the cup is; the policy’s noise was not fixed.
+
+Why this matters for mimic but not for F1: with a stream, an unlucky noise spoils one decision and the next one gets new noise, so runs with different seeds agree. With one frozen noise, an unlucky sample spoils every decision of the run. Hence 46/96, 25/96 and 1/96 for mimic seeds 0, 1, 2.
+
+Seed check (2026-12-09): the wrapper reproduces seed 0 on all 96 episodes; video seed 2 with decoder seed 0 gives 44/96 (n.s.), video seed 0 with decoder seed 2 gives 1/96, so the decoder’s noise decides. Options: report mimic over several fixed decoder seeds, or draw new noise at every decision as F1 does, which departs from how the authors run mimic. Question for the meeting.</aside>
 </section>
