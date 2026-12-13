@@ -106,13 +106,13 @@ def q2_content():
     three("q2_exp6", [
         ("F1-VLA", ("own", 124, 288), [
             ("other\nepisode", 131, 288, False), ("other\ntask", 78, 216, False, (73, 216)),
-            ("other\nscene", 125, 288, False)]),
+            ("other\nscene", 125, 288, False), ("oracle:\nreal future", 123, 288, False)]),
         ("mimic-video", ("own", 46, 96), [
             ("other\nepisode", 18, 96, True), ("other\ntask", 8, 72, True, (25, 72)),
-            ("other\nscene", 0, 96, True)]),
+            ("other\nscene", 0, 96, True), ("oracle:\nreal future", 44, 96, False)]),
         ("LDA-1B", ("own", 62, 150), [
-            ("other\nscene", 56, 150, False), ("other\ninstruction", 62, 150, False),
-            ("other task\n+ scene", 57, 150, False)]),
+            ("other\nscene", 56, 150, False), ("other\ninstr.", 62, 150, False),
+            ("unrelated\n(milk task)", 57, 150, False), ("oracle:\nreal future", 52, 150, False)]),
     ])
 
 
@@ -121,13 +121,13 @@ def q3_timing():
     three("q3_exp7", [
         ("F1-VLA", ("own", 124, 288), [
             ("−2", 121, 288, False), ("−1", 128, 288, False), ("+1", 126, 288, False), ("+2", 124, 288, False),
-            ("real\nnow", 129, 288, False), ("real\nfuture", 123, 288, False)]),
+            ("real\nnow", 129, 288, False)]),
         ("mimic-video", ("own", 46, 96), [
             ("−2", 1, 96, True), ("−1", 13, 96, True), ("+1", 13, 96, True), ("+2", 0, 96, True),
-            ("real\nnow", 1, 96, True), ("real\nfuture", 44, 96, False)]),
+            ("real\nnow", 1, 96, True)]),
         ("LDA-1B", ("own", 62, 150), [
             ("−2", 66, 150, False), ("−1", 57, 150, False), ("+1", 56, 150, False), ("+2", 59, 150, False),
-            ("real\nnow", 35, 150, True), ("real\nfuture", 52, 150, False)]),
+            ("real\nnow", 35, 150, True)]),
     ])
 
 

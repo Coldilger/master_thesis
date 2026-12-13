@@ -1,11 +1,11 @@
 <section id="q2">
-<p class="eyebrow">Experiment 6 · Forecast from another episode, task or scene · control = own forecast</p>
+<p class="eyebrow">Experiments 6, 7 and 2 · Forecast replaced by a wrong one or by the real future (oracle) · control = own forecast</p>
 <h2>Does the content of the forecast matter?</h2>
 <div class="takeaways">
-<div class="tk f1"><h3>F1-VLA</h3><p>No. A foreign forecast moves the action as little as resampling its own (0.2%).</p></div>
-<div class="tk mimic"><h3>mimic-video</h3><p>Yes. Any foreign forecast breaks it, from −29 pp (same task) to −48 pp.</p></div>
-<div class="tk lda"><h3>LDA-1B</h3><p>No significant effect; losses up to ~11 pp not excluded.</p></div>
+<div class="tk f1"><h3>F1-VLA</h3><p>No. Wrong or true content, same success. The real future moves one action by 0.3%.</p></div>
+<div class="tk mimic"><h3>mimic-video</h3><p>Yes. Wrong content costs 29–48 pp; the true future is no better than its own.</p></div>
+<div class="tk lda"><h3>LDA-1B</h3><p>No significant effect, wrong or true. The real future moves one action by 0.3%.</p></div>
 </div>
-<img class="fig" src="/_blob/a6fcbd8e69b3e5344995cffc77cb4f7e" alt="Bar charts of success when the forecast comes from another episode, task or scene: F1-VLA and LDA-1B stay at the control level; mimic-video drops to 19%, 11% and 0%." style="width:1600px;height:560px">
-<aside>F1 control 124/288: other episode 131 (+2.4 pp [−2.1, +6.9]), other task 78/216 vs 73/216, other scene 125. mimic control 46/96: other episode 18 (−29.2 pp, Holm p = 7e-07), other task 8/72 vs 25/72 (−23.6 pp), other scene 0. LDA control 62/150: 56, 62, 57 (all n.s.). Black tick = control of the 3-task subset. Experiment 2 at single decisions: the real future moves F1’s action by 0.3%, LDA’s by 0.29%, mimic’s by 10.4%.</aside>
+<img class="fig" src="/_blob/80c41bd77280ec12c7be84bb0ec67a9c" alt="Bar charts of success when the forecast comes from another episode, task or scene, or is the real future. F1-VLA and LDA-1B stay at the control level throughout; mimic-video drops to 19%, 11% and 0% for wrong forecasts and stays at 46% with the real future." style="width:1600px;height:560px">
+<aside>Bars 2–4 are Experiment 6 (closed loop): forecast from another episode of the same task, another task on the same table, another scene. F1 control 124/288: 131, 78/216 vs 73/216, 125 (all n.s.). mimic control 46/96: 18 (−29.2 pp, Holm p = 7e-07), 8/72 vs 25/72, 0. LDA control 62/150: 56, 62, 57 (n.s.). Last bar is the oracle condition of Experiment 7 (closed loop): the real future at the horizon the model was trained for — F1 the frame 3 steps ahead, 123/288; mimic the true next 56 frames through the training construction, 44/96 (−2.1 pp, p = 0.82); LDA the frame 16 steps ahead, 52/150 (−6.7 pp, p = 0.12). The numbers in the takeaways are Experiment 2: the same oracle at single decisions, same observation and action noise, change of the action relative to its size — F1 0.3%, mimic 10.4%, LDA 0.29%; another action noise draw changes it by 79%, 26% and 1.6%.</aside>
 </section>

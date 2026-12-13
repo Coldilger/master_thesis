@@ -527,7 +527,7 @@ not separate forecast from perception (6.2 has the cleaner pair).
 
 ![Experiment 6, all three models](slides/fig/q2_exp6.png)
 
-*Figure: Experiment 6. Closed-loop success when the forecast comes from another episode, task or scene; the control feeds back the decision's own forecast. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant. Black tick: control of the 3-task subset.*
+*Figure: Experiment 6. Closed-loop success when the forecast comes from another episode, task or scene, and (last bar, Experiment 7's oracle) when it is the real future at the trained horizon; the control feeds back the decision's own forecast. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant. Black tick: control of the 3-task subset.*
 
 ### 6.2 Experiment 7 — Horizon-shifted foresight
 Inject futures predicted for earlier or later horizons than the action
@@ -580,7 +580,7 @@ unusual input; seed 0 only.)
 
 ![Experiment 7, all three models](slides/fig/q3_exp7.png)
 
-*Figure: Experiment 7. Closed-loop success with the model's own forecast from 1–2 decisions earlier (−) or later (+), the real current frame, and the real frame at the trained horizon. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant. Every real-frame offset is in `figures/fig_exp7_three_models.png`.*
+*Figure: Experiment 7. Closed-loop success with the model's own forecast from 1–2 decisions earlier (−) or later (+), and the real current frame (no motion); the oracle (real future) is in the Experiment 6 figure. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant. Every real-frame offset is in `figures/fig_exp7_three_models.png`.*
 
 ### 6.3 Experiment 8 — Instruction–foresight conflict
 Keep the observation, change the instruction, compare futures and actions;
