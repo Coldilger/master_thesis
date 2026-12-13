@@ -18,6 +18,7 @@ shared set of experiments.
 |---|---|
 | [`thesis.md`](thesis.md) | The thesis text. Updated whenever a result lands in one of the model repositories. |
 | [`figures/`](figures) | One figure per experiment, plus [`make_figures.py`](figures/make_figures.py), which rebuilds all of them from the reported numbers (no raw data needed). |
+| [`slides/`](slides) | Status-update deck for the advisor (16.12.2026, source of the Slides artifact) and [`make_slide_figures.py`](slides/make_slide_figures.py), which draws the three-model figures below in one style. |
 | [`notes/`](notes) | Working notes: status of the advisor's task list ([`advisor_tasks_status.md`](notes/advisor_tasks_status.md)), summaries of individual points for the advisor (`point*_summary_for_advisor.md`), explanations of individual checks. Partly in Russian; dated notes are snapshots of that day. |
 
 Code, logs and the full per-experiment write-ups live in the three model
@@ -77,6 +78,18 @@ its forecast differs.
 All closed-loop numbers are paired (same episodes and seeds) with Wilson
 and bootstrap 95% intervals and exact McNemar tests (thesis §4.4).
 
+**Under check (2026-12-13).**
+- *mimic-video rests on one decoder noise sample.* Its pipeline fixes the
+  starting noise for the whole run (seed 0 in every experiment). With seed 1
+  the deployed policy gives 25/96 and with seed 2 1/96, against 46/96; the
+  collapse comes from the decoder's noise, not the video model's (seed 2 only
+  in the video model: 44/96, n.s.; only in the decoder: 1/96). How typical
+  seed 0 is has not been measured
+  ([`seed_check`](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/seed_check/README.md)).
+- *The ridge pose probes of Experiment 4 probably lack an intercept*, which
+  would make the "−250%" current-pose gains an artefact; a direct test on
+  re-extracted F1-VLA features is running (Experiment 4 below).
+
 ## Experiments
 
 Benchmarks: SimplerEnv Bridge, 4 tasks × 24 episodes (F1-VLA with 3 seeds =
@@ -97,13 +110,15 @@ when the list was added to the thesis, 2026-11-02):
 | 5 — action-only model | Experiment 11 |
 | 6 — forecast for an earlier or later horizon | Experiment 7 |
 | 7 — change the instruction, swap forecasts | Experiment 8 |
-| 8 — perturbed starts, object displacement | Experiment 10 (not started) |
+| 8 — perturbed starts, object displacement | Experiment 10 (in progress) |
 | 9 — audit of the BridgeData pipelines | Experiment 12 |
 | 10 — results by task type | rule for every experiment (thesis §4.5); see the end of this section |
 
 ### Experiment 1 — Ablation: replace or remove the forecast
 
-![Experiment 1](figures/fig_exp1_ablation.png)
+![Experiment 1, all three models](slides/fig/q1_exp1.png)
+
+*Same layout for every closed-loop figure: grey = control (dashed line at its level), Wilson 95% intervals, the paired difference above each bar or n.s., faded bars not significant. All conditions: [`fig_exp1_ablation.png`](figures/fig_exp1_ablation.png).*
 
 Also covers advisor's point 2 (internal checks of each ablation); point 3
 (paired episodes and intervals) is a rule for every experiment.
@@ -140,6 +155,14 @@ Thesis §5.3 ·
 ![Experiment 4](figures/fig_exp4_probing.png)
 
 Only LDA-1B's hidden state lets a probe recover the end-effector pose.
+*Suspected flaw, under test:* the ridge probe has no intercept on
+standardised features and uncentred targets, so it cannot output the
+targets' mean; that alone would explain the −250% current-pose gains (the
+MLP probes, which have a bias, give −0.1% for F1-VLA and −7.7% for
+mimic-video). If it holds, the reading for F1-VLA and mimic-video becomes
+"pose is not decodable beyond its mean". Test: original vs. fixed probe on
+re-extracted F1-VLA features
+([`probe_fixed.py`](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment4_probing/probe_fixed.py)).
 Thesis §5.4 ·
 [F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment4_probing/README.md) ·
 [mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment4_probing/README.md) ·
@@ -158,7 +181,9 @@ Thesis §5.5 ·
 
 ### Experiment 6 — Forecast from another episode, task or scene (advisor's point 1)
 
-![Experiment 6, all three models](figures/fig_exp6_three_models.png)
+![Experiment 6, all three models](slides/fig/q2_exp6.png)
+
+*Same layout for every closed-loop figure: grey = control (dashed line at its level), Wilson 95% intervals, the paired difference above each bar or n.s., faded bars not significant. Black tick: control of the 3-task subset.*
 
 The forecast is replaced in closed loop by one made for another episode of
 the same task, for another task in the same scene, or for another scene.
@@ -175,7 +200,9 @@ Thesis §6.1 ·
 
 ### Experiment 7 — Forecast for an earlier or later horizon (advisor's point 6)
 
-![Experiment 7, all three models](figures/fig_exp7_three_models.png)
+![Experiment 7, all three models](slides/fig/q3_exp7.png)
+
+*Same layout for every closed-loop figure: grey = control (dashed line at its level), Wilson 95% intervals, the paired difference above each bar or n.s., faded bars not significant. −2…+2: own forecast from that many decisions earlier or later; real future = trained horizon. All real-frame offsets: [`fig_exp7_three_models.png`](figures/fig_exp7_three_models.png).*
 
 The forecast is replaced by the model's own forecast from 1–2 decisions
 earlier or later, or by a real camera frame from the past, the present or
@@ -202,7 +229,9 @@ forecast between the two instructions changes neither success (+1.0 pp
 [−7.3, +9.4]) nor which object is moved. Thesis §6.3 ·
 [F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment8_conflict/README.md).
 
-![Experiment 8, all three models](figures/fig_exp8_three_models.png)
+![Experiment 8, all three models](slides/fig/q4_exp8.png)
+
+*Task-A success for instruction read directly · instruction the forecast was made for (mimic-video: observed-frame tokens · future tokens). Same layout for every closed-loop figure: grey = control (dashed line at its level), Wilson 95% intervals, the paired difference above each bar or n.s., faded bars not significant.*
 
 LDA-1B behaves like F1-VLA (the text it reads decides; a forecast made for
 another goal changes nothing). mimic-video, which has no direct route for
@@ -213,7 +242,9 @@ with the future of the mirrored instruction it never completes the task.
 
 ### Experiment 9 — Compute vs. performance (advisor's point 4)
 
-![Experiment 9, all three models](figures/fig_exp9_three_models.png)
+![Experiment 9, all three models](slides/fig/q5_exp9.png)
+
+*Success against seconds per decision; filled point = deployed setting; band = Wilson 95% interval.*
 
 F1-VLA (1–6 forecast scales, 288 paired episodes each) and LDA-1B (0–16
 forecast steps, 150 paired episodes each) are flat: more forecast compute
@@ -242,11 +273,28 @@ executing plan step 5 at every step recovers 17/96. Thesis §6.4 ·
 
 ### Experiment 10 — Perturbed starts and object displacement (advisor's point 8)
 
-Not started.
+![Experiment 10, F1-VLA pilot](slides/fig/q7_exp10_pilot.png)
+
+The object is moved sideways mid-episode (as in Diffusion Policy's
+perturbation tests, Chi et al., 2023); the test is whether the forecast's
+effect (with minus without) is larger after a displacement than without one.
+Pairs: F1-VLA deployed vs. its action-only finetune, LDA-1B forecast on vs.
+off, mimic-video 1 vs. 0 denoising steps, and for all three a stale forecast
+(the last one before the displacement, kept for 2 decisions). F1-VLA pilot
+(seed 0, 96 episodes): a 6 cm move at step 8, before any grasp, costs
+−26.0 pp [−36.5, −15.6]; 3 cm −11.5 pp (n.s.); at step 16 almost half the
+episodes have already grasped. A 0 cm run reproduces the baseline in all 96
+episodes. Status 2026-12-13: F1-VLA main runs (step 8, 6 cm, 288 episodes,
+5 conditions) and the LDA-1B pilot are running; mimic-video waits for the
+decoder-seed check. Thesis §6.5 ·
+[F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment10_displace/README.md) ·
+[LDA-1B](https://github.com/Coldilger/LDA-1B/blob/bridge-finetune/eval/robocasa/experiment10_displace/README.md)
 
 ### Experiment 11 — Training without forecasting (advisor's point 5)
 
-![Experiment 11, all three models](figures/fig_exp11_three_models.png)
+![Experiment 11, all three models](slides/fig/q6_exp11.png)
+
+*Same layout for every closed-loop figure: grey = control (dashed line at its level), Wilson 95% intervals, the paired difference above each bar or n.s., faded bars not significant.*
 
 F1-VLA finetuned without its forecasting loss: 139/288 vs. 140/288.
 mimic-video without its Bridge video finetune: 1/96 vs. 46/96, but that
@@ -295,10 +343,15 @@ five more trained tasks finds no forecast effect in either type. Thesis
 
 | Experiment | Question | Thesis |
 |---|---|---|
-| 10 — Perturbed starts | Is foresight useful when the robot has to adapt? | §6.5 — not started |
+| 10 — Object displacement | Is foresight useful when the robot has to adapt? | §6.5 — F1-VLA main runs and LDA-1B pilot running; mimic-video after the seed check |
+| mimic-video decoder seeds | How typical is the one noise sample all mimic results use? | §4.1, §7.3 — 3 seeds measured |
+| Probe intercept | Are the −250% probe gains an artefact? | §5.4 — test running (F1-VLA) |
+
+Deadlines: thesis upload and approval request 15 February 2027, graduation session 24–25 March 2027.
 
 ## Rebuilding the figures
 
 ```bash
-python figures/make_figures.py
+python figures/make_figures.py        # per-experiment figures
+python slides/make_slide_figures.py   # three-model figures in one style
 ```

@@ -192,7 +192,11 @@ authors' RoboCasa checkpoint (67/150 = 44.7% on our seeded scenes).
 
 ### 4.1 Benchmarks and tasks
 SimplerEnv-Bridge, four tasks × 24 episodes: F1-VLA with three seeds
-(288 episodes), mimic-video with the authors' fixed seed (96). RoboCasa-GR1
+(288 episodes), mimic-video with the authors' fixed seed (96). That seed
+fixes one starting noise for the whole run, so every mimic-video result is
+conditional on one noise sample; with seeds 1 and 2 the deployed policy gives
+25/96 and 1/96 instead of 46/96, and the difference comes from the action
+decoder's noise, not the video model's (Section 7.3). RoboCasa-GR1
 tabletop, the cup-to-drawer task, 150 seeded scenes (LDA-1B).
 
 ### 4.2 The five experiments
@@ -361,9 +365,9 @@ another Eggplant episode still succeeds on Eggplant (18/24 vs 21/24) while
 the same swap gives 0/24 on the other three tasks (p = 0.056). Tables:
 `eval/bridge/point10_by_task/` in both repositories.
 
-![Experiment 1. Closed-loop success after replacing or removing the forecast, with Wilson 95% intervals. Grey: the deployed policy on the same episodes.](figures/fig_exp1_ablation.png)
+![Experiment 1, all three models](slides/fig/q1_exp1.png)
 
-*Figure: Experiment 1. Closed-loop success after replacing or removing the forecast, with Wilson 95% intervals. Grey: the deployed policy on the same episodes.*
+*Figure: Experiment 1. Closed-loop success after removing or replacing the forecast. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant. mimic-video's per-step shuffle and frozen first context (both 0/96) are in `figures/fig_exp1_ablation.png`.*
 
 ### 5.2 Experiment 2 — Oracle injection
 - **F1-VLA** *(recomputed 2026-12-01 with matched observation and noise, 288
@@ -414,6 +418,20 @@ F1-VLA and mimic-video: current pose is not recoverable (worse than a
 constant predictor), with linear and MLP probes alike. LDA-1B: an MLP
 recovers both current and future pose where ridge regression fails.
 
+*Under test (2026-12-13).* The ridge probe has no intercept, its features
+are standardised on the train split and its targets are not centred, so its
+predictions have mean zero on the train split and it cannot output the
+targets' mean. For the absolute current pose this alone would make ridge far
+worse than a constant; for the future delta, whose mean is near zero, it would
+not matter. That is the pattern in all three models (ridge current pose
+−254%, −251%, −229%; future near 0%), while the MLP probes, which have a
+bias, give −0.1% (F1-VLA), −7.7% (mimic-video) and +60% (LDA-1B). Its
+cross-validation also picks the regularisation over samples rather than
+episodes. If the flaw is confirmed, the F1-VLA and mimic-video result reads
+"current pose is not decodable beyond its mean", not "far worse than a
+constant", and LDA-1B's linear failure is an artefact too. The test reruns
+the original and the corrected probe on re-extracted F1-VLA features.
+
 ![Experiment 4. Gain of a pose probe over a constant predictor on held-out episodes; below zero means the pose cannot be read.](figures/fig_exp4_probing.png)
 
 *Figure: Experiment 4. Gain of a pose probe over a constant predictor on held-out episodes; below zero means the pose cannot be read.*
@@ -451,8 +469,8 @@ repository; `LDA-1B/eval/robocasa/RESULTS.md`.*
 ## 6. New Experiments (from the advisor's list)
 
 Follow-ups that ask a new question get their own experiment number.
-Status 2026-12-06: all done for the three models except Experiment 10
-(not started). The
+Status 2026-12-13: all done for the three models except Experiment 10
+(in progress). The
 ablation sanity check stays part of Experiment 1, and paired statistics
 and per-task reporting are shared rules (Sections 4.4–4.5).
 
@@ -507,9 +525,9 @@ same table: 8/72 against 25/72 (−23.6 pp, Holm p = 4e-04); the other scene:
 policy. The donors' tokens also carry what the donor saw, so this alone does
 not separate forecast from perception (6.2 has the cleaner pair).
 
-![Experiment 6, all three models: closed-loop success when the forecast is replaced by one from another episode, task or scene (Wilson 95% intervals; grey: control that feeds back the decision's own forecast; black tick: the control of the other-task subset).](figures/fig_exp6_three_models.png)
+![Experiment 6, all three models](slides/fig/q2_exp6.png)
 
-*Figure: Experiment 6, all three models: closed-loop success when the forecast is replaced by one from another episode, task or scene (Wilson 95% intervals; grey: control that feeds back the decision's own forecast; black tick: the control of the other-task subset).*
+*Figure: Experiment 6. Closed-loop success when the forecast comes from another episode, task or scene; the control feeds back the decision's own forecast. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant. Black tick: control of the 3-task subset.*
 
 ### 6.2 Experiment 7 — Horizon-shifted foresight
 Inject futures predicted for earlier or later horizons than the action
@@ -560,9 +578,9 @@ moments: one decision off costs about a third of the successes. The real
 future does not do better than the model's own forecast. (A still video is
 unusual input; seed 0 only.)
 
-![Experiment 7, all three models: closed-loop success when the forecast is replaced by the model's own forecast from earlier or later decisions or by a real camera frame (Wilson 95% intervals; grey: control).](figures/fig_exp7_three_models.png)
+![Experiment 7, all three models](slides/fig/q3_exp7.png)
 
-*Figure: Experiment 7, all three models: closed-loop success when the forecast is replaced by the model's own forecast from earlier or later decisions or by a real camera frame (Wilson 95% intervals; grey: control).*
+*Figure: Experiment 7. Closed-loop success with the model's own forecast from 1–2 decisions earlier (−) or later (+), the real current frame, and the real frame at the trained horizon. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant. Every real-frame offset is in `figures/fig_exp7_three_models.png`.*
 
 ### 6.3 Experiment 8 — Instruction–foresight conflict
 Keep the observation, change the instruction, compare futures and actions;
@@ -696,9 +714,9 @@ read directly and ignore a forecast generated for a competing goal;
 mimic-video, which has no direct route, acts on whatever instruction its
 imagined future encodes.
 
-![Experiment 8, all three models. Left: share of the way the action moves towards the forecast's instruction at single decisions (range over tasks). Right: closed-loop success on task A for each combination of the instruction read directly (mimic-video: observed-frame tokens) and the instruction the forecast was generated under (mimic-video: future-frame tokens); Wilson 95% intervals.](figures/fig_exp8_three_models.png)
+![Experiment 8, all three models](slides/fig/q4_exp8.png)
 
-*Figure: Experiment 8, all three models. Left: share of the way the action moves towards the forecast's instruction at single decisions (range over tasks). Right: closed-loop success on task A for each combination of the instruction read directly (mimic-video: observed-frame tokens) and the instruction the forecast was generated under (mimic-video: future-frame tokens); Wilson 95% intervals.*
+*Figure: Experiment 8. Closed-loop success on task A for each combination "instruction read directly · instruction the forecast was made for" (mimic-video: observed-frame tokens · future-frame tokens). Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant. Single-decision shares: `figures/fig_exp8_three_models.png`.*
 
 ![Experiment 8, F1-VLA, closed loop. For each combination of the instruction the action expert reads directly and the instruction the forecast was generated under: episodes in which task A was completed, A's object was moved, and the other object was moved (of 96, Wilson 95% intervals).](figures/fig_exp8_conflict_closed_loop.png)
 
@@ -797,9 +815,9 @@ all intervals contain 0).
 anywhere: flat for F1-VLA and LDA-1B over a 1.4× and 3.1× range of latency,
 and falling for mimic-video beyond the shallowest steps.
 
-![Experiment 9, all three models: task success against latency per decision. F1-VLA: number of forecast scales, with the action tokens' positions matched (solid) or shifted (dashed); mimic-video: denoising steps of the video model; LDA-1B: denoising steps of the forecast (none = the authors' policy). * marks the deployed setting.](figures/fig_exp9_three_models.png)
+![Experiment 9, all three models](slides/fig/q5_exp9.png)
 
-*Figure: Experiment 9, all three models: task success against latency per decision. F1-VLA: number of forecast scales, with the action tokens' positions matched (solid) or shifted (dashed); mimic-video: denoising steps of the video model; LDA-1B: denoising steps of the forecast (none = the authors' policy). * marks the deployed setting.*
+*Figure: Experiment 9. Task success against seconds per decision. F1-VLA: forecast scales (action positions matched); mimic-video: denoising steps of the video model (log scale); LDA-1B: forecast denoising steps (none = the authors' policy). Filled point: deployed setting; band: Wilson 95% interval. The shifted-position F1-VLA runs are in `figures/fig_exp9_three_models.png`.*
 
 *Replanning frequency, F1-VLA and LDA-1B (same paired episodes).* F1-VLA
 plans 4 actions and executes all 4; executing only the first 2 before the
@@ -823,7 +841,39 @@ steps); LDA-1B is flat from 4 to 16 executed actions.
 
 ### 6.5 Experiment 10 — Perturbed starts and object displacement
 Evaluate from perturbed starting states or after moving an object mid-
-episode: is foresight most useful when the robot has to adapt?
+episode: is foresight most useful when the robot has to adapt? Design:
+mid-episode displacement of the manipulated object, as in Diffusion Policy's
+perturbation tests (Chi et al., 2023). The object is moved sideways
+(perpendicular to the object–target line on Bridge, to the robot–cup line on
+RoboCasa), unless it is already grasped. The quantity of interest is an
+interaction: the effect of the forecast (with minus without) after a
+displacement against the same effect without one, paired by episode. "With"
+and "without" are the trained pairs of earlier experiments: F1-VLA deployed
+vs. its action-only finetune (Experiment 11), LDA-1B forecast on vs. off,
+mimic-video one vs. zero denoising steps. A stale-forecast condition keeps
+the last forecast made before the displacement for the next two decisions
+and is compared with the control that feeds back the fresh one.
+
+*F1-VLA pilot (2026-12-09, deployed, seed 0, 96 episodes).* A run with a
+0 cm move reproduces the baseline in all 96 episodes. Without a move the
+object is never grasped before step 9 (median first grasp at step 14–19 per
+task), so a move at step 8 hits every episode before the grasp; at step 16,
+43 of 96 episodes have already grasped and are not moved. Against 49/96:
+step 8 + 3 cm 38/96 (−11.5 pp [−22.9, 0.0], p = 0.08), step 8 + 6 cm 24/96
+(−26.0 pp [−36.5, −15.6], p < 0.0001), step 16 + 3 cm 45/96 (n.s.), step 16 +
+6 cm 39/96 (−10.4 pp [−17.7, −3.1], p = 0.013). The main runs use step 8 and
+6 cm: a clear effect that leaves room above zero.
+
+*Status 2026-12-13.* F1-VLA main runs (288 episodes; deployed, action-only
+finetune, own-forecast control and stale forecast, all displaced, plus the
+stale forecast without displacement) are running; the undisplaced references
+are existing runs. LDA-1B: the hook is verified (the cup moves by exactly the
+set distance and stays there); the pilot (scenes 1000–1049, step 24 or 72,
+0/3/6 cm) is running. mimic-video waits for the decoder-seed check.
+
+![Experiment 10, F1-VLA pilot](slides/fig/q7_exp10_pilot.png)
+
+*Figure: Experiment 10, F1-VLA pilot. Success after moving the object at step 8 or 16 by 3 or 6 cm. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant.*
 
 ### 6.6 Experiment 11 — Matched action-only baseline
 Same data and training budget without a generation branch (for F1-VLA:
@@ -907,9 +957,9 @@ forecast at inference, so this tests the "useful only in training" half of
 the question directly
 (`LDA-1B/eval/robocasa/experiment11/README.md`).
 
-![Experiment 11, all three models: closed-loop success of the model trained with forecasting (grey: deployed inference mode; next bar: its forecast switched off, or on for LDA-1B) and of models trained without forecasting (Wilson 95% intervals).](figures/fig_exp11_three_models.png)
+![Experiment 11, all three models](slides/fig/q6_exp11.png)
 
-*Figure: Experiment 11, all three models: closed-loop success of the model trained with forecasting (grey: deployed inference mode; next bar: its forecast switched off, or on for LDA-1B) and of models trained without forecasting (Wilson 95% intervals).*
+*Figure: Experiment 11. Closed-loop success of the model trained with forecasting (grey, deployed mode) and of the models trained without it; LDA-1B also with its forecast switched on. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant.*
 
 ### 6.7 Experiment 12 — BridgeData pipeline audit
 Episode overlap, language annotations, frame sampling, action coordinates
@@ -982,7 +1032,12 @@ one is model-specific.
 ### 7.3 Limitations
 Simulation only; one benchmark per model; small episode counts; LDA-1B
 evaluated on RoboCasa rather than Bridge; our F1-VLA finetune is
-undertrained relative to the paper (0.85 vs ~10 epochs).
+undertrained relative to the paper (0.85 vs ~10 epochs). Every mimic-video
+result uses one fixed decoder noise sample (seed 0): the deployed policy gives
+46/96 with it, 25/96 with seed 1 and 1/96 with seed 2; the seed-2 collapse
+comes from the decoder's noise (seed 2 only in the video model: 44/96, n.s.;
+only in the decoder: 1/96). How typical seed 0 is among decoder seeds is not
+yet measured (`mimic-video/eval/bridge/seed_check`).
 
 ---
 
