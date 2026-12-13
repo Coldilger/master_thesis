@@ -1,0 +1,23 @@
+<section id="issues">
+<p class="eyebrow">Open issues and limits</p>
+<h2>What could still change the picture</h2>
+<div class="cards four">
+<div class="card mimic">
+<h3>mimic-video rests on one noise sample</h3>
+<p>The decoder uses one fixed noise for the whole run. Seed 0 (all our runs): 46/96; seed 1: 25/96; seed 2: 1/96, caused by the decoder’s noise, not the video model’s.</p>
+</div>
+<div class="card lda">
+<h3>LDA-1B on Bridge: 0%</h3>
+<p>Cause not found after fixing a wrapper bug, so LDA runs on another benchmark (RoboCasa) than the other two.</p>
+</div>
+<div class="card f1">
+<h3>F1-VLA undertrained</h3>
+<p>Our finetune reaches 48.6% against the paper’s 59.4% (0.85 epochs vs ~10).</p>
+</div>
+<div class="card">
+<h3>Scope</h3>
+<p>Simulation only, one task type per benchmark, 96–288 episodes per condition, one training run per variant.</p>
+</div>
+</div>
+<aside>mimic seed check (2026-12-09): the wrapper reproduces seed 0 on all 96 episodes; video seed 2 with decoder seed 0 gives 44/96 (n.s.), video seed 0 with decoder seed 2 gives 1/96. Next: more decoder seeds to see how typical seed 0 is.</aside>
+</section>

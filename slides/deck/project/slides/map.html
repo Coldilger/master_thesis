@@ -1,0 +1,18 @@
+<section id="map">
+<p class="eyebrow">Experiment map</p>
+<h2>Each question, the experiment that answers it, and its status</h2>
+<table class="tbl">
+<tr><th style="width:42%">Question</th><th style="width:30%">Experiment</th><th style="width:12%">Point</th><th style="width:16%">Status</th></tr>
+<tr><td>Is the forecast needed?</td><td>1 · Ablation</td><td>2, 3</td><td>done</td></tr>
+<tr><td>Does its content matter?</td><td>6 · Replacement, 2 · Oracle</td><td>1</td><td>done</td></tr>
+<tr><td>Does its timing matter?</td><td>7 · Horizon shift</td><td>6</td><td>done</td></tr>
+<tr><td>Goal or forecast: which does the action follow?</td><td>8 · Instruction conflict</td><td>7</td><td>done</td></tr>
+<tr><td>Does more forecast compute help?</td><td>9 · Compute vs success, 3 · Cost</td><td>4</td><td>done</td></tr>
+<tr><td>Does training with forecasting help?</td><td>11 · Action-only baseline</td><td>5</td><td>done</td></tr>
+<tr><td>Does the forecast help the robot adapt?</td><td>10 · Object displacement</td><td>8</td><td style="background:#F6E7C8">in progress</td></tr>
+<tr><td>What does the representation encode?</td><td>4 · Probing, 5 · Erasure</td><td>–</td><td>done</td></tr>
+<tr><td>Are the data pipelines consistent?</td><td>12 · Pipeline audit</td><td>9</td><td>done</td></tr>
+<tr><td>Does it differ by task type?</td><td>Per-task split</td><td>10</td><td>done</td></tr>
+</table>
+<aside>“Point” = number in the advisor’s list of ten. Per-task reporting and paired statistics (points 3 and 10) are rules applied to every experiment. Point 10: our samples contain one task type each (Bridge: short pick-and-place; RoboCasa: place-and-close), so results are split by task instead; no effect differs significantly between tasks.</aside>
+</section>

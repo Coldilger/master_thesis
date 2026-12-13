@@ -1,0 +1,20 @@
+<section id="summary">
+<p class="eyebrow">Summary</p>
+<h2>Three models, three kinds of dependence on the forecast</h2>
+<table class="tbl">
+<tr><th style="width:31%">Question</th><th style="width:23%;color:#C46F1C">F1-VLA</th><th style="width:23%;color:#B03A5B">mimic-video</th><th style="width:23%;color:#5E4FA2">LDA-1B</th></tr>
+<tr><td>Forecast needed?</td><td>slot yes, content no</td><td>yes, with perception</td><td>not used when deployed</td></tr>
+<tr><td>Content matters?</td><td>no</td><td>yes</td><td>no</td></tr>
+<tr><td>Timing matters?</td><td>no</td><td>yes</td><td>no (real frame hurts)</td></tr>
+<tr><td>Action follows</td><td>the goal</td><td>the forecast</td><td>the goal</td></tr>
+<tr><td>More compute helps?</td><td>no</td><td>no, it hurts</td><td>no</td></tr>
+<tr><td>Training with it helps?</td><td>no</td><td>needed (confounded)</td><td>no, it hurts</td></tr>
+<tr><td>Helps to adapt?</td><td>pilot running</td><td>pending</td><td>pending</td></tr>
+</table>
+<div class="takeaways">
+<div class="tk f1"><h3>Content-blind</h3><p>Reads the forecast positions, ignores what is in them.</p></div>
+<div class="tk mimic"><h3>Acts on its future tokens</h3><p>But they are also its view of the scene, and the real future does no better.</p></div>
+<div class="tk lda"><h3>Unused at inference</h3><p>Forecasting objectives cost the policy at equal compute.</p></div>
+</div>
+<aside>No model shows that a future it predicts itself is what makes its actions succeed. Methodological lesson: removing a forecast, the usual evidence for its use, overstates (F1) or confounds (mimic) its role; on-distribution replacements are the reliable test.</aside>
+</section>

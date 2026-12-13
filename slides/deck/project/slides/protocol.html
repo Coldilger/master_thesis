@@ -1,0 +1,24 @@
+<section id="protocol">
+<p class="eyebrow">Methodology</p>
+<h2>One protocol for all three models</h2>
+<div class="cards four">
+<div class="card">
+<h3>Intervene on the forecast only</h3>
+<p>Remove, replace, shift in time, swap between instructions, vary its compute, retrain without it. Observation, state and noise stay fixed.</p>
+</div>
+<div class="card">
+<h3>Closed-loop success is the metric</h3>
+<p>The policy drives the robot in simulation. Secondary: the change of the action at identical states. No offline prediction error.</p>
+</div>
+<div class="card">
+<h3>Paired episodes</h3>
+<p>Every condition runs on the same task instances and seeds as its control. F1: 4 tasks × 24 × 3 seeds = 288. mimic: 96. LDA: 150 seeded scenes.</p>
+</div>
+<div class="card">
+<h3>Paired statistics</h3>
+<p>Successes out of N with Wilson 95% CI, paired difference with bootstrap CI, exact McNemar test, Holm correction across conditions.</p>
+</div>
+</div>
+<p class="note">Benchmarks: SimplerEnv-Bridge, 4 pick-and-place tasks (F1, mimic) · RoboCasa-GR1, cup into drawer (LDA). Control for a replacement = the model’s own forecast fed back through the same hook.</p>
+<aside>Removing the forecast changes the input’s shape, which a network never saw in training; so removal alone cannot separate “needs the information” from “breaks on an unseen input”. On-distribution replacements (another forecast of the same form) are the reliable test, and every replacement has a control that feeds back the model’s own forecast through the same code path.</aside>
+</section>

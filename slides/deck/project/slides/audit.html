@@ -1,0 +1,15 @@
+<section id="audit">
+<p class="eyebrow">Experiment 12 · The two Bridge processing pipelines, at training and at evaluation</p>
+<h2>Are the data pipelines consistent?</h2>
+<table class="tbl">
+<tr><th style="width:20%">Check</th><th style="width:44%">Finding</th><th style="width:36%">Closed-loop effect</th></tr>
+<tr><td>Orientation</td><td>Our LDA Bridge wrapper moved the arm 77° off (bug, fixed)</td><td>0/288 before and after the fix</td></tr>
+<tr><td>Rotation state</td><td>F1 state 28° off</td><td>+4.9 pp with the exact state, n.s.</td></tr>
+<tr><td>Frame sampling</td><td>F1 history 0.6 s in training, 0.2 s at evaluation</td><td>+0.3 pp with training spacing, n.s.</td></tr>
+<tr><td>Episodes</td><td>LDA drops the 27% without an instruction</td><td>–</td></tr>
+<tr><td>Language</td><td>Evaluation objects appear in ≤1% of training instructions</td><td>–</td></tr>
+<tr><td>mimic-video</td><td>Trains in the simulator’s convention</td><td>–</td></tr>
+</table>
+<p class="note">Open: LDA-1B scores 0% on Bridge; the cause is not found. All LDA experiments use RoboCasa.</p>
+<aside>Pipelines: OXE bridge_orig_lerobot for F1 (and LDA via a converted copy), raw-data export for mimic. With a third-person camera on RoboCasa, LDA also drops from 48% to 0/50, so its representation does not transfer across viewpoint; that does not explain Bridge, where it was finetuned on third-person frames.</aside>
+</section>

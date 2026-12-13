@@ -1,0 +1,11 @@
+<section id="q1">
+<p class="eyebrow">Experiment 1 · Ablation · closed-loop success</p>
+<h2>Is the forecast needed at all?</h2>
+<div class="takeaways">
+<div class="tk f1"><h3>F1-VLA</h3><p>The slot must be filled, not informative: removing it costs 14 pp, any replacement costs nothing.</p></div>
+<div class="tk mimic"><h3>mimic-video</h3><p>Every intervention gives 0%, but it also removes the decoder’s only view of the scene.</p></div>
+<div class="tk lda"><h3>LDA-1B</h3><p>The deployed policy has no forecast; switching it on changes nothing.</p></div>
+</div>
+<img class="fig" src="/_blob/6f4905cabd4769f33c5b76b8dd9ba81a" alt="Bar charts of success per condition for F1-VLA, mimic-video and LDA-1B: F1 deployed 49%, tokens removed 35%, other episode 50%, task average 48%; mimic deployed 48%, zeroed, other episode and task average 0%; LDA deployed 45%, forecast on 41%." style="width:1600px;height:560px">
+<aside>F1: removing the tokens 100/288 vs 140/288 (−13.9 pp [−20.1, −7.3]); other episode 144/288 (+1.4 pp), task average 139/288 (−0.3 pp). Removal also shifts the action tokens’ positions by ~709, a layout never seen in training. mimic: all forecast interventions 0/96 vs 46/96 (−47.9 pp [−56.2, −39.6]); at the deployed operating point the future tokens carry the video model’s view of the observed frames, so this cannot separate forecast from perception. LDA: 62 vs 67 of 150 (−3.3 pp [−12.7, +6.0], p = 0.58). Bars: Wilson 95% CI; faded = not significant.</aside>
+</section>

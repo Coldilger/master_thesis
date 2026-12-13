@@ -1,0 +1,11 @@
+<section id="q2">
+<p class="eyebrow">Experiment 6 · Forecast from another episode, task or scene · control = own forecast</p>
+<h2>Does the content of the forecast matter?</h2>
+<div class="takeaways">
+<div class="tk f1"><h3>F1-VLA</h3><p>No. A foreign forecast moves the action as little as resampling its own (0.2%).</p></div>
+<div class="tk mimic"><h3>mimic-video</h3><p>Yes. Any foreign forecast breaks it, from −29 pp (same task) to −48 pp.</p></div>
+<div class="tk lda"><h3>LDA-1B</h3><p>No significant effect; losses up to ~11 pp not excluded.</p></div>
+</div>
+<img class="fig" src="/_blob/a6fcbd8e69b3e5344995cffc77cb4f7e" alt="Bar charts of success when the forecast comes from another episode, task or scene: F1-VLA and LDA-1B stay at the control level; mimic-video drops to 19%, 11% and 0%." style="width:1600px;height:560px">
+<aside>F1 control 124/288: other episode 131 (+2.4 pp [−2.1, +6.9]), other task 78/216 vs 73/216, other scene 125. mimic control 46/96: other episode 18 (−29.2 pp, Holm p = 7e-07), other task 8/72 vs 25/72 (−23.6 pp), other scene 0. LDA control 62/150: 56, 62, 57 (all n.s.). Black tick = control of the 3-task subset. Experiment 2 at single decisions: the real future moves F1’s action by 0.3%, LDA’s by 0.29%, mimic’s by 10.4%.</aside>
+</section>

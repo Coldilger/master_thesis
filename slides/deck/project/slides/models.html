@@ -1,0 +1,28 @@
+<section id="models">
+<p class="eyebrow">Three models, one from each class of the WAM survey (arXiv:2606.20781)</p>
+<h2>Three ways to put a forecast in front of the action</h2>
+<div class="cards">
+<div class="card f1">
+<h3>F1-VLA</h3>
+<p class="cls">Render-and-Decode</p>
+<p>Forecast: 29 discrete image tokens of a future frame (VAR, 4 of 10 scales).</p>
+<p>The action expert attends to them in a shared transformer.</p>
+<p class="stat">48.6% on Bridge · 216 ms per decision</p>
+</div>
+<div class="card mimic">
+<h3>mimic-video</h3>
+<p class="cls">Latent-Only</p>
+<p>Forecast: video-diffusion features after 1 of 35 denoising steps.</p>
+<p>The action decoder reads only these features, so they are also its view of the scene.</p>
+<p class="stat">47.9% on Bridge · 1.06 s per decision</p>
+</div>
+<div class="card lda">
+<h3>LDA-1B</h3>
+<p class="cls">Video-Generation-Free</p>
+<p>Forecast: future frame in DINO latent space, trained as a side task.</p>
+<p>The deployed policy does not forecast; “forecast on” is our composition of two trained tasks.</p>
+<p class="stat">44.7% on RoboCasa · 255 ms (428 ms with forecast)</p>
+</div>
+</div>
+<aside>F1-VLA’s paper describes rendering an image; in the released code the image decoder is never called, so in practice it acts on a coarse latent forecast. Bridge success is our finetune for F1 (paper 59.4%, ours 48.6%) and the authors’ checkpoint for mimic (paper 46.9%). LDA-1B reached 0% on Bridge in our finetunes (cause open), so all LDA experiments run on its authors’ RoboCasa checkpoint.</aside>
+</section>

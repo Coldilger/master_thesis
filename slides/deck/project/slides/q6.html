@@ -1,0 +1,11 @@
+<section id="q6">
+<p class="eyebrow">Experiment 11 · Same data and training budget, without the forecasting objective</p>
+<h2>Does training with forecasting help the policy?</h2>
+<div class="takeaways">
+<div class="tk f1"><h3>F1-VLA</h3><p>No. Without the forecast loss: same success, although its forecast stops forecasting.</p></div>
+<div class="tk mimic"><h3>mimic-video</h3><p>Needed, but confounded: the pair also removes adaptation to Bridge images.</p></div>
+<div class="tk lda"><h3>LDA-1B</h3><p>It hurts: action-only is +12 pp at equal compute, no better at equal action samples.</p></div>
+</div>
+<img class="fig" src="/_blob/ed994eb33cba65b678417aab8e23f3d6" alt="Bar charts: F1-VLA 49% with forecast loss, 48% without; mimic-video 48% with the Bridge video finetune, 1% without; LDA-1B co-trained 16%, co-trained with forecast on 19%, action-only same compute 28%, action-only same number of action samples 23%." style="width:1600px;height:560px">
+<aside>Standard control for auxiliary objectives (e.g. Jaderberg et al., 2017). F1: second Bridge finetune, same checkpoint, data order and 100k steps, forecast loss weight 0 instead of 0.1: 139 vs 140/288 (−0.3 pp [−6.6, +5.9]); forecast token accuracy 0.31 → 0.02. Removing its forecast positions still costs −13.2 pp, so Experiment 1’s drop is a missing input, not lost content. mimic: authors’ second pair without the Bridge video finetune, 1/96 vs 46/96; this finetune is also the only stage that sees Bridge images. LDA: two finetunes from LDA-pretrain, 100k micro-batches; co-training gives the policy ~1/4 of the samples; the 25k action-only run (equal policy samples) bounds the benefit of co-training at +1.3 pp. One training run per variant.</aside>
+</section>
