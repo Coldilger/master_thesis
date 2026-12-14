@@ -438,8 +438,12 @@ and −0.9% and +0.1% for the future delta. So the large negative gains were an
 artefact of the probe. The F1-VLA conclusion does not change (nothing of the
 future delta is decodable), but it now reads "the pooled features carry a
 little of the current pose and none of the future", which is a weaker readout
-than the old figure suggested. mimic-video and LDA-1B use the same function and
-need the same rerun ([details](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment4_probing/README.md)).
+than the old figure suggested. LDA-1B rerun (2026-12-14, 16 new live episodes): the
+original probe again gives −254% for the current pose and +48.5% for the
+future delta; with the intercept and episode-grouped CV, +81.7% and +58.7%. So
+LDA-1B's features carry current and future pose linearly too, and the earlier
+"only nonlinearly" reading was an artefact. mimic-video uses the same function
+and its rerun is running ([details](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment4_probing/README.md)).
 
 ![Experiment 4. Gain of a pose probe over a constant predictor on held-out episodes; below zero means the pose cannot be read.](figures/fig_exp4_probing.png)
 

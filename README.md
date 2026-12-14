@@ -88,8 +88,9 @@ and bootstrap 95% intervals and exact McNemar tests (thesis §4.4).
   ([`seed_check`](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/seed_check/README.md)).
 - *Experiment 4 ridge probe lacked an intercept (tested for F1-VLA,
   2026-12-14).* The −254% current-pose gain was an artefact: with the fix it
-  is +7% to +12%; the future delta stays at about 0%. mimic-video and LDA-1B
-  still need the same rerun (Experiment 4 below).
+  is +7% to +12%; the future delta stays at about 0%. LDA-1B (rerun 2026-12-14): current
+  +82%, future +59% with a linear probe. mimic-video rerun running
+  (Experiment 4 below).
 
 ## Experiments
 
@@ -347,7 +348,7 @@ five more trained tasks finds no forecast effect in either type. Thesis
 |---|---|---|
 | 10 — Object displacement | Is foresight useful when the robot has to adapt? | §6.5 — F1-VLA main runs running; LDA-1B pilot done (step 24, 6 cm: 48% → 12%); mimic-video after the seed check |
 | mimic-video decoder seeds | How typical is the one noise sample all mimic results use? | §4.1, §7.3 — 3 seeds measured |
-| Probe intercept | Are the −250% probe gains an artefact? | §5.4 — yes for F1-VLA (−254% → +12%, future ≈ 0); mimic-video, LDA-1B pending |
+| Probe intercept | Are the −250% probe gains an artefact? | §5.4 — yes: F1-VLA −254% → +12% (future ≈ 0); LDA-1B −254% → +82% (future +59%); mimic-video running |
 
 Deadlines: thesis upload and approval request 15 February 2027, graduation session 24–25 March 2027.
 
