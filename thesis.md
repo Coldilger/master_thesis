@@ -427,19 +427,19 @@ F1-VLA and mimic-video: current pose is not recoverable (worse than a
 constant predictor), with linear and MLP probes alike. LDA-1B: an MLP
 recovers both current and future pose where ridge regression fails.
 
-*Under test (2026-12-13).* The ridge probe has no intercept, its features
-are standardised on the train split and its targets are not centred, so its
-predictions have mean zero on the train split and it cannot output the
-targets' mean. For the absolute current pose this alone would make ridge far
-worse than a constant; for the future delta, whose mean is near zero, it would
-not matter. That is the pattern in all three models (ridge current pose
-−254%, −251%, −229%; future near 0%), while the MLP probes, which have a
-bias, give −0.1% (F1-VLA), −7.7% (mimic-video) and +60% (LDA-1B). Its
-cross-validation also picks the regularisation over samples rather than
-episodes. If the flaw is confirmed, the F1-VLA and mimic-video result reads
-"current pose is not decodable beyond its mean", not "far worse than a
-constant", and LDA-1B's linear failure is an artefact too. The test reruns
-the original and the corrected probe on re-extracted F1-VLA features.
+*Flaw in the ridge probe, tested for F1-VLA (2026-12-14).* The ridge probe
+has no intercept, its features are standardised on the train split and its
+targets are not centred, so its predictions have mean zero on the train split
+and it cannot output the targets' mean. On re-extracted F1-VLA features the
+original probe reproduces the old numbers (current pose −254% on 40 episodes ×
+10 frames, −144% on 1000 × 1); adding the intercept and grouping the
+cross-validation folds by episode gives +12.3% and +7.2% for the current pose
+and −0.9% and +0.1% for the future delta. So the large negative gains were an
+artefact of the probe. The F1-VLA conclusion does not change (nothing of the
+future delta is decodable), but it now reads "the pooled features carry a
+little of the current pose and none of the future", which is a weaker readout
+than the old figure suggested. mimic-video and LDA-1B use the same function and
+need the same rerun ([details](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment4_probing/README.md)).
 
 ![Experiment 4. Gain of a pose probe over a constant predictor on held-out episodes; below zero means the pose cannot be read.](figures/fig_exp4_probing.png)
 
@@ -877,8 +877,15 @@ step 8 + 3 cm 38/96 (−11.5 pp [−22.9, 0.0], p = 0.08), step 8 + 6 cm 24/96
 finetune, own-forecast control and stale forecast, all displaced, plus the
 stale forecast without displacement) are running; the undisplaced references
 are existing runs. LDA-1B: the hook is verified (the cup moves by exactly the
-set distance and stays there); the pilot (scenes 1000–1049, step 24 or 72,
-0/3/6 cm) is running. mimic-video waits for the decoder-seed check.
+set distance and stays there). LDA-1B pilot (2026-12-14, forecast off, scenes
+1000–1049; one decision = 12 low-level steps; the first grasp is never before
+step 75, median 82): at step 24, 0 cm 24/50 (48%, same as the baseline), 3 cm
+21/50 (42%), 6 cm 6/50 (12%); at step 72, 3 cm 13/50, 6 cm 4/50, but there the
+hand is already at the cup and in 11 and 16 scenes the moved cup lands in the
+fingers, so step 72 is not used. At step 24 with 6 cm, the scenes where the cup
+is moved towards the hand account for most of the early contacts (12 of 25,
+1 success). Proposed setting for the main runs: step 24, 6 cm. mimic-video waits
+for the decoder-seed check.
 
 ![Experiment 10, F1-VLA pilot](slides/fig/q7_exp10_pilot.png)
 
