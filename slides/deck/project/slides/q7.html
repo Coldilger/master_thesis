@@ -8,8 +8,8 @@
 <div class="point neutral"><h3>Test</h3><p>Effect of the forecast (with − without) after a displacement vs without one.</p></div>
 <div class="point neutral"><h3>Pairs</h3><p>F1: with vs without forecast loss. LDA: forecast on vs off. mimic: 1 vs 0 denoising steps. All: stale forecast for 2 decisions.</p></div>
 <div class="point f1"><h3>F1 pilot</h3><p>Move at step 8 (before any grasp) by 6 cm: −26 pp, clear effect with room above zero.</p></div>
-<div class="point neutral"><h3>Next</h3><p>F1 main runs (3 seeds); LDA and mimic pilots.</p></div>
+<div class="point lda"><h3>LDA pilot</h3><p>Cup moved 6 cm at step 24 (first grasp ≥ step 75): 48% → 12% on 50 scenes; 3 cm: 42%.</p></div>
 </div>
 </div>
-<aside>Prior work: mid-episode perturbation in Diffusion Policy (Chi et al., 2023). The object is moved perpendicular to the object-to-target line; a run with 0 cm reproduces the baseline episode by episode (96/96). At step 16 almost half the episodes have already grasped the object, so the displacement is skipped there. Pilot: deployed F1, seed 0, 96 episodes, control 49/96.</aside>
+<aside>Prior work: mid-episode perturbation in Diffusion Policy (Chi et al., 2023). The object is moved perpendicular to the object-to-target line; a run with 0 cm reproduces the baseline episode by episode (96/96). At step 16 almost half the episodes have already grasped the object, so the displacement is skipped there. Pilot: deployed F1, seed 0, 96 episodes, control 49/96. LDA pilot (forecast off, RoboCasa scenes 1000–1049, one decision = 12 steps): 0 cm 24/50 (= baseline), 3 cm 21/50, 6 cm 6/50 at step 24; at step 72 the hand is already at the cup and in 11–16 scenes the moved cup lands in the fingers, so step 72 is not used. With 6 cm, the side moved towards the hand causes most early contacts (12 of 25 scenes).</aside>
 </section>
