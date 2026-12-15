@@ -1,14 +1,14 @@
 <section id="rep">
-<p class="eyebrow">Experiments 4–5 · Pose probes on frozen hidden states · LEACE concept erasure</p>
+<p class="eyebrow">Experiment 4 · Linear pose probes on frozen hidden states</p>
 <h2>What does the representation encode?</h2>
-<p class="metric"><b>Metric:</b> gain of a linear probe, trained on frozen hidden states to predict the end-effector pose, over a constant predictor (% lower error on held-out episodes). Near 0: the pose cannot be read.</p>
+<p class="metric"><b>Metric:</b> gain of a linear probe, trained on frozen hidden states to predict the end-effector pose, over a constant predictor (% lower error on held-out episodes). Near 0: the pose cannot be read. <b>Hatched:</b> the same probe fed the robot’s true current pose instead of hidden states.</p>
 <div class="split">
-<img src="/_blob/add453aedc741921280141d43ba34d8b" alt="Linear probe gain over a constant predictor. F1-VLA: current pose +12%, future change −1%, future beyond current pose −1%. mimic-video: +3%, 0%, 0%. LDA-1B: +82%, +59%, +3%." style="width:860px;height:447px;object-fit:contain">
+<img src="/_blob/ab4784f8002eda9d7a861c7e3137f84b" alt="Linear probe gain over a constant predictor. F1-VLA: current pose +12%, future change −1%, future change from the true current pose +3%. mimic-video: +3%, 0%, +2%. LDA-1B: +82%, +59%, +66%." style="width:860px;height:447px;object-fit:contain">
 <div class="col">
-<div class="point f1"><h3>F1-VLA, mimic-video</h3><p>Little current pose (F1’s goes with scene identity), no future.</p></div>
-<div class="point lda"><h3>LDA-1B</h3><p>Reads current pose (+82%) and future change (+59%), but the future is what the current pose implies: beyond it, +3%.</p></div>
-<div class="point neutral"><h3>No model</h3><p>holds information about its future beyond its present state.</p></div>
+<div class="point f1"><h3>F1-VLA, mimic-video</h3><p>Little current pose, no future change.</p></div>
+<div class="point lda"><h3>LDA-1B</h3><p>Reads current pose (+82%) and future change (+59%). But the true current pose alone predicts the future change better (+66%).</p></div>
+<div class="point neutral"><h3>Open</h3><p>Is LDA’s future readout more than its current pose? Experiment 5.</p></div>
 </div>
 </div>
-<aside>Probe = ridge regression with intercept, trained on hidden states from the frozen model; train/validation split by episode, regularisation by episode-grouped cross-validation. F1-VLA: generation expert’s output tokens, 40 episodes × 10 frames; mimic-video: video-model features read by the decoder, 40 × 10; LDA-1B: shared backbone tokens, 16 live RoboCasa episodes × 50 decisions. Future = pose change 5 steps ahead. Third bar (Experiment 5): the future change minus its linear prediction from the true current pose, probed from the features. Why not erasure alone: erasing current pose with LEACE removes LDA’s future readout, but erasing a random subspace of the same size (116 of 5120 dims, 600 samples) damages it too (mean −10%). LDA: the true current pose alone predicts the future change by +66%, better than the features. Erasing episode identity: F1 current pose +12% → −1%; LDA +82% → +71% (identity only partly erased, 0.98 → 0.57). Caveat: on Bridge even the true current pose predicts the future change by only 2–3%. History: the old −250% bars came from a probe without intercept; each was reproduced exactly, then fixed (2026-12-14).</aside>
+<aside>Probe = ridge regression with intercept, trained on hidden states from the frozen model; train/validation split by episode, regularisation by episode-grouped cross-validation. F1-VLA: generation expert’s output tokens, 40 episodes × 10 frames; mimic-video: video-model features read by the decoder, 40 × 10; LDA-1B: shared backbone tokens, 16 live RoboCasa episodes × 50 decisions. Future = pose change 5 steps ahead. Hatched bar: same ridge probe and split, input = the robot’s true current pose (no model involved); it shows how much of the next movement follows from where the arm is now. On Bridge (F1, mimic) that is only 2–3%, so there is little room for any future readout there. History: the old −250% bars came from a probe without intercept; each was reproduced exactly, then fixed (2026-12-14).</aside>
 </section>

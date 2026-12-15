@@ -206,30 +206,37 @@ def q7_adapt():
 
 # --- Representation, Experiments 4-5 ---------------------------------------------
 def rep_probing():
-    """Experiments 4-5, ridge probe with intercept and episode-grouped CV
-    (probe_fixed.py 2026-12-14, future_beyond_current.py 2026-12-15).
-    Held-out episodes; gain over the constant predictor."""
+    """Experiment 4, ridge probe with intercept and episode-grouped CV
+    (probe_fixed.py 2026-12-14). Held-out episodes; gain over the constant
+    predictor. Third bar = the same probe fed the robot's TRUE current pose
+    instead of hidden states (future_beyond_current.py 2026-12-15): how much
+    of the future change follows from where the arm is now."""
     labels = ["F1-VLA", "mimic-video", "LDA-1B"]
-    vals = [[12.3, -0.9, -1.1], [2.9, -0.2, -0.1], [81.7, 58.7, 3.0]]
-    alphas = [1.0, 0.55, 0.25]
-    names = ["current pose", "future pose change", "future beyond what the\ncurrent pose implies"]
+    vals = [[12.3, -0.9, 2.6], [2.9, -0.2, 2.1], [81.7, 58.7, 66.3]]
+    alphas = [1.0, 0.55]
+    names = ["current pose, from hidden states", "future pose change, from hidden states",
+             "future pose change, from the true current pose (no model)"]
     cols = [COL["F1-VLA"], COL["mimic-video"], COL["LDA-1B"]]
     fig, ax = plt.subplots(figsize=(10, 5.2))
     w = 0.26
     for i in range(3):
         for j in range(3):
             x, v = i + (j - 1) * w, vals[i][j]
-            ax.bar(x, v, w * 0.95, color=cols[i], alpha=alphas[j], zorder=2,
-                   edgecolor=cols[i] if j == 2 else "none", lw=1.2)
+            if j < 2:
+                ax.bar(x, v, w * 0.95, color=cols[i], alpha=alphas[j], zorder=2, edgecolor="none")
+            else:
+                ax.bar(x, v, w * 0.95, color="#FAFAF7", edgecolor=CTRL, hatch="///", lw=1.2, zorder=2)
             t = "0%" if round(v) == 0 else f"{v:+.0f}%".replace("-", "\u2212")
-            ax.text(x, max(v, 0) + 2.5, t, ha="center", va="bottom", fontsize=13)
+            ax.text(x, max(v, 0) + 2.5, t, ha="center", va="bottom", fontsize=13,
+                    color=SOFT if j == 2 else INK)
     ax.axhline(0, color=INK, lw=1.2)
     ax.set_xticks(range(3), labels)
     ax.tick_params(axis="x", length=0, pad=8)
     ax.set_ylim(-10, 100)
     ax.set_ylabel("gain over constant predictor")
-    for j in range(3):
-        ax.bar(0, 0, color=SOFT, alpha=alphas[j], edgecolor=SOFT if j == 2 else "none", label=names[j])
+    for j in range(2):
+        ax.bar(0, 0, color=SOFT, alpha=alphas[j], label=names[j])
+    ax.bar(0, 0, color="#FAFAF7", edgecolor=CTRL, hatch="///", label=names[2])
     ax.legend(frameon=False, loc="upper left", fontsize=12)
     fig.tight_layout()
     fig.savefig(OUT / "rep_exp4.png")

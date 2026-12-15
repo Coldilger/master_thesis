@@ -450,7 +450,7 @@ and −0.2% for the future delta ([details](https://github.com/Coldilger/F1-VLA/
 
 ![Experiment 4. Gain of the corrected linear pose probe over a constant predictor on held-out episodes; near zero means the pose cannot be read.](figures/fig_exp4_probing.png)
 
-*Figure: Experiment 4. Gain of the corrected linear pose probe (intercept, episode-grouped CV) over a constant predictor on held-out episodes; near zero means the pose cannot be read.*
+*Figure: Experiment 4. Gain of the corrected linear pose probe (intercept, episode-grouped CV) over a constant predictor on held-out episodes; near zero means the pose cannot be read. Hatched bars: the same probe fed the robot's true current pose instead of hidden states, predicting the future change (how much of the next movement follows from where the arm is now).*
 
 ### 5.5 Experiment 5 — Concept erasure
 Rerun on 2026-12-15 with the corrected probe of §5.4 (the earlier pose numbers
