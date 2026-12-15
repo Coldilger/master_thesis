@@ -423,11 +423,12 @@ with the forecast turned on.
 *Figure: Experiment 3. Median latency of one decision.*
 
 ### 5.4 Experiment 4 — Representation probing
-F1-VLA and mimic-video: current pose is not recoverable (worse than a
-constant predictor), with linear and MLP probes alike. LDA-1B: an MLP
-recovers both current and future pose where ridge regression fails.
+With the corrected linear probe (intercept, episode-grouped CV; below),
+F1-VLA's and mimic-video's features carry little of the current pose (+12%
+and +3% over a constant predictor) and nothing of the future pose change
+(−1% and 0%); LDA-1B's carry both (+82% and +59%).
 
-*Flaw in the ridge probe, tested for F1-VLA (2026-12-14).* The ridge probe
+*Flaw in the ridge probe, tested for all three models (2026-12-14).* The ridge probe
 has no intercept, its features are standardised on the train split and its
 targets are not centred, so its predictions have mean zero on the train split
 and it cannot output the targets' mean. On re-extracted F1-VLA features the
@@ -442,12 +443,13 @@ than the old figure suggested. LDA-1B rerun (2026-12-14, 16 new live episodes): 
 original probe again gives −254% for the current pose and +48.5% for the
 future delta; with the intercept and episode-grouped CV, +81.7% and +58.7%. So
 LDA-1B's features carry current and future pose linearly too, and the earlier
-"only nonlinearly" reading was an artefact. mimic-video uses the same function
-and its rerun is running ([details](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment4_probing/README.md)).
+"only nonlinearly" reading was an artefact. mimic-video rerun (same 40 × 10
+features, original reproduced exactly at −251.4%): +2.9% for the current pose
+and −0.2% for the future delta ([details](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment4_probing/README.md)).
 
-![Experiment 4. Gain of a pose probe over a constant predictor on held-out episodes; below zero means the pose cannot be read.](figures/fig_exp4_probing.png)
+![Experiment 4. Gain of the corrected linear pose probe over a constant predictor on held-out episodes; near zero means the pose cannot be read.](figures/fig_exp4_probing.png)
 
-*Figure: Experiment 4. Gain of a pose probe over a constant predictor on held-out episodes; below zero means the pose cannot be read.*
+*Figure: Experiment 4. Gain of the corrected linear pose probe (intercept, episode-grouped CV) over a constant predictor on held-out episodes; near zero means the pose cannot be read.*
 
 ### 5.5 Experiment 5 — Concept erasure
 F1-VLA and mimic-video: erasing episode identity does not make pose

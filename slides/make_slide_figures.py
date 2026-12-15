@@ -206,26 +206,28 @@ def q7_adapt():
 
 # --- Representation, Experiments 4-5 ---------------------------------------------
 def rep_probing():
-    labels = ["F1-VLA", "mimic-video", "LDA-1B\n(linear)", "LDA-1B\n(MLP)"]
-    cur = [-254.2, -251.0, -229.0, 59.1]
-    fut = [-19.3, 0.6, 40.6, 65.7]
-    cols = [COL["F1-VLA"], COL["mimic-video"], COL["LDA-1B"], COL["LDA-1B"]]
+    """Experiment 4, ridge probe with intercept and episode-grouped CV
+    (probe_fixed.py, 2026-12-14). Held-out episodes; gain over the constant."""
+    labels = ["F1-VLA", "mimic-video", "LDA-1B"]
+    cur = [12.3, 2.9, 81.7]
+    fut = [-0.9, -0.2, 58.7]
+    cols = [COL["F1-VLA"], COL["mimic-video"], COL["LDA-1B"]]
     fig, ax = plt.subplots(figsize=(10, 5.2))
     w = 0.36
-    for i in range(4):
+    for i in range(3):
         ax.bar(i - w / 2, cur[i], w, color=cols[i], zorder=2)
         ax.bar(i + w / 2, fut[i], w, color=cols[i], alpha=0.4, zorder=2)
         for x, v in ((i - w / 2, cur[i]), (i + w / 2, fut[i])):
-            ax.text(x, v + (6 if v >= 0 else -8), f"{v:+.0f}%", ha="center",
-                    va="bottom" if v >= 0 else "top", fontsize=13)
+            t = "0%" if round(v) == 0 else f"{v:+.0f}%".replace("-", "\u2212")
+            ax.text(x, max(v, 0) + 2.5, t, ha="center", va="bottom", fontsize=14)
     ax.axhline(0, color=INK, lw=1.2)
-    ax.set_xticks(range(4), labels)
+    ax.set_xticks(range(3), labels)
     ax.tick_params(axis="x", length=0, pad=8)
-    ax.set_ylim(-310, 110)
+    ax.set_ylim(-10, 100)
     ax.set_ylabel("gain over constant predictor")
     ax.bar(0, 0, color=SOFT, label="current pose")
-    ax.bar(0, 0, color=SOFT, alpha=0.4, label="future pose")
-    ax.legend(frameon=False, loc="lower right", fontsize=13)
+    ax.bar(0, 0, color=SOFT, alpha=0.4, label="future pose change")
+    ax.legend(frameon=False, loc="upper left", fontsize=13)
     fig.tight_layout()
     fig.savefig(OUT / "rep_exp4.png")
     plt.close(fig)

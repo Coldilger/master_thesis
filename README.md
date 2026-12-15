@@ -86,10 +86,9 @@ and bootstrap 95% intervals and exact McNemar tests (thesis §4.4).
   in the video model: 44/96, n.s.; only in the decoder: 1/96). How typical
   seed 0 is has not been measured
   ([`seed_check`](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/seed_check/README.md)).
-- *Experiment 4 ridge probe lacked an intercept (tested for F1-VLA,
-  2026-12-14).* The −254% current-pose gain was an artefact: with the fix it
-  is +7% to +12%; the future delta stays at about 0%. LDA-1B (rerun 2026-12-14): current
-  +82%, future +59% with a linear probe. mimic-video rerun running
+- *Experiment 4 ridge probe lacked an intercept (fixed and rerun for all
+  three, 2026-12-14).* The −250% current-pose gains were an artefact. Fixed:
+  F1-VLA current +12%, future −1%; mimic-video +3%, 0%; LDA-1B +82%, +59%
   (Experiment 4 below).
 
 ## Experiments
@@ -156,14 +155,14 @@ Thesis §5.3 ·
 
 ![Experiment 4](figures/fig_exp4_probing.png)
 
-Only LDA-1B's hidden state lets a probe recover the end-effector pose.
-*Probe flaw, tested for F1-VLA (2026-12-14):* the ridge probe had no
-intercept on standardised features and uncentred targets, so it could not
-output the targets' mean. With the intercept and episode-grouped CV, F1-VLA's
-current-pose gain goes from −254% to +12.3% (40 × 10) and from −144% to +7.2%
-(1000 × 1); the future delta stays at −0.9% / +0.1%. The figure above still
-shows the old ridge numbers for all three models until mimic-video and LDA-1B
-are rerun ([details](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment4_probing/README.md)).
+Only LDA-1B's hidden state lets a probe recover the pose, current (+82%)
+and future (+59%); F1-VLA (+12% / −1%) and mimic-video (+3% / 0%) carry
+little of the current pose and none of the future. *Probe flaw, fixed
+2026-12-14:* the old ridge probe had no intercept on standardised features
+and uncentred targets, so it could not output the targets' mean; that alone
+produced the old −250% current-pose gains in all three models (each
+reproduced exactly before the fix). The figure shows the corrected probe
+(intercept, episode-grouped CV).
 Thesis §5.4 ·
 [F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment4_probing/README.md) ·
 [mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment4_probing/README.md) ·
@@ -348,7 +347,7 @@ five more trained tasks finds no forecast effect in either type. Thesis
 |---|---|---|
 | 10 — Object displacement | Is foresight useful when the robot has to adapt? | §6.5 — F1-VLA main runs running; LDA-1B pilot done (step 24, 6 cm: 48% → 12%); mimic-video after the seed check |
 | mimic-video decoder seeds | How typical is the one noise sample all mimic results use? | §4.1, §7.3 — 3 seeds measured |
-| Probe intercept | Are the −250% probe gains an artefact? | §5.4 — yes: F1-VLA −254% → +12% (future ≈ 0); LDA-1B −254% → +82% (future +59%); mimic-video running |
+| Probe intercept | Are the −250% probe gains an artefact? | §5.4 — yes, all three: current pose F1-VLA +12%, mimic-video +3%, LDA-1B +82%; future −1%, 0%, +59% |
 
 Deadlines: thesis upload and approval request 15 February 2027, graduation session 24–25 March 2027.
 
