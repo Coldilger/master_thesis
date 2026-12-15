@@ -10,12 +10,12 @@
 <tr><td>More compute helps?</td><td>no</td><td>no, it hurts</td><td>no</td></tr>
 <tr><td>Training with it helps?</td><td>no</td><td>needed (confounded)</td><td>no, it hurts</td></tr>
 <tr><td>Future in hidden state?</td><td>no</td><td>no</td><td>only via current pose</td></tr>
-<tr><td>Helps to adapt?</td><td>main runs running</td><td>pending</td><td>main runs queued</td></tr>
+<tr><td>Helps to adapt?</td><td>main runs running</td><td>not started</td><td>main runs running</td></tr>
 </table>
 <div class="takeaways">
 <div class="tk f1"><h3>F1-VLA: content-blind</h3><p>Reads the forecast positions, ignores what is in them.</p></div>
-<div class="tk mimic"><h3>mimic-video: acts on its future tokens</h3><p>But they are also its view of the scene, and the real future does no better.</p></div>
-<div class="tk lda"><h3>LDA-1B: unused at inference</h3><p>Forecasting objectives cost the policy at equal compute.</p></div>
+<div class="tk mimic"><h3>mimic-video: acts on its future tokens</h3><p>They are also its only view of the scene, and the true future does no better than its own: it uses scene and motion, not forecast accuracy.</p></div>
+<div class="tk lda"><h3>LDA-1B: unused at inference</h3><p>Deployed without it; switching it on changes nothing, and forecasting objectives cost the policy at equal compute.</p></div>
 </div>
 <aside>No model shows that a future it predicts itself is what makes its actions succeed. Methodological lesson: removing a forecast, the usual evidence for its use, overstates (F1) or confounds (mimic) its role; on-distribution replacements are the reliable test.</aside>
 </section>
