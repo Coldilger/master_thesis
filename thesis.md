@@ -426,7 +426,8 @@ with the forecast turned on.
 With the corrected linear probe (intercept, episode-grouped CV; below),
 F1-VLA's and mimic-video's features carry little of the current pose (+12%
 and +3% over a constant predictor) and nothing of the future pose change
-(−1% and 0%); LDA-1B's carry both (+82% and +59%).
+(−1% and 0%); LDA-1B's carry both (+82% and +59%), but its future readout
+is almost entirely implied by the current pose (§5.5).
 
 *Flaw in the ridge probe, tested for all three models (2026-12-14).* The ridge probe
 has no intercept, its features are standardised on the train split and its
@@ -452,14 +453,32 @@ and −0.2% for the future delta ([details](https://github.com/Coldilger/F1-VLA/
 *Figure: Experiment 4. Gain of the corrected linear pose probe (intercept, episode-grouped CV) over a constant predictor on held-out episodes; near zero means the pose cannot be read.*
 
 ### 5.5 Experiment 5 — Concept erasure
-F1-VLA and mimic-video: erasing episode identity does not make pose
-recoverable — the "masking" explanation is refuted. LDA-1B: most of the
-MLP's current-pose signal turns out to be a linear direction ridge missed;
-future pose keeps a smaller nonlinear residual.
+Rerun on 2026-12-15 with the corrected probe of §5.4 (the earlier pose numbers
+were measured with the flawed probe). LEACE (Belrose et al., 2023) is fit on
+the train split only; gains over the constant on held-out episodes, current /
+future pose change.
 
-![Experiment 5. Left: episode-identity accuracy before and after LEACE erasure. Right: the pose probe before and after erasure.](figures/fig_exp5_erasure.png)
+| | F1-VLA | mimic-video | LDA-1B |
+|---|---|---|---|
+| before erasure | +12.3% / −0.9% | +2.9% / −0.2% | +81.7% / +58.7% |
+| episode identity erased (id accuracy) | −1.1% / −0.4% (1.00 → 0.01) | −6.7% / +0.2% (1.00 → 0.05) | +71.3% / +55.6% (0.98 → 0.57) |
+| current pose erased | 0.0% / −1.8% | 0.0% / −0.3% | 0.0% / −0.1% |
+| random subspace of the same rank erased (5 draws, mean) | +10.1% / −0.7% | −2.9% / −0.2% | +21.6% / −9.7% |
+| future from the true current pose alone | +2.6% | +2.1% | +66.3% |
+| future beyond its linear prediction from the true current pose, from the features | −1.1% | −0.1% | +3.0% |
 
-*Figure: Experiment 5. Left: episode-identity accuracy before and after LEACE erasure. Right: the pose probe before and after erasure.*
+F1-VLA's small current-pose signal goes with episode identity; mimic-video's
+is at noise level; neither carries future information. In LDA-1B the pose is
+not a by-product of scene identity, and erasing the current pose removes the
+future readout, but erasing a random subspace of the same size (116 of 5120
+dimensions, 600 samples) also damages it, so the erasure alone is not
+decisive. The residual test is: the true current pose predicts the future
+change better (+66%) than the features (+59%), and what it leaves unexplained
+is barely readable from the features (+3%, one split). LDA-1B's hidden state
+therefore encodes where the body is, from which the next movement follows,
+rather than separate information about the future. On Bridge even the true
+current pose predicts the future change by only 2-3%, so for F1-VLA and
+mimic-video this target leaves little room to show future information.
 
 ### 5.6 LDA-1B and camera viewpoint
 Swapping RoboCasa's egocentric camera for a third-person one drops success

@@ -206,28 +206,31 @@ def q7_adapt():
 
 # --- Representation, Experiments 4-5 ---------------------------------------------
 def rep_probing():
-    """Experiment 4, ridge probe with intercept and episode-grouped CV
-    (probe_fixed.py, 2026-12-14). Held-out episodes; gain over the constant."""
+    """Experiments 4-5, ridge probe with intercept and episode-grouped CV
+    (probe_fixed.py 2026-12-14, future_beyond_current.py 2026-12-15).
+    Held-out episodes; gain over the constant predictor."""
     labels = ["F1-VLA", "mimic-video", "LDA-1B"]
-    cur = [12.3, 2.9, 81.7]
-    fut = [-0.9, -0.2, 58.7]
+    vals = [[12.3, -0.9, -1.1], [2.9, -0.2, -0.1], [81.7, 58.7, 3.0]]
+    alphas = [1.0, 0.55, 0.25]
+    names = ["current pose", "future pose change", "future beyond what the\ncurrent pose implies"]
     cols = [COL["F1-VLA"], COL["mimic-video"], COL["LDA-1B"]]
     fig, ax = plt.subplots(figsize=(10, 5.2))
-    w = 0.36
+    w = 0.26
     for i in range(3):
-        ax.bar(i - w / 2, cur[i], w, color=cols[i], zorder=2)
-        ax.bar(i + w / 2, fut[i], w, color=cols[i], alpha=0.4, zorder=2)
-        for x, v in ((i - w / 2, cur[i]), (i + w / 2, fut[i])):
+        for j in range(3):
+            x, v = i + (j - 1) * w, vals[i][j]
+            ax.bar(x, v, w * 0.95, color=cols[i], alpha=alphas[j], zorder=2,
+                   edgecolor=cols[i] if j == 2 else "none", lw=1.2)
             t = "0%" if round(v) == 0 else f"{v:+.0f}%".replace("-", "\u2212")
-            ax.text(x, max(v, 0) + 2.5, t, ha="center", va="bottom", fontsize=14)
+            ax.text(x, max(v, 0) + 2.5, t, ha="center", va="bottom", fontsize=13)
     ax.axhline(0, color=INK, lw=1.2)
     ax.set_xticks(range(3), labels)
     ax.tick_params(axis="x", length=0, pad=8)
     ax.set_ylim(-10, 100)
     ax.set_ylabel("gain over constant predictor")
-    ax.bar(0, 0, color=SOFT, label="current pose")
-    ax.bar(0, 0, color=SOFT, alpha=0.4, label="future pose change")
-    ax.legend(frameon=False, loc="upper left", fontsize=13)
+    for j in range(3):
+        ax.bar(0, 0, color=SOFT, alpha=alphas[j], edgecolor=SOFT if j == 2 else "none", label=names[j])
+    ax.legend(frameon=False, loc="upper left", fontsize=12)
     fig.tight_layout()
     fig.savefig(OUT / "rep_exp4.png")
     plt.close(fig)

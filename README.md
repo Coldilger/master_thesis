@@ -156,7 +156,7 @@ Thesis §5.3 ·
 ![Experiment 4](figures/fig_exp4_probing.png)
 
 Only LDA-1B's hidden state lets a probe recover the pose, current (+82%)
-and future (+59%); F1-VLA (+12% / −1%) and mimic-video (+3% / 0%) carry
+and future (+59%, but almost all of it implied by the current pose; Experiment 5); F1-VLA (+12% / −1%) and mimic-video (+3% / 0%) carry
 little of the current pose and none of the future. *Probe flaw, fixed
 2026-12-14:* the old ridge probe had no intercept on standardised features
 and uncentred targets, so it could not output the targets' mean; that alone
@@ -170,10 +170,13 @@ Thesis §5.4 ·
 
 ### Experiment 5 — Concept erasure
 
-![Experiment 5](figures/fig_exp5_erasure.png)
-
-Erasing episode identity does not make the pose readable in F1-VLA or
-mimic-video; in LDA-1B most of the pose signal is one linear direction.
+Rerun 2026-12-15 with the corrected probe. Erasing which episode it is
+removes F1-VLA's small current-pose signal (+12% → −1%); mimic-video has none
+to begin with. In LDA-1B the "future" readout (+59%) is almost entirely the
+current pose implying the next movement: the true current pose alone predicts
+the future change by +66%, and the part it does not explain is readable from
+the features by only +3%. The last bar per model in the Experiment 4 figure
+shows this residual.
 Thesis §5.5 ·
 [F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment5_erasure/README.md) ·
 [mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment5_erasure/README.md) ·
