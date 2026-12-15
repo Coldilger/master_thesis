@@ -1,20 +1,20 @@
 <section id="erase">
 <p class="eyebrow">Experiment 5 · LEACE concept erasure (Belrose et al. 2023) · conditional probing (Hewitt et al. 2021)</p>
 <h2>Is it the pose, or something that goes with it?</h2>
-<p class="metric"><b>Each cell:</b> probe gain for current pose / future change on held-out episodes, after erasing one concept from the hidden states. Last two rows: no erasure; what hidden states add to the true current pose for predicting the future change.</p>
+<p class="metric"><b>Each cell:</b> probe gain for current pose / future change on held-out episodes (one split), after erasing one concept from the hidden states. Last two rows: no erasure; points that hidden states add to the true current pose when predicting the future change (> 0 = future information beyond the pose).</p>
 <table class="tbl">
 <tr><th style="width:37%">Erased from hidden states</th><th style="width:21%;color:#C46F1C">F1-VLA</th><th style="width:21%;color:#B03A5B">mimic-video</th><th style="width:21%;color:#5E4FA2">LDA-1B</th></tr>
-<tr><td>Nothing (Experiment 4)</td><td>+12% / −1%</td><td>+3% / 0%</td><td>+82% / +59%</td></tr>
+<tr><td>Nothing (same split)</td><td>+12% / −1%</td><td>+3% / 0%</td><td>+82% / +59%</td></tr>
 <tr><td>Episode identity</td><td>−1% / 0%</td><td>−7% / 0%</td><td>+71% / +56%</td></tr>
 <tr><td>Current pose</td><td>0% / −2%</td><td>0% / 0%</td><td>0% / 0%</td></tr>
 <tr><td>Random directions, same number</td><td>+10% / −1%</td><td>−3% / 0%</td><td>+22% / −10%</td></tr>
-<tr><td>Future beyond current pose, linear</td><td>−1%</td><td>0%</td><td>+3%</td></tr>
-<tr><td>Same, nonlinear probe (MLP)</td><td>−4 pts</td><td>−8 pts</td><td>−5 pts</td></tr>
+<tr><td>Future beyond current pose, linear (95% CI)</td><td>−0.5 [−1.9, +1.2]</td><td>−0.5 [−1.8, +1.1]</td><td>−5.3 [−10.1, −1.2]</td></tr>
+<tr><td>Same, nonlinear probe (MLP)</td><td>−4.4</td><td>−8.3</td><td>−5.2</td></tr>
 </table>
 <div class="takeaways">
 <div class="tk f1"><h3>F1-VLA: pose is scene identity</h3><p>Erasing which episode it is removes the current pose.</p></div>
 <div class="tk mimic"><h3>mimic-video: nothing to erase</h3><p>Current pose is at noise level; random erasure moves it as much.</p></div>
-<div class="tk lda"><h3>LDA-1B: future = current pose</h3><p>Random erasure also breaks the future, so the last rows decide: nothing beyond the pose.</p></div>
+<div class="tk lda"><h3>LDA-1B: future = current pose</h3><p>Random erasure also breaks the future, so the last rows decide: adding its hidden states to the pose makes the future prediction worse.</p></div>
 </div>
-<aside>LEACE fit on training episodes only; same probe and episode split as Experiment 4. Episode-identity accuracy before → after erasure: F1 1.00 → 0.01, mimic 1.00 → 0.05, LDA 0.98 → 0.57 (only partly erased). Random row: mean of 5 random subspaces of the same rank; ranges, current pose: F1 +3 to +15%, mimic −16 to +4%; LDA future −26 to −2%. LDA erases 116 of 5120 dimensions on 600 training samples, so any erasure of that size damages the readout. Last row: the future change minus its ridge prediction from the true current pose (fit on training episodes), probed from hidden states; a simplified form of conditional probing, which asks what features add beyond a baseline variable. Nonlinear row: conditional probing with an MLP (2 × 256, weight decay and epochs by episode-grouped CV on training episodes, 3 seeds): gain of future from [true pose, hidden states] minus gain from the true pose alone, in points; F1 −1.7 vs +2.7%, mimic −6.1 vs +2.2%, LDA +74.8 vs +80.0% (LDA’s MLP reads the future at +73%, ridge +59%). LDA: one split of 16 episodes, no interval yet. Conclusion: no model holds information about its future beyond its present state, so there is no future-specific subspace for a causal erasure test.</aside>
+<aside>LEACE fit on training episodes only; one episode split (the first five rows; Experiment 4’s cross-fitted numbers are lower for F1 and mimic, see previous slide). Episode-identity accuracy before → after erasure: F1 1.00 → 0.01, mimic 1.00 → 0.05, LDA 0.98 → 0.57 (only partly erased). Random row: mean of 5 random subspaces of the same rank; ranges, current pose: F1 +3 to +15%, mimic −16 to +4%; LDA future −26 to −2%. LDA erases 116 of 5120 dimensions on 600 training samples, so any erasure of that size damages the readout. Linear beyond-pose row: conditional probing, gain of future from [true pose, hidden states] minus gain from the true pose alone, cross-fitted over all episodes, 95% CI by bootstrap over episodes (probe_ci.py). Residual version (future minus its prediction from the true pose, probed from hidden states): F1 +0.3 [−0.1, +0.6], mimic +0.1 [−0.2, +0.4], LDA +1.2 [+0.5, +2.3]%, i.e. at most a percent or two. Nonlinear row: conditional probing with an MLP (2 × 256, weight decay and epochs by episode-grouped CV on training episodes, 3 seeds): gain of future from [true pose, hidden states] minus gain from the true pose alone, in points; F1 −1.7 vs +2.7%, mimic −6.1 vs +2.2%, LDA +74.8 vs +80.0% (LDA’s MLP reads the future at +73%, ridge +59%). LDA: 16 episodes; extension to 48 running. Conclusion: no model holds information about its future beyond its present state, so there is no future-specific subspace for a causal erasure test.</aside>
 </section>

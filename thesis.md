@@ -424,10 +424,17 @@ with the forecast turned on.
 
 ### 5.4 Experiment 4 — Representation probing
 With the corrected linear probe (intercept, episode-grouped CV; below),
-F1-VLA's and mimic-video's features carry little of the current pose (+12%
-and +3% over a constant predictor) and nothing of the future pose change
-(−1% and 0%); LDA-1B's carry both (+82% and +59%), but its future readout
-is almost entirely implied by the current pose (§5.5).
+cross-fitted so that every episode is held out once (4 folds by episode, 5
+repeats, 95% CI by bootstrap over episodes; `probe_ci.py`), F1-VLA's
+features carry little of the current pose (+5.0% over a constant predictor
+[−0.1, +9.6]), mimic-video's none (−0.1% [−4.9, +3.9]), and neither carries
+the future pose change (0.0% [−0.2, +0.2] and 0.0% [−0.2, +0.3]). LDA-1B's
+carry both (+79.3% [+74.2, +83.7] and +56.8% [+44.8, +67.0]; 16 episodes),
+but the true current pose alone predicts the future change at least as well
+(+65.7% [+52.6, +76.1]), and its future readout is implied by the current
+pose (§5.5). The single-split numbers reported first (F1-VLA +12.3%,
+mimic-video +2.9%, LDA-1B +81.7% / +58.7%) came from one favourable split of
+the episodes and are superseded by these.
 
 *Flaw in the ridge probe, tested for all three models (2026-12-14).* The ridge probe
 has no intercept, its features are standardised on the train split and its
@@ -479,6 +486,13 @@ therefore encodes where the body is, from which the next movement follows,
 rather than separate information about the future. On Bridge even the true
 current pose predicts the future change by only 2-3%, so for F1-VLA and
 mimic-video this target leaves little room to show future information.
+
+With intervals (cross-fitted as in §5.4), conditional probing with the
+linear probe gives F1-VLA −0.5 points [−1.9, +1.2], mimic-video −0.5
+[−1.8, +1.1] and LDA-1B −5.3 [−10.1, −1.2]: adding the features to the true
+current pose never helps and in LDA-1B significantly hurts. The residual
+version gives at most a percent or two (F1-VLA +0.3 [−0.1, +0.6], mimic-video
++0.1 [−0.2, +0.4], LDA-1B +1.2 [+0.5, +2.3]).
 
 A nonlinear probe gives the same answer (`mlp_probes.py`; two-layer MLP,
 weight decay and epochs chosen by episode-grouped cross-validation on the

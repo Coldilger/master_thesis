@@ -206,13 +206,15 @@ def q7_adapt():
 
 # --- Representation, Experiments 4-5 ---------------------------------------------
 def rep_probing():
-    """Experiment 4, ridge probe with intercept and episode-grouped CV
-    (probe_fixed.py 2026-12-14). Held-out episodes; gain over the constant
-    predictor. Third bar = the same probe fed the robot's TRUE current pose
-    instead of hidden states (future_beyond_current.py 2026-12-15): how much
-    of the future change follows from where the arm is now."""
+    """Experiment 4 with intervals (probe_ci.py, 2026-12-15): corrected ridge
+    probe, cross-fitted so every episode is held out once (4 folds by
+    episode, 5 repeats), gain over the constant predictor, 95% CI by
+    bootstrap over episodes. Third bar = the same probe fed the robot's TRUE
+    current pose instead of hidden states. LDA-1B: 16 episodes."""
     labels = ["F1-VLA", "mimic-video", "LDA-1B"]
-    vals = [[12.3, -0.9, 2.6], [2.9, -0.2, 2.1], [81.7, 58.7, 66.3]]
+    vals = [[(5.0, -0.1, 9.6), (-0.0, -0.2, 0.2), (0.4, -1.2, 1.9)],
+            [(-0.1, -4.9, 3.9), (0.0, -0.2, 0.3), (0.5, -1.1, 1.8)],
+            [(79.3, 74.2, 83.7), (56.8, 44.8, 67.0), (65.7, 52.6, 76.1)]]
     alphas = [1.0, 0.55]
     names = ["current pose, from hidden states", "future pose change, from hidden states",
              "future pose change, from the true current pose (no model)"]
@@ -221,13 +223,15 @@ def rep_probing():
     w = 0.26
     for i in range(3):
         for j in range(3):
-            x, v = i + (j - 1) * w, vals[i][j]
+            x = i + (j - 1) * w
+            v, lo, hi = vals[i][j]
             if j < 2:
                 ax.bar(x, v, w * 0.95, color=cols[i], alpha=alphas[j], zorder=2, edgecolor="none")
             else:
                 ax.bar(x, v, w * 0.95, color="#FAFAF7", edgecolor=CTRL, hatch="///", lw=1.2, zorder=2)
+            ax.plot([x, x], [lo, hi], color=INK, lw=1.3, zorder=3)
             t = "0%" if round(v) == 0 else f"{v:+.0f}%".replace("-", "\u2212")
-            ax.text(x, max(v, 0) + 2.5, t, ha="center", va="bottom", fontsize=13,
+            ax.text(x, max(hi, 0) + 2.5, t, ha="center", va="bottom", fontsize=13,
                     color=SOFT if j == 2 else INK)
     ax.axhline(0, color=INK, lw=1.2)
     ax.set_xticks(range(3), labels)

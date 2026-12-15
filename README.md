@@ -155,9 +155,13 @@ Thesis §5.3 ·
 
 ![Experiment 4](figures/fig_exp4_probing.png)
 
-Only LDA-1B's hidden state lets a probe recover the pose, current (+82%)
-and future (+59%, but almost all of it implied by the current pose; Experiment 5); F1-VLA (+12% / −1%) and mimic-video (+3% / 0%) carry
-little of the current pose and none of the future. *Probe flaw, fixed
+Only LDA-1B's hidden state lets a probe recover the pose, current (+79%
+[74, 84]) and future (+57% [45, 67]), but the true current pose alone
+predicts the future change at least as well (+66% [53, 76]; Experiment 5).
+F1-VLA (+5% [−0.1, +9.6] / 0%) and mimic-video (0% / 0%) carry barely any of
+the current pose and none of the future. Every episode held out once, 95%
+CI by bootstrap over episodes (single-split numbers, +12% for F1-VLA and +3%
+for mimic-video, came from a favourable split and are superseded). *Probe flaw, fixed
 2026-12-14:* the old ridge probe had no intercept on standardised features
 and uncentred targets, so it could not output the targets' mean; that alone
 produced the old −250% current-pose gains in all three models (each
