@@ -480,6 +480,17 @@ rather than separate information about the future. On Bridge even the true
 current pose predicts the future change by only 2-3%, so for F1-VLA and
 mimic-video this target leaves little room to show future information.
 
+A nonlinear probe gives the same answer (`mlp_probes.py`; two-layer MLP,
+weight decay and epochs chosen by episode-grouped cross-validation on the
+training episodes, 3 initialisation seeds). In conditional probing (Hewitt et
+al., 2021), adding the features to the true current pose lowers the
+future-change gain in every model (F1-VLA −4.4, mimic-video −8.3, LDA-1B −5.2
+points): the features add nothing beyond the pose, only more inputs to
+overfit. LDA-1B's MLP reads the future change better than ridge (+73% vs
++59%), but the true current pose through the same MLP reaches +80%. F1-VLA's
+MLP matches its linear probe (+11% vs +12% current pose); mimic-video's falls
+below the constant predictor.
+
 ### 5.6 LDA-1B and camera viewpoint
 Swapping RoboCasa's egocentric camera for a third-person one drops success
 from 48% to 0/50, with a self-occlusion caveat. This shows that a
@@ -602,7 +613,7 @@ Why the arm/waist command is worse is not shown.
 
 *mimic-video (2026-12-02, same runs as 6.1).* Own future tokens from 2 / 1
 decisions earlier and 1 / 2 later (5 steps per decision): 1 / 13 / 13 / 0 of 96
-(control 46; −34 to −48 pp, all Holm p ≤ 4e-07). Future tokens built from real
+(control 46; −34 to −48 pp, all Holm p ≤ 5e-07). Future tokens built from real
 video with the training construction: the current frame repeated (no motion)
 1/96 (−46.9 pp), the true next 56 frames 44/96 (−2.1 pp [−10.4, +6.2],
 p = 0.82). The last pair has the same construction and the same observed

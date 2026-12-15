@@ -176,7 +176,8 @@ to begin with. In LDA-1B the "future" readout (+59%) is almost entirely the
 current pose implying the next movement: the true current pose alone predicts
 the future change by +66%, and the part it does not explain is readable from
 the features by only +3%. The last bar per model in the Experiment 4 figure
-shows this residual.
+shows this residual. A nonlinear (MLP) probe agrees: adding the features to the true current pose
+lowers the future gain in all three models (−4 to −8 points).
 Thesis §5.5 ·
 [F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment5_erasure/README.md) ·
 [mimic-video](https://github.com/Coldilger/mimic-video/blob/main/eval/bridge/experiment5_erasure/README.md) ·

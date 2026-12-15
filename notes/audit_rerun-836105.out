@@ -1,0 +1,531 @@
+##### /home/3295540/F1-VLA/eval/bridge/experiment11_nogenloss/analyze_exp11.py
+EXIT=0
+| run | success | diff vs deployed [95% CI] | McNemar p | lost / gained |
+|---|---|---|---|---|
+| deployed | 140/288 | — | — | — |
+| no forecast loss | 139/288 | -0.3 pp [-6.6, +5.9] | 1 | 44 / 43 |
+only_in_one: 0
+
+| task | deployed | no forecast loss | flags deployed | flags no forecast loss |
+|---|---|---|---|---|
+| PutCarrotOnPlateInScene-v0 | 25/72 | 32/72 | {'moved_correct_obj': 49, 'moved_wrong_obj': 3, 'is_src_obj_grasped': 44, 'consecutive_grasp': 40, 'src_on_target': 25} | {'moved_correct_obj': 59, 'moved_wrong_obj': 2, 'is_src_obj_grasped': 45, 'consecutive_grasp': 41, 'src_on_target': 32} |
+| PutEggplantInBasketScene-v0 | 50/72 | 49/72 | {'moved_correct_obj': 69, 'moved_wrong_obj': 0, 'is_src_obj_grasped': 69, 'consecutive_grasp': 67, 'src_on_target': 50} | {'moved_correct_obj': 65, 'moved_wrong_obj': 0, 'is_src_obj_grasped': 65, 'consecutive_grasp': 58, 'src_on_target': 49} |
+| PutSpoonOnTableClothInScene-v0 | 36/72 | 38/72 | {'moved_correct_obj': 56, 'moved_wrong_obj': 1, 'is_src_obj_grasped': 49, 'consecutive_grasp': 41, 'src_on_target': 36} | {'moved_correct_obj': 52, 'moved_wrong_obj': 2, 'is_src_obj_grasped': 51, 'consecutive_grasp': 43, 'src_on_target': 38} |
+| StackGreenCubeOnYellowCubeBakedTexInScene-v0 | 29/72 | 20/72 | {'moved_correct_obj': 60, 'moved_wrong_obj': 1, 'is_src_obj_grasped': 60, 'consecutive_grasp': 57, 'src_on_target': 29} | {'moved_correct_obj': 57, 'moved_wrong_obj': 0, 'is_src_obj_grasped': 54, 'consecutive_grasp': 53, 'src_on_target': 20} |
+##### /home/3295540/F1-VLA/eval/bridge/experiment2_oracle/analyze_exp2.py
+EXIT=0
+episodes 288, scenes 96, decisions 5400, chunk shape (4, 7)
+available: {'own': 5400, 'noise2': 5400, 'own2': 5400, 'oracle': 5400, 'real0': 5400, 'oracle_oth': 5175}
+non-finite: {'own': 0, 'noise2': 0, 'own2': 0, 'oracle': 0, 'real0': 0, 'oracle_oth': 0}
+exactly identical to own: {'noise2': 0, 'own2': 16, 'oracle': 50, 'real0': 61, 'oracle_oth': 0}
+
+| condition | n | rel: mean [95% CI] | median | p90 | p99 | max | no gripper: mean | median | cosine median |
+|---|---|---|---|---|---|---|---|---|---|
+| noise2 | 5400 | 79.0% [76.5, 81.4] | 76.4% | 126.4% | 223.5% | 473% | 150.4% | 94.0% | 0.722 |
+| own2 | 5400 | 0.3% [0.2, 0.3] | 0.2% | 0.3% | 1.0% | 39% | 0.5% | 0.2% | 1.000 |
+| oracle | 5400 | 0.3% [0.2, 0.3] | 0.2% | 0.3% | 1.2% | 44% | 0.5% | 0.2% | 1.000 |
+| real0 | 5400 | 0.3% [0.2, 0.3] | 0.2% | 0.3% | 0.9% | 44% | 0.5% | 0.2% | 1.000 |
+| oracle_oth | 5175 | 0.3% [0.2, 0.3] | 0.2% | 0.3% | 1.1% | 44% | 0.5% | 0.2% | 1.000 |
+
+paired by decision, rel(oracle) - rel(X) (positive = oracle farther from own):
+  oracle - own2: -0.01 pp [-0.03, +0.01], median -0.00, n=5400; no gripper -0.01 [-0.01, +0.00]
+  oracle - noise2: -78.70 pp [-81.16, -76.22], median -76.13, n=5400; no gripper -149.85 [-161.11, -138.87]
+  oracle - real0: -0.01 pp [-0.03, +0.01], median +0.00, n=5400; no gripper +0.01 [+0.00, +0.01]
+  oracle - oracle_oth: +0.00 pp [-0.01, +0.01], median -0.00, n=5175; no gripper -0.02 [-0.03, -0.01]
+
+by task (rel mean / median, %):
+  PutCarrotOnPlateInScene-v0: noise2 80.6/78.9; own2 0.3/0.2; oracle 0.3/0.2; real0 0.3/0.2; oracle_oth 0.3/0.2
+  PutEggplantInBasketScene-v0: noise2 88.6/84.4; own2 0.3/0.2; oracle 0.3/0.2; real0 0.3/0.2; oracle_oth 0.3/0.2
+  PutSpoonOnTableClothInScene-v0: noise2 72.6/69.2; own2 0.3/0.2; oracle 0.3/0.2; real0 0.3/0.2; oracle_oth 0.3/0.2
+  StackGreenCubeOnYellowCubeBakedTexInScene-v0: noise2 64.4/58.9; own2 0.2/0.2; oracle 0.2/0.2; real0 0.2/0.2; oracle_oth 0.2/0.2
+
+by decision index (rel mean, %): noise2 own2 oracle real0 oracle_oth
+  0-0: 65.4 0.2 0.2 0.2 0.2
+  1-4: 77.5 0.2 0.2 0.2 0.2
+  5-9: 78.9 0.3 0.3 0.3 0.3
+  10-19: 77.2 0.2 0.3 0.3 0.3
+  20-39: 91.1 0.3 0.3 0.3 0.3
+##### /home/3295540/F1-VLA/eval/bridge/experiment6_7_swap/analyze_exp67.py
+EXIT=0
+lookahead runs: own_p1_fresh, own_p2_fresh, real_p1_fresh, real_p3_fresh, real_p8_fresh, real_p16_fresh
+
+Check: exp1_baseline 140/288 vs control 124/288, -5.6 pp [-12.2, +0.7], p = 0.113 (only_in_one 0)
+
+## Closed loop, paired with `control`
+
+| condition | point | n | control | condition | diff [95% CI] | McNemar p | Holm p | lost / gained |
+|---|---|---|---|---|---|---|---|---|
+| `own_m2` own forecast, 2 decisions earlier | 6 | 288 | 124 | 121 | -1.0 pp [-5.2, +3.1] | 0.749 | 1 | 21 / 18 |
+| `own_m1` own forecast, 1 decision earlier | 6 | 288 | 124 | 128 | +1.4 pp [-2.8, +5.6] | 0.627 | 1 | 17 / 21 |
+| `own_p1` own forecast, 1 decision later (lookahead) | 6 | 288 | 124 | 126 | +0.7 pp [-3.5, +4.9] | 0.875 | 1 | 19 / 21 |
+| `own_p2` own forecast, 2 decisions later (lookahead) | 6 | 288 | 124 | 124 | +0.0 pp [-4.9, +4.9] | 1 | 1 | 25 / 25 |
+| `bank_same_task` same task, another episode | 1 | 288 | 124 | 131 | +2.4 pp [-2.1, +6.9] | 0.36 | 1 | 18 / 25 |
+| `bank_other_task` same table, another task | 1 | 216 | 73 | 78 | +2.3 pp [-1.9, +6.5] | 0.405 | 1 | 9 / 14 |
+| `bank_other_scene` other scene | 1 | 288 | 124 | 125 | +0.3 pp [-4.2, +4.9] | 1 | 1 | 21 / 22 |
+| `real_m4` real frame t-4 | 6 | 288 | 124 | 121 | -1.0 pp [-5.6, +3.5] | 0.766 | 1 | 24 / 21 |
+| `real_0` real frame t (now) | 6 | 288 | 124 | 129 | +1.7 pp [-2.1, +5.9] | 0.5 | 1 | 15 / 20 |
+| `real_p1` real frame t+1 | 6 | 288 | 124 | 119 | -1.7 pp [-5.9, +2.4] | 0.522 | 1 | 22 / 17 |
+| `real_p3` real frame t+3 (trained horizon, oracle) | 6 | 288 | 124 | 123 | -0.3 pp [-4.5, +4.2] | 1 | 1 | 21 / 20 |
+| `real_p8` real frame t+8 | 6 | 288 | 124 | 123 | -0.3 pp [-4.5, +4.2] | 1 | 1 | 21 / 20 |
+| `real_p16` real frame t+16 | 6 | 288 | 124 | 125 | +0.3 pp [-3.8, +4.5] | 1 | 1 | 19 / 20 |
+
+| condition | PutCarrotOnPlateInScene | PutEggplantInBasketScene | PutSpoonOnTableClothInScene | StackGreenCubeOnYellowCubeBakedTexInScene |
+|---|---|---|---|---|
+| `control` | 18/72 | 51/72 | 36/72 | 19/72 |
+| `own_m2` | 17/72 | 47/72 | 35/72 | 22/72 |
+| `own_m1` | 19/72 | 52/72 | 38/72 | 19/72 |
+| `own_p1` | 19/72 | 52/72 | 34/72 | 21/72 |
+| `own_p2` | 18/72 | 48/72 | 39/72 | 19/72 |
+| `bank_same_task` | 24/72 | 51/72 | 35/72 | 21/72 |
+| `bank_other_task` | 19/72 | — | 36/72 | 23/72 |
+| `bank_other_scene` | 24/72 | 48/72 | 35/72 | 18/72 |
+| `real_m4` | 18/72 | 48/72 | 34/72 | 21/72 |
+| `real_0` | 21/72 | 55/72 | 36/72 | 17/72 |
+| `real_p1` | 19/72 | 50/72 | 33/72 | 17/72 |
+| `real_p3` | 20/72 | 49/72 | 33/72 | 21/72 |
+| `real_p8` | 20/72 | 47/72 | 36/72 | 20/72 |
+| `real_p16` | 19/72 | 49/72 | 35/72 | 22/72 |
+
+## Single decision (same states, same action noise)
+
+| condition | decisions | d(donor, own) | floor d(own2, own) | donor − floor [95% CI] | tokens changed: donor / reseed | key / value change | replay inexact |
+|---|---|---|---|---|---|---|---|
+| `control` | 5400 | 0.0000 | 0.0038 | -0.0038 [-0.0040, -0.0036] | 0.00 / 0.62 | 0.000 / 0.000 | — |
+| `own_m2` | 5400 | 0.0038 | 0.0038 | -0.0000 [-0.0002, +0.0002] | 0.65 / 0.61 | 0.034 / 0.085 | — |
+| `own_m1` | 5400 | 0.0035 | 0.0037 | -0.0002 [-0.0003, -0.0001] | 0.62 / 0.61 | 0.032 / 0.082 | — |
+| `own_p1` | 5400 | 0.0038 | 0.0038 | +0.0000 [-0.0001, +0.0001] | 0.65 / 0.61 | 0.033 / 0.084 | 0% |
+| `own_p2` | 5400 | 0.0041 | 0.0040 | +0.0000 [-0.0002, +0.0002] | 0.69 / 0.62 | 0.036 / 0.092 | 0% |
+| `bank_same_task` | 5400 | 0.0040 | 0.0039 | +0.0001 [-0.0000, +0.0003] | 0.81 / 0.62 | 0.039 / 0.097 | — |
+| `bank_other_task` | 3240 | 0.0038 | 0.0038 | +0.0001 [-0.0001, +0.0002] | 0.85 / 0.61 | 0.040 / 0.101 | — |
+| `bank_other_scene` | 5400 | 0.0048 | 0.0042 | +0.0006 [+0.0002, +0.0010] | 1.00 / 0.62 | 0.074 / 0.176 | — |
+| `real_m4` | 5400 | 0.0038 | 0.0040 | -0.0002 [-0.0004, -0.0001] | 0.58 / 0.62 | 0.030 / 0.075 | — |
+| `real_0` | 5400 | 0.0037 | 0.0039 | -0.0002 [-0.0004, -0.0000] | 0.51 / 0.61 | 0.028 / 0.069 | — |
+| `real_p1` | 5400 | 0.0041 | 0.0041 | -0.0001 [-0.0003, +0.0001] | 0.55 / 0.62 | 0.029 / 0.072 | 0% |
+| `real_p3` | 5400 | 0.0038 | 0.0038 | -0.0000 [-0.0001, +0.0001] | 0.58 / 0.62 | 0.029 / 0.074 | 0% |
+| `real_p8` | 5400 | 0.0039 | 0.0039 | -0.0000 [-0.0001, +0.0001] | 0.62 / 0.62 | 0.031 / 0.078 | 0% |
+| `real_p16` | 5400 | 0.0039 | 0.0040 | -0.0001 [-0.0003, +0.0001] | 0.66 / 0.62 | 0.032 / 0.081 | 0% |
+##### /home/3295540/F1-VLA/eval/bridge/experiment8_conflict/analyze_conflict_cl.py
+EXIT=0
+### Per cell, all tasks (alternative instruction: mirror)
+
+| understanding block | generation block | episodes | success (task A) | moved A's object | moved the other object | grasped A's object |
+|---|---|---|---|---|---|---|
+| A | A | 96 | 41/96 | 75/96 | 1/96 | 67/96 |
+| A | B | 96 | 42/96 | 73/96 | 1/96 | 68/96 |
+| B | A | 96 | 0/96 | 6/96 | 40/96 | 1/96 |
+| B | B | 96 | 0/96 | 6/96 | 40/96 | 2/96 |
+
+### Per task: success / moved A's object / moved the other object
+
+| understanding | generation | Carrot | Eggplant | Spoon | Stack |
+|---|---|---|---|---|---|
+| A | A | 6 / 17 / 0 of 24 | 16 / 23 / 0 of 24 | 12 / 17 / 1 of 24 | 7 / 18 / 0 of 24 |
+| A | B | 5 / 19 / 0 of 24 | 17 / 24 / 0 of 24 | 11 / 13 / 1 of 24 | 9 / 17 / 0 of 24 |
+| B | A | 0 / 3 / 2 of 24 | 0 / 2 / 0 of 24 | 0 / 0 / 19 of 24 | 0 / 1 / 19 of 24 |
+| B | B | 0 / 2 / 2 of 24 | 0 / 3 / 0 of 24 | 0 / 1 / 19 of 24 | 0 / 0 / 19 of 24 |
+
+### Paired comparisons of success on task A
+
+| comparison | what it tests | base | cond | diff [95% CI] | McNemar p | base only / cond only |
+|---|---|---|---|---|---|---|
+| und A/gen A → und A/gen B | forecast from B under instruction A | 41/96 | 42/96 | +1.0 pp [-7.3, +9.4] | 1.0000 | 8 / 9 |
+| und B/gen B → und B/gen A | forecast from A under instruction B | 0/96 | 0/96 | +0.0 pp [+0.0, +0.0] | 1.0000 | 0 / 0 |
+| und A/gen A → und B/gen B | instruction changed everywhere | 41/96 | 0/96 | -42.7 pp [-52.1, -33.3] | 0.0000 | 41 / 0 |
+##### /home/3295540/F1-VLA/eval/bridge/experiment9_scales/analyze_scales.py
+EXIT=0
+| scales | forecast positions | action position shift | executed actions per decision | episodes | success | Wilson 95% | diff vs deployed [95% CI] | McNemar p | lost / gained | latency median (p95), ms | decisions timed |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | 0 | -29 | 4 | 288 | 128/288 = 44.4% | [38.8, 50.2] | -4.2 pp [-10.1, +1.7] | 0.2127 | 45 / 33 | 173.0 (175.6) | 5400 |
+| 1 | 0 | 0 (matched) | 4 | 288 | 143/288 = 49.7% | [43.9, 55.4] | +1.0 pp [-3.8, +5.9] | 0.7838 | 25 / 28 | 172.6 (174.4) | 5400 |
+| 2 | 4 | -25 | 4 | 288 | 137/288 = 47.6% | [41.9, 53.3] | -1.0 pp [-6.6, +4.5] | 0.8099 | 36 / 33 | 185.7 (188.3) | 5040 |
+| 2 | 4 | 0 (matched) | 4 | 288 | 136/288 = 47.2% | [41.5, 53.0] | -1.4 pp [-5.9, +3.1] | 0.6516 | 24 / 20 | 185.5 (188.4) | 5400 |
+| 4 | 29 | +0 | 4 | 96 | 49/96 = 51.0% | [41.2, 60.8] | +0.0 pp [+0.0, +0.0] | 1.0000 | 0 / 0 | 213.2 (216.5) | 1800 |
+| 6 | 90 | +61 | 4 | 288 | 133/288 = 46.2% | [40.5, 52.0] | -2.4 pp [-8.3, +3.5] | 0.4999 | 43 / 36 | 237.8 (241.5) | 5400 |
+| 6 | 90 | 0 (matched) | 4 | 288 | 143/288 = 49.7% | [43.9, 55.4] | +1.0 pp [-3.5, +5.6] | 0.7660 | 21 / 24 | 238.6 (244.5) | 5400 |
+| 4 | 29 | +0 | 1 | 288 | 95/288 = 33.0% | [27.8, 38.6] | -15.6 pp [-22.2, -9.0] | 0.0000 | 75 / 30 | 210.6 (213.6) | 21600 |
+| 4 | 29 | +0 | 2 | 288 | 150/288 = 52.1% | [46.3, 57.8] | +3.5 pp [-3.1, +10.1] | 0.3428 | 40 / 50 | 213.2 (216.8) | 10800 |
+
+| scales | position | PutCarrotOnPlate | PutEggplantInBasket | PutSpoonOnTableCloth | StackGreenCubeOnYellowCubeBakedTex |
+|---|---|---|---|---|---|
+| 4 | deployed (Exp 1 baseline, seeds 0-2) | 25/72 | 50/72 | 36/72 | 29/72 |
+| 1 | shifted | 25/72 | 45/72 | 33/72 | 25/72 |
+| 1 | matched | 28/72 | 52/72 | 34/72 | 29/72 |
+| 2 | shifted | 23/72 | 49/72 | 37/72 | 28/72 |
+| 2 | matched | 25/72 | 45/72 | 35/72 | 31/72 |
+| 4 | deployed (rerun, seed 0) | 10/24 | 15/24 | 15/24 | 9/24 |
+| 6 | shifted | 21/72 | 53/72 | 39/72 | 20/72 |
+| 6 | matched | 26/72 | 51/72 | 35/72 | 31/72 |
+| 4 | execute 1 | 17/72 | 31/72 | 24/72 | 23/72 |
+| 4 | execute 2 | 25/72 | 50/72 | 41/72 | 34/72 |
+##### /home/3295540/F1-VLA/eval/bridge/experiment12_eval/analyze_exp12.py
+EXIT=0
+| condition | n | baseline | condition | diff [95% CI] | McNemar p | lost / gained |
+|---|---|---|---|---|---|---|
+| exact rotation state | 288 | 140 | 154 | +4.9 pp [-1.0, +10.4] | 0.125 | 29 / 43 |
+| history spacing 0.6 s | 288 | 140 | 141 | +0.3 pp [-3.8, +4.5] | 1 | 18 / 19 |
+
+| task | baseline | exact rotation state | history spacing 0.6 s |
+|---|---|---|---|
+| PutCarrotOnPlateInScene-v0 | 25/72 | 34/72 | 26/72 |
+| PutEggplantInBasketScene-v0 | 50/72 | 47/72 | 52/72 |
+| PutSpoonOnTableClothInScene-v0 | 36/72 | 42/72 | 35/72 |
+| StackGreenCubeOnYellowCubeBakedTexInScene-v0 | 29/72 | 31/72 | 28/72 |
+##### /home/3295540/F1-VLA/eval/bridge/experiment10_displace/analyze_pilot.py
+EXIT=0
+exp10_deployed_t8_d0_seed0_pilot: 49/96 vs 49  diff +0.0 pp [+0.0, +0.0]  p=1  lost/gained 0/0  identical 96  displaced 0/96  grasped_before 0
+   per task cond/base: {'PutCarrotO': '10/10', 'PutEggplan': '15/15', 'PutSpoonOn': '15/15', 'StackGreen': '9/9'}
+   first grasp PutCarrotO: grasped 15/24  min 12  quartiles [16.0, 19.0, 24.0]  <=8: 0  <=16: 6
+   first grasp PutEggplan: grasped 23/24  min 11  quartiles [13.0, 14.0, 15.0]  <=8: 0  <=16: 22
+   first grasp PutSpoonOn: grasped 18/24  min 9  quartiles [15.0, 18.0, 22.0]  <=8: 0  <=16: 6
+   first grasp StackGreen: grasped 17/24  min 12  quartiles [13.0, 16.0, 21.0]  <=8: 0  <=16: 9
+exp10_deployed_t8_d3_seed0_pilot: 38/96 vs 49  diff -11.5 pp [-22.9, +0.0]  p=0.0801  lost/gained 22/11  identical 63  displaced 96/96  grasped_before 0
+   per task cond/base: {'PutCarrotO': '9/10', 'PutEggplan': '11/15', 'PutSpoonOn': '11/15', 'StackGreen': '7/9'}
+exp10_deployed_t8_d6_seed0_pilot: 24/96 vs 49  diff -26.0 pp [-36.5, -15.6]  p=1.09e-05  lost/gained 29/4  identical 63  displaced 96/96  grasped_before 0
+   per task cond/base: {'PutCarrotO': '7/10', 'PutEggplan': '4/15', 'PutSpoonOn': '10/15', 'StackGreen': '3/9'}
+exp10_deployed_t16_d3_seed0_pilot: 45/96 vs 49  diff -4.2 pp [-11.5, +3.1]  p=0.424  lost/gained 9/5  identical 82  displaced 53/96  grasped_before 43
+   per task cond/base: {'PutCarrotO': '12/10', 'PutEggplan': '15/15', 'PutSpoonOn': '10/15', 'StackGreen': '8/9'}
+exp10_deployed_t16_d6_seed0_pilot: 39/96 vs 49  diff -10.4 pp [-17.7, -3.1]  p=0.0129  lost/gained 12/2  identical 82  displaced 53/96  grasped_before 43
+   per task cond/base: {'PutCarrotO': '8/10', 'PutEggplan': '14/15', 'PutSpoonOn': '9/15', 'StackGreen': '8/9'}
+##### /home/3295540/mimic-video/eval/bridge/experiment11_backbone/analyze_exp11.py
+EXIT=0
+| pair | success | diff vs deployed [95% CI] | McNemar p | lost / gained |
+|---|---|---|---|---|
+| deployed | 46/96 | — | — | — |
+| generic Cosmos | 1/96 | -46.9 pp [-55.2, -38.5] | 5.684e-14 | 45 / 0 |
+
+| task | deployed | generic | flags deployed | flags generic |
+|---|---|---|---|---|
+| PutCarrotOnPlateInScene-v0 | 9/24 | 1/24 | {'moved_correct_obj': 10, 'moved_wrong_obj': 0, 'is_src_obj_grasped': 9, 'consecutive_grasp': 9, 'src_on_target': 9} | {'moved_correct_obj': 6, 'moved_wrong_obj': 0, 'is_src_obj_grasped': 7, 'consecutive_grasp': 6, 'src_on_target': 1} |
+| PutEggplantInBasketScene-v0 | 21/24 | 0/24 | {'moved_correct_obj': 22, 'moved_wrong_obj': 0, 'is_src_obj_grasped': 21, 'consecutive_grasp': 21, 'src_on_target': 21} | {'moved_correct_obj': 3, 'moved_wrong_obj': 0, 'is_src_obj_grasped': 0, 'consecutive_grasp': 0, 'src_on_target': 0} |
+| PutSpoonOnTableClothInScene-v0 | 12/24 | 0/24 | {'moved_correct_obj': 14, 'moved_wrong_obj': 0, 'is_src_obj_grasped': 13, 'consecutive_grasp': 12, 'src_on_target': 12} | {'moved_correct_obj': 4, 'moved_wrong_obj': 0, 'is_src_obj_grasped': 3, 'consecutive_grasp': 2, 'src_on_target': 0} |
+| StackGreenCubeOnYellowCubeBakedTexInScene-v0 | 4/24 | 0/24 | {'moved_correct_obj': 18, 'moved_wrong_obj': 0, 'is_src_obj_grasped': 18, 'consecutive_grasp': 18, 'src_on_target': 4} | {'moved_correct_obj': 1, 'moved_wrong_obj': 0, 'is_src_obj_grasped': 1, 'consecutive_grasp': 1, 'src_on_target': 0} |
+##### /home/3295540/mimic-video/eval/bridge/experiment2_oracle/analyze_exp2.py
+EXIT=0
+episodes 96, decisions 1440, shape (5, 10), full future 384
+own vs executed, max abs (raw): 0.0
+available: {'noise2': 1440, 'own2': 1440, 'oracle': 1440, 'static': 1440, 'oracle_oth': 1380} non-finite: 0
+identical to own: {'noise2': 0, 'own2': 0, 'oracle': 0, 'static': 0, 'oracle_oth': 0}
+
+[all]
+| condition | n | rel: mean [95% CI] | median | p90 | p99 | max | cosine median |
+|---|---|---|---|---|---|---|---|
+| noise2 | 1440 | 26.1% [25.2, 27.0] | 25.2% | 50.8% | 79.9% | 105% | 0.971 |
+| own2 | 1440 | 8.4% [7.6, 9.3] | 4.3% | 18.7% | 67.5% | 114% | 0.999 |
+| oracle | 1440 | 10.4% [9.4, 11.7] | 5.6% | 22.3% | 74.3% | 124% | 0.999 |
+| static | 1440 | 26.4% [24.8, 28.0] | 17.2% | 69.0% | 105.2% | 123% | 0.986 |
+| oracle_oth | 1380 | 13.7% [12.3, 15.2] | 6.0% | 37.4% | 82.1% | 118% | 0.998 |
+paired by decision, rel(oracle) - rel(X):
+  oracle - own2: +2.0 pp [+1.2, +3.0], median +0.8, n=1440
+  oracle - noise2: -15.6 pp [-16.6, -14.7], median -15.4, n=1440
+  oracle - static: -16.0 pp [-17.3, -14.7], median -4.1, n=1440
+  oracle - oracle_oth: -3.4 pp [-4.5, -2.4], median +0.0, n=1380
+
+[full]
+| condition | n | rel: mean [95% CI] | median | p90 | p99 | max | cosine median |
+|---|---|---|---|---|---|---|---|
+| noise2 | 384 | 30.5% [29.3, 31.6] | 30.8% | 51.3% | 76.2% | 94% | 0.957 |
+| own2 | 384 | 8.3% [7.4, 9.2] | 4.6% | 20.0% | 51.6% | 67% | 0.999 |
+| oracle | 384 | 10.7% [9.6, 11.9] | 6.6% | 22.8% | 71.5% | 78% | 0.998 |
+| static | 384 | 43.1% [40.3, 45.6] | 41.7% | 94.9% | 107.2% | 108% | 0.910 |
+| oracle_oth | 368 | 13.8% [12.2, 15.5] | 8.4% | 32.2% | 73.0% | 77% | 0.997 |
+paired by decision, rel(oracle) - rel(X):
+  oracle - own2: +2.4 pp [+1.1, +3.7], median +1.0, n=384
+  oracle - noise2: -19.8 pp [-21.0, -18.6], median -20.9, n=384
+  oracle - static: -32.4 pp [-34.7, -29.9], median -28.6, n=384
+  oracle - oracle_oth: -3.0 pp [-4.4, -1.6], median -0.5, n=368
+
+by task (mean/median %):
+  PutCarrotOnPlateInScene-v0: noise2 31.0/28.7; own2 11.0/6.0; oracle 14.1/8.4; static 26.7/19.9; oracle_oth 15.8/7.4
+  PutEggplantInBasketScene-v0: noise2 18.3/8.8; own2 5.6/2.0; oracle 7.6/2.9; static 24.8/4.2; oracle_oth 9.4/3.3
+  PutSpoonOnTableClothInScene-v0: noise2 31.3/30.0; own2 11.1/5.9; oracle 12.8/7.7; static 28.8/20.7; oracle_oth 20.5/9.3
+  StackGreenCubeOnYellowCubeBakedTexInScene-v0: noise2 31.5/27.1; own2 8.8/4.8; oracle 10.1/5.5; static 27.1/18.8; oracle_oth 13.3/5.7
+
+by decision index (mean %): noise2 own2 oracle static oracle_oth
+  0-0: 32.8 9.2 10.9 41.9 11.8
+  1-2: 30.7 6.6 6.2 28.8 7.0
+  3-5: 29.9 11.0 10.8 30.2 14.4
+  6-11: 32.4 10.7 15.2 32.6 21.2
+  12-29: 4.4 2.2 3.3 3.7 3.0
+##### /home/3295540/mimic-video/eval/bridge/experiment6_7_swap/analyze_exp67.py
+EXIT=0
+Check: exp1 baseline 46/96 vs control 46/96, +0.0 pp [+0.0, +0.0], p = 1
+
+## Closed loop, paired with `control`
+
+| condition | point | n | control | condition | diff [95% CI] | McNemar p | Holm p | lost / gained |
+|---|---|---|---|---|---|---|---|---|
+| `own_m2` own future tokens, 2 decisions earlier | 6 | 96 | 46 | 1 | -46.9 pp [-55.2, -38.5] | 5.68e-14 | 3.98e-13 | 45 / 0 |
+| `own_m1` own future tokens, 1 decision earlier | 6 | 96 | 46 | 13 | -34.4 pp [-43.8, -25.0] | 1.02e-08 | 5.12e-08 | 35 / 2 |
+| `own_p1` own future tokens, 1 decision later (lookahead) | 6 | 96 | 46 | 13 | -34.4 pp [-44.8, -24.0] | 1.03e-07 | 4.1e-07 | 37 / 4 |
+| `own_p2` own future tokens, 2 decisions later (lookahead) | 6 | 96 | 46 | 0 | -47.9 pp [-56.2, -39.6] | 2.84e-14 | 2.56e-13 | 46 / 0 |
+| `bank_same_task` same task, another episode | 1 | 96 | 46 | 18 | -29.2 pp [-38.5, -19.8] | 2.46e-07 | 7.39e-07 | 30 / 2 |
+| `bank_other_task` same table, another task | 1 | 72 | 25 | 8 | -23.6 pp [-33.3, -13.9] | 0.000221 | 0.000443 | 19 / 2 |
+| `bank_other_scene` other scene | 1 | 96 | 46 | 0 | -47.9 pp [-56.2, -39.6] | 2.84e-14 | 2.56e-13 | 46 / 0 |
+| `real_static` current frame as the whole future (no future) | 6 | 96 | 46 | 1 | -46.9 pp [-55.2, -38.5] | 5.68e-14 | 3.98e-13 | 45 / 0 |
+| `real_0` true next 56 frames (oracle) | 6 | 96 | 46 | 44 | -2.1 pp [-10.4, +6.2] | 0.815 | 0.815 | 10 / 8 |
+
+## Single decision (same state, same decoder seed)
+
+| condition | episodes | decisions | d(donor, own) | floor d(own2, own) | donor − floor [95% CI] | future-token change donor / reseed | fallback | lookahead state diff | diag: lookahead tokens vs next decision (rel) | s / decision |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `control` | 96 | 1440 | 0.0000 | 0.1443 | -0.1443 [-0.1590, -0.1307] | 0.00 / 1.06 | 0.0% | — | — | 3.0 |
+| `own_m2` | 96 | 1440 | 0.6052 | 0.2042 | +0.4010 [+0.3528, +0.4512] | 0.24 / 1.07 | 13.3% | — | — | 3.0 |
+| `own_m1` | 96 | 1440 | 0.4708 | 0.1847 | +0.2861 [+0.2476, +0.3244] | 0.19 / 1.06 | 6.7% | — | — | 3.0 |
+| `own_p1` | 96 | 1440 | 0.5178 | 0.1391 | +0.3788 [+0.3289, +0.4299] | 0.19 / 1.06 | 0.0% | 0.00e+00 | — | 8.1 |
+| `own_p2` | 96 | 1440 | 0.6156 | 0.1310 | +0.4846 [+0.4119, +0.5595] | 0.24 / 1.06 | 0.0% | 0.00e+00 | — | 9.7 |
+| `bank_same_task` | 96 | 1440 | 0.7159 | 0.1611 | +0.5548 [+0.4643, +0.6447] | 0.31 / 1.06 | 0.0% | — | — | 5.3 |
+| `bank_other_task` | 72 | 864 | 0.9996 | 0.1971 | +0.8026 [+0.7173, +0.8859] | 0.38 / 1.07 | 0.0% | — | — | 5.2 |
+| `bank_other_scene` | 96 | 1440 | 1.2914 | 0.2277 | +1.0637 [+1.0032, +1.1245] | 0.71 / 1.07 | 20.0% | — | — | 5.5 |
+| `real_static` | 96 | 1440 | 0.9169 | 0.1665 | +0.7505 [+0.6867, +0.8130] | 0.48 / 1.07 | 0.0% | — | — | 4.3 |
+| `real_0` | 96 | 1440 | 0.1582 | 0.1262 | +0.0320 [+0.0164, +0.0491] | 0.42 / 1.06 | 0.0% | 0.00e+00 | — | 25.8 |
+##### /home/3295540/mimic-video/eval/bridge/experiment8_conflict/analyze_conflict.py
+EXIT=0
+### Single decisions: noise floor (same prompt, video seed 1 vs 0)
+
+| task | episodes | decisions | tokens (observed) | context change observed / future | d(AA2, AA) |
+|---|---|---|---|---|---|
+| Carrot | 24 | 288 | 19200 (2400) | 0.119 / 1.060 | 0.0913 [0.0674, 0.1193] |
+| Eggplant | 24 | 576 | 19200 (2400) | 0.122 / 1.048 | 0.0360 [0.0265, 0.0486] |
+| Spoon | 24 | 288 | 19200 (2400) | 0.127 / 1.067 | 0.0844 [0.0655, 0.1056] |
+| Stack | 24 | 288 | 19200 (2400) | 0.123 / 1.057 | 0.0576 [0.0497, 0.0654] |
+
+### Single decisions: prompt A vs. prompt B
+
+| task | B | context change observed / future | d(BB, AA) | d(AB, AA) | d(BA, BB) | follow(AB) | follow(BA) |
+|---|---|---|---|---|---|---|---|
+| Carrot | mirror: "put plate on carrot" | 0.082 / 0.246 | 0.173 [0.135, 0.218] | 0.169 [0.134, 0.211] | 0.171 [0.134, 0.215] | 0.860 [0.828, 0.892] | 0.861 [0.827, 0.894] |
+| Carrot | spoon: "put the spoon on the towel" | 0.081 / 0.204 | 0.126 [0.097, 0.160] | 0.122 [0.094, 0.156] | 0.121 [0.094, 0.153] | 0.847 [0.824, 0.870] | 0.845 [0.828, 0.862] |
+| Carrot | stack: "stack the green block on the yellow block" | 0.108 / 0.288 | 0.226 [0.185, 0.272] | 0.221 [0.181, 0.266] | 0.217 [0.178, 0.260] | 0.897 [0.878, 0.917] | 0.883 [0.864, 0.901] |
+| Carrot | eggplant: "put eggplant into yellow basket" | 0.083 / 0.223 | 0.133 [0.098, 0.175] | 0.133 [0.098, 0.175] | 0.129 [0.096, 0.170] | 0.838 [0.809, 0.868] | 0.829 [0.803, 0.855] |
+| Eggplant | mirror: "put yellow basket into eggplant" | 0.166 / 0.365 | 0.209 [0.199, 0.220] | 0.205 [0.194, 0.216] | 0.207 [0.197, 0.218] | 0.919 [0.913, 0.925] | 0.931 [0.926, 0.935] |
+| Eggplant | carrot: "put carrot on plate" | 0.098 / 0.291 | 0.232 [0.214, 0.247] | 0.231 [0.213, 0.246] | 0.231 [0.213, 0.247] | 0.927 [0.920, 0.933] | 0.934 [0.930, 0.938] |
+| Eggplant | spoon: "put the spoon on the towel" | 0.103 / 0.298 | 0.205 [0.191, 0.218] | 0.203 [0.188, 0.215] | 0.204 [0.189, 0.217] | 0.930 [0.921, 0.939] | 0.938 [0.932, 0.944] |
+| Eggplant | stack: "stack the green block on the yellow block" | 0.099 / 0.267 | 0.166 [0.151, 0.182] | 0.165 [0.149, 0.180] | 0.163 [0.148, 0.179] | 0.892 [0.872, 0.910] | 0.895 [0.875, 0.912] |
+| Spoon | mirror: "put the towel on the spoon" | 0.104 / 0.295 | 0.269 [0.224, 0.317] | 0.268 [0.223, 0.315] | 0.268 [0.224, 0.314] | 0.874 [0.847, 0.900] | 0.877 [0.848, 0.906] |
+| Spoon | carrot: "put carrot on plate" | 0.074 / 0.196 | 0.075 [0.057, 0.095] | 0.074 [0.056, 0.094] | 0.073 [0.056, 0.091] | 0.790 [0.767, 0.813] | 0.795 [0.775, 0.815] |
+| Spoon | stack: "stack the green block on the yellow block" | 0.083 / 0.254 | 0.119 [0.099, 0.139] | 0.120 [0.101, 0.140] | 0.120 [0.101, 0.141] | 0.832 [0.804, 0.860] | 0.826 [0.801, 0.851] |
+| Spoon | eggplant: "put eggplant into yellow basket" | 0.091 / 0.271 | 0.141 [0.110, 0.174] | 0.140 [0.110, 0.173] | 0.138 [0.108, 0.170] | 0.851 [0.831, 0.871] | 0.835 [0.812, 0.856] |
+| Stack | mirror: "stack the yellow block on the green block" | 0.091 / 0.276 | 0.259 [0.230, 0.288] | 0.256 [0.227, 0.285] | 0.259 [0.230, 0.288] | 0.905 [0.890, 0.921] | 0.911 [0.893, 0.926] |
+| Stack | carrot: "put carrot on plate" | 0.087 / 0.249 | 0.103 [0.090, 0.116] | 0.101 [0.088, 0.114] | 0.100 [0.088, 0.113] | 0.836 [0.822, 0.850] | 0.835 [0.822, 0.850] |
+| Stack | spoon: "put the spoon on the towel" | 0.071 / 0.239 | 0.096 [0.084, 0.109] | 0.093 [0.081, 0.105] | 0.094 [0.082, 0.106] | 0.830 [0.818, 0.843] | 0.836 [0.826, 0.847] |
+| Stack | eggplant: "put eggplant into yellow basket" | 0.068 / 0.204 | 0.065 [0.057, 0.075] | 0.062 [0.054, 0.071] | 0.062 [0.054, 0.070] | 0.801 [0.781, 0.819] | 0.798 [0.781, 0.816] |
+
+### Closed loop (alternative: mirror)
+
+| observed tokens from | future tokens from | episodes | success (task A) | moved A's object | moved the other object | grasped A's object |
+|---|---|---|---|---|---|---|
+| A | A | 96 | 46/96 | 64/96 | 0/96 | 61/96 |
+| A | B | 96 | 0/96 | 0/96 | 20/96 | 0/96 |
+| B | A | 96 | 48/96 | 69/96 | 0/96 | 68/96 |
+| B | B | 96 | 0/96 | 0/96 | 18/96 | 0/96 |
+
+| comparison | base | cond | diff [95% CI] | McNemar p |
+|---|---|---|---|---|
+| obs A/fut A → obs A/fut B | 46/96 | 0/96 | -47.9 pp [-56.2, -39.6] | 0.0000 |
+| obs B/fut B → obs B/fut A | 0/96 | 48/96 | +50.0 pp [+42.7, +57.3] | 0.0000 |
+| obs A/fut A → obs B/fut B | 46/96 | 0/96 | -47.9 pp [-56.2, -39.6] | 0.0000 |
+##### /home/3295540/mimic-video/eval/bridge/experiment9_depth/analyze_closed_loop.py
+EXIT=0
+| k | latency (s) | success | Wilson 95% | diff vs k=1 [95% CI] | McNemar p | moved correct obj | grasped |
+|---|---|---|---|---|---|---|---|
+| 0 | 0.82 | 43/96 = 44.8% | [35.2, 54.7] | -3.1 pp [-10.4, +3.1] | 0.5488 | 63/96 | 63/96 |
+| 1 | 1.36 | 46/96 = 47.9% | [38.2, 57.8] | — | — | 64/96 | 61/96 |
+| 2 | 1.89 | 47/96 = 49.0% | [39.2, 58.8] | +1.0 pp [-4.2, +6.2] | 1.0000 | 65/96 | 66/96 |
+| 4 | 2.95 | 41/96 = 42.7% | [33.3, 52.7] | -5.2 pp [-12.5, +2.1] | 0.2668 | 59/96 | 60/96 |
+| 8 | 5.09 | 30/96 = 31.2% | [22.9, 41.1] | -16.7 pp [-26.0, -7.3] | 0.0139 | 44/96 | 49/96 |
+| 16 | 9.30 | 9/96 = 9.4% | [5.0, 16.9] | -38.5 pp [-47.9, -29.2] | 0.0000 | 35/96 | 28/96 |
+
+| k | PutCarrotOnPlate | PutEggplantInBasket | PutSpoonOnTableCloth | StackGreenCubeOnYellowCubeBakedTex |
+|---|---|---|---|---|
+| 0 | 9/24 | 23/24 | 8/24 | 3/24 |
+| 1 | 9/24 | 21/24 | 12/24 | 4/24 |
+| 2 | 9/24 | 23/24 | 11/24 | 4/24 |
+| 4 | 9/24 | 16/24 | 12/24 | 4/24 |
+| 8 | 13/24 | 3/24 | 8/24 | 6/24 |
+| 16 | 3/24 | 1/24 | 3/24 | 2/24 |
+##### /home/3295540/LDA-1B/eval/robocasa/closed_loop/analyze_conflict.py
+EXIT=0
+
+| B | forecast change A→B | d(BB, AA) | d(AB, AA) | d(BA, BB) | follow(AB) | follow(BA) |
+|---|---|---|---|---|---|---|
+| can: "unlocked_waist: pick up the can, place it into the drawer and close the drawer" | 0.1650 [0.1610, 0.1687] | 0.0992 [0.0960, 0.1025] | 0.0017 [0.0013, 0.0023] | 0.0019 [0.0014, 0.0027] | 0.0143 [0.0132, 0.0157] | 0.0157 [0.0147, 0.0170] |
+| drawer: "unlocked_waist: close the drawer" | 0.1281 [0.1235, 0.1328] | 0.0401 [0.0374, 0.0430] | 0.0012 [0.0010, 0.0015] | 0.0014 [0.0011, 0.0017] | 0.0285 [0.0273, 0.0298] | 0.0301 [0.0288, 0.0315] |
+
+### Closed loop (B = can); text A / forecast A = wm_on
+
+#### wm_on vs cflABcan
+```
+paired episodes: 150 (only in one condition: 0)
+| scene set | n | wm_on | cflABcan |
+|---|---|---|---|
+| 1000 | 50 | 19/50 | 16/50 |
+| 2000 | 50 | 21/50 | 24/50 |
+| 3000 | 50 | 22/50 | 22/50 |
+wm_on: 62/150 = 41.3% [Wilson 95%: 33.8, 49.3]
+cflABcan: 62/150 = 41.3% [Wilson 95%: 33.8, 49.3]
+paired difference: +0.0 pp [stratified bootstrap 95%: -8.7, +8.7]
+discordant pairs: wm_on-only 23, cflABcan-only 23; exact McNemar p = 1.0000
+```
+#### wm_on vs cflBAcan
+```
+paired episodes: 150 (only in one condition: 0)
+| scene set | n | wm_on | cflBAcan |
+|---|---|---|---|
+| 1000 | 50 | 19/50 | 17/50 |
+| 2000 | 50 | 21/50 | 9/50 |
+| 3000 | 50 | 22/50 | 10/50 |
+wm_on: 62/150 = 41.3% [Wilson 95%: 33.8, 49.3]
+cflBAcan: 36/150 = 24.0% [Wilson 95%: 17.9, 31.4]
+paired difference: -17.3 pp [stratified bootstrap 95%: -27.3, -7.3]
+discordant pairs: wm_on-only 45, cflBAcan-only 19; exact McNemar p = 0.0016
+```
+#### wm_on vs cflBBcan
+```
+paired episodes: 150 (only in one condition: 0)
+| scene set | n | wm_on | cflBBcan |
+|---|---|---|---|
+| 1000 | 50 | 19/50 | 19/50 |
+| 2000 | 50 | 21/50 | 9/50 |
+| 3000 | 50 | 22/50 | 11/50 |
+wm_on: 62/150 = 41.3% [Wilson 95%: 33.8, 49.3]
+cflBBcan: 39/150 = 26.0% [Wilson 95%: 19.6, 33.6]
+paired difference: -15.3 pp [stratified bootstrap 95%: -24.7, -6.0]
+discordant pairs: wm_on-only 40, cflBBcan-only 17; exact McNemar p = 0.0032
+```
+#### cflBBcan vs cflBAcan
+```
+paired episodes: 150 (only in one condition: 0)
+| scene set | n | cflBBcan | cflBAcan |
+|---|---|---|---|
+| 1000 | 50 | 19/50 | 17/50 |
+| 2000 | 50 | 9/50 | 9/50 |
+| 3000 | 50 | 11/50 | 10/50 |
+cflBBcan: 39/150 = 26.0% [Wilson 95%: 19.6, 33.6]
+cflBAcan: 36/150 = 24.0% [Wilson 95%: 17.9, 31.4]
+paired difference: -2.0 pp [stratified bootstrap 95%: -8.0, +4.0]
+discordant pairs: cflBBcan-only 12, cflBAcan-only 9; exact McNemar p = 0.6636
+```
+##### /home/3295540/LDA-1B/eval/robocasa/closed_loop/analyze_point10.py
+EXIT=0
+| task | type | n | no forecast | forecast on | paired diff [95% CI] | discordant (no-fc only / fc only) | McNemar p | Holm p |
+|---|---|---|---|---|---|---|---|---|
+| CupToDrawer | place-and-close | 150 | 67/150 = 45% | 62/150 = 41% | -3.3 pp [-12.7, +6.0] | 29 / 24 | 0.583 | 1.000 |
+| PotatoToMicrowave | place-and-close | 50 | 19/50 = 38% | 22/50 = 44% | +6.0 pp [-8.0, +22.0] | 6 / 9 | 0.607 | 1.000 |
+| BottleToCabinet | place-and-close | 50 | 37/50 = 74% | 31/50 = 62% | -12.0 pp [-24.0, +0.0] | 8 / 2 | 0.109 | 0.656 |
+| PlateToBowl | pick-and-place | 50 | 26/50 = 52% | 25/50 = 50% | -2.0 pp [-20.0, +16.0] | 11 / 10 | 1.000 | 1.000 |
+| TrayToPot | pick-and-place | 50 | 19/50 = 38% | 21/50 = 42% | +4.0 pp [-10.0, +18.0] | 6 / 8 | 0.791 | 1.000 |
+| CuttingboardToBasket | pick-and-place | 50 | 30/50 = 60% | 27/50 = 54% | -6.0 pp [-26.0, +14.0] | 15 / 12 | 0.701 | 1.000 |
+
+| type | tasks | pairs | no forecast | forecast on | paired diff, task-weighted [95% CI] | discordant | McNemar p (pooled) |
+|---|---|---|---|---|---|---|---|
+| place-and-close | 3 | 250 | 123/250 = 49.2% | 115/250 = 46.0% | -3.1 pp [-10.2, +4.0] | 43 / 35 | 0.428 |
+| pick-and-place | 3 | 150 | 75/150 = 50.0% | 73/150 = 48.7% | -1.3 pp [-11.3, +8.7] | 32 / 30 | 0.899 |
+
+interaction (place-and-close effect - pick-and-place effect): -1.8 pp [bootstrap 95%: -14.2, +10.4], two-sided bootstrap p = 0.798
+##### /home/3295540/LDA-1B/eval/robocasa/experiment2_oracle/analyze_exp2.py
+EXIT=0
+episodes 150, decisions 9000, fallback 150, success 70/150
+
+| condition | n | rel: mean [95% CI] | median | p90 | p99 | max | share >1% | share >5% | vs wm_on: mean | motion units: median |
+|---|---|---|---|---|---|---|---|---|---|---|
+| policy2 | 8850 | 1.58% [1.47, 1.71] | 0.90% | 1.08% | 34.36% | 92.5% | 18.3% | 2.6% | 1.63% | 0.484 |
+| wm_on | 8850 | 0.22% [0.20, 0.25] | 0.14% | 0.18% | 0.73% | 47.3% | 0.7% | 0.4% | 0.00% | 0.068 |
+| wm_on2 | 8850 | 0.23% [0.20, 0.28] | 0.14% | 0.18% | 0.70% | 66.0% | 0.6% | 0.3% | 0.09% | 0.068 |
+| oracle | 8850 | 0.29% [0.25, 0.33] | 0.13% | 0.16% | 2.43% | 72.5% | 2.1% | 0.5% | 0.22% | 0.059 |
+| real0 | 8850 | 0.65% [0.58, 0.72] | 0.13% | 0.23% | 20.87% | 91.1% | 3.3% | 1.8% | 0.60% | 0.079 |
+| oracle_oth | 8496 | 0.50% [0.41, 0.61] | 0.15% | 0.27% | 7.57% | 113.5% | 2.9% | 1.4% | 0.48% | 0.084 |
+
+paired by decision (mean difference of rel, oracle minus X; positive = oracle farther from the policy):
+  oracle - wm_on: +0.065 pp [+0.032, +0.099], n=8850
+  oracle - real0: -0.359 pp [-0.432, -0.286], n=8850
+  oracle - policy2: -1.288 pp [-1.401, -1.194], n=8850
+  oracle - oracle_oth: -0.207 pp [-0.297, -0.134], n=8496
+
+by decision index (rel mean, %):  policy2 wm_on wm_on2 oracle real0 oracle_oth
+  0-4: 1.97 0.29 0.29 0.55 1.25 1.30
+  5-14: 3.23 0.38 0.44 0.55 2.22 0.94
+  15-29: 1.49 0.24 0.25 0.30 0.36 0.48
+  30-59: 0.98 0.15 0.15 0.14 0.15 0.21
+##### /home/3295540/LDA-1B/eval/robocasa/experiment6_7_swap/analyze_exp67.py
+EXIT=0
+Check: wm_on 56/150 vs control 62/150, +4.0 pp [-6.0, +14.0], p = 0.519
+
+## Closed loop, paired with `control`
+
+| condition | point | n | control | condition | diff [95% CI] | McNemar p | Holm p | lost / gained |
+|---|---|---|---|---|---|---|---|---|
+| `own_m2` own forecast, 2 decisions earlier | 6 | 150 | 62 | 66 | +2.7 pp [-3.3, +8.7] | 0.503 | 1 | 8 / 12 |
+| `own_m1` own forecast, 1 decision earlier | 6 | 150 | 62 | 57 | -3.3 pp [-10.0, +3.3] | 0.424 | 1 | 15 / 10 |
+| `own_p1` own forecast, 1 decision later (lookahead) | 6 | 150 | 62 | 56 | -4.0 pp [-12.0, +4.0] | 0.418 | 1 | 22 / 16 |
+| `own_p2` own forecast, 2 decisions later (lookahead) | 6 | 150 | 62 | 59 | -2.0 pp [-10.0, +6.0] | 0.743 | 1 | 20 / 17 |
+| `bank_same_task` same task, another scene of the set | 1 | 150 | 62 | 56 | -4.0 pp [-10.7, +2.7] | 0.362 | 1 | 18 / 12 |
+| `EXP8_AB` same scene, another task (Experiment 8, AB) | 1 | 150 | 62 | 62 | +0.0 pp [-8.7, +8.7] | 1 | 1 | 23 / 23 |
+| `bank_other_scene` other scene and task (milk to microwave) | 1 | 150 | 62 | 57 | -3.3 pp [-10.7, +4.0] | 0.487 | 1 | 19 / 14 |
+| `real_m12` real frame t-12 (previous decision) | 6 | 150 | 62 | 32 | -20.0 pp [-29.3, -10.7] | 7.33e-05 | 0.000953 | 43 / 13 |
+| `real_0` real frame t (now) | 6 | 150 | 62 | 35 | -18.0 pp [-26.0, -10.0] | 9.85e-05 | 0.00118 | 37 / 10 |
+| `real_p4` real frame t+4 | 6 | 150 | 62 | 49 | -8.7 pp [-16.7, -0.7] | 0.0596 | 0.655 | 27 / 14 |
+| `real_p16` real frame t+16 (trained horizon, oracle) | 6 | 150 | 62 | 52 | -6.7 pp [-14.0, +0.7] | 0.121 | 1 | 22 / 12 |
+| `real_p48` real frame t+48 | 6 | 150 | 62 | 52 | -6.7 pp [-14.7, +0.7] | 0.132 | 1 | 23 / 13 |
+| `real_p96` real frame t+96 | 6 | 150 | 62 | 57 | -3.3 pp [-12.7, +6.0] | 0.59 | 1 | 30 / 25 |
+
+## Single decision (same state, same action noise)
+
+| condition | episodes | decisions | d(donor, own) | floor d(own2, own) | donor − floor [95% CI] | token change donor / reseed | fallback | s / decision |
+|---|---|---|---|---|---|---|---|---|
+| `control` | 150 | 9000 | 0.0000 | 0.0023 | -0.0023 [-0.0027, -0.0019] | 0.00 / 0.30 | 0.0% | 0.96 |
+| `own_m2` | 150 | 9000 | 0.0029 | 0.0021 | +0.0008 [+0.0002, +0.0017] | 0.34 / 0.30 | 3.3% | 0.94 |
+| `own_m1` | 150 | 9000 | 0.0022 | 0.0020 | +0.0002 [-0.0001, +0.0004] | 0.32 / 0.30 | 1.7% | 0.97 |
+| `own_p1` | 150 | 9000 | 0.0028 | 0.0019 | +0.0008 [+0.0005, +0.0012] | 0.32 / 0.30 | 1.7% | 0.86 |
+| `own_p2` | 150 | 9000 | 0.0027 | 0.0018 | +0.0009 [+0.0006, +0.0012] | 0.34 / 0.29 | 3.3% | 0.86 |
+| `bank_same_task` | 150 | 9000 | 0.0045 | 0.0020 | +0.0025 [+0.0019, +0.0033] | 0.63 / 0.29 | 0.0% | 0.95 |
+| `bank_other_scene` | 150 | 9000 | 0.0046 | 0.0018 | +0.0027 [+0.0021, +0.0035] | 0.59 / 0.30 | 0.0% | 0.96 |
+| `real_m12` | 150 | 9000 | 0.0127 | 0.0023 | +0.0104 [+0.0090, +0.0120] | 0.45 / 0.30 | 1.7% | 0.95 |
+| `real_0` | 150 | 9000 | 0.0138 | 0.0025 | +0.0113 [+0.0097, +0.0133] | 0.44 / 0.30 | 0.0% | 0.97 |
+| `real_p4` | 150 | 9000 | 0.0154 | 0.0026 | +0.0127 [+0.0090, +0.0180] | 0.46 / 0.30 | 0.0% | 0.95 |
+| `real_p16` | 150 | 9000 | 0.0054 | 0.0019 | +0.0035 [+0.0030, +0.0041] | 0.45 / 0.29 | 1.7% | 0.95 |
+| `real_p48` | 150 | 9000 | 0.0083 | 0.0020 | +0.0064 [+0.0056, +0.0073] | 0.46 / 0.30 | 5.0% | 0.95 |
+| `real_p96` | 150 | 9000 | 0.0091 | 0.0019 | +0.0072 [+0.0065, +0.0080] | 0.47 / 0.30 | 11.7% | 0.96 |
+##### /home/3295540/LDA-1B/eval/bridge/experiment12_audit/analyze_closed_loop.py
+EXIT=0
+| wrapper / task | episodes | success | moved_correct_obj | moved_wrong_obj | is_src_obj_grasped | consecutive_grasp | src_on_target |
+|---|---|---|---|---|---|---|---|
+| fix/PutCarrotOnPlateInScene | 72 | 0 | 0 | 0 | 0 | 0 | 0 |
+| fix/PutEggplantInBasketScene | 72 | 0 | 10 | 0 | 1 | 0 | 0 |
+| fix/PutSpoonOnTableClothInScene | 72 | 0 | 0 | 0 | 0 | 0 | 0 |
+| fix/StackGreenCubeOnYellowCubeBakedTexInScene | 72 | 0 | 0 | 0 | 0 | 0 | 0 |
+| old/PutCarrotOnPlateInScene | 72 | 0 | 5 | 2 | 1 | 0 | 0 |
+| old/PutEggplantInBasketScene | 72 | 0 | 0 | 0 | 0 | 0 | 0 |
+| old/PutSpoonOnTableClothInScene | 72 | 0 | 4 | 1 | 2 | 1 | 0 |
+| old/StackGreenCubeOnYellowCubeBakedTexInScene | 72 | 0 | 0 | 2 | 0 | 0 | 0 |
+| fix/all | 288 | 0 | 10 | 0 | 1 | 0 | 0 |
+| old/all | 288 | 0 | 9 | 5 | 3 | 1 | 0 |
+##### git diff F1-VLA
+ M eval/bridge/experiment6_7_swap/exp67_summary.json
+ .../episode_006.npz                                | Bin 38910 -> 38948 bytes
+ .../episode_007.npz                                | Bin 38965 -> 38993 bytes
+ .../episode_008.npz                                | Bin 38885 -> 38951 bytes
+ .../episode_009.npz                                | Bin 38965 -> 38994 bytes
+ .../episode_010.npz                                | Bin 38962 -> 39006 bytes
+ .../episode_011.npz                                | Bin 38952 -> 39012 bytes
+ .../episode_012.npz                                | Bin 38977 -> 39028 bytes
+ .../episode_013.npz                                | Bin 38887 -> 38879 bytes
+ .../episode_014.npz                                | Bin 38941 -> 39012 bytes
+ .../episode_015.npz                                | Bin 38953 -> 38990 bytes
+ .../episode_016.npz                                | Bin 38894 -> 38897 bytes
+ .../episode_017.npz                                | Bin 38991 -> 39004 bytes
+ .../episode_018.npz                                | Bin 38947 -> 38950 bytes
+ .../episode_019.npz                                | Bin 38951 -> 38987 bytes
+ .../episode_020.npz                                | Bin 38901 -> 38912 bytes
+ .../episode_021.npz                                | Bin 38883 -> 38891 bytes
+ .../episode_022.npz                                | Bin 38944 -> 38966 bytes
+ .../episode_023.npz                                | Bin 38927 -> 38892 bytes
+ eval/bridge/experiment6_7_swap/exp67_summary.json  | 338 ++++++++++-----------
+ 97 files changed, 169 insertions(+), 169 deletions(-)
+##### git diff mimic-video
+ M eval/bridge/experiment1_ablation/closed_loop/jobs_round3.txt
+ eval/bridge/experiment1_ablation/closed_loop/jobs_round3.txt | 3 +++
+ 1 file changed, 3 insertions(+)
+##### git diff LDA-1B
+ M eval/robocasa/experiment6_7_swap/exp67_summary.json
+ eval/robocasa/experiment6_7_swap/exp67_summary.json | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
