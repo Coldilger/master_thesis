@@ -505,6 +505,23 @@ overfit. LDA-1B's MLP reads the future change better than ridge (+73% vs
 MLP matches its linear probe (+11% vs +12% current pose); mimic-video's falls
 below the constant predictor.
 
+*Other F1-VLA hidden states (2026-12-16).* To check that the F1-VLA null is
+not caused by the readout (30 forecast tokens compressed to 32 random
+directions each), the same 400 frames were re-extracted with the forecast
+tokens uncompressed (30 × 1024) and with the action expert's output at the
+action-chunk positions (first and last of the 10 denoising steps), and
+probed with the same cross-fitted probe. The full forecast tokens give the
+same null: future change +0.2% [−0.2, +0.6], conditional −0.3 points
+[−1.9, +1.4]. The action expert's hidden state does predict the next five
+steps of motion beyond the true current pose (conditional +29.1 points
+[+24.8, +33.3] at the first denoising step, +24.9 [+20.5, +29.1] at the
+last). This is a positive control, not evidence of foresight use: the action
+expert receives the robot state as input and its output is the action chunk
+for exactly these steps. It shows that the probe finds future-motion
+information where F1-VLA has it, and that this information is not readable
+from the forecast tokens the action expert attends to
+([details](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment5_erasure/README.md)).
+
 ### 5.6 LDA-1B and camera viewpoint
 Swapping RoboCasa's egocentric camera for a third-person one drops success
 from 48% to 0/50, with a self-occlusion caveat. This shows that a
