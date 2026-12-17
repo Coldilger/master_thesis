@@ -210,11 +210,11 @@ def rep_probing():
     probe, cross-fitted so every episode is held out once (4 folds by
     episode, 5 repeats), gain over the constant predictor, 95% CI by
     bootstrap over episodes. Third bar = the same probe fed the robot's TRUE
-    current pose instead of hidden states. LDA-1B: 16 episodes."""
+    current pose instead of hidden states. LDA-1B: 48 episodes (2026-12-17)."""
     labels = ["F1-VLA", "mimic-video", "LDA-1B"]
     vals = [[(5.0, -0.1, 9.6), (-0.0, -0.2, 0.2), (0.4, -1.2, 1.9)],
             [(-0.1, -4.9, 3.9), (0.0, -0.2, 0.3), (0.5, -1.1, 1.8)],
-            [(79.3, 74.2, 83.7), (56.8, 44.8, 67.0), (65.7, 52.6, 76.1)]]
+            [(86.3, 82.8, 88.8), (70.1, 64.8, 74.3), (68.9, 60.2, 75.8)]]
     alphas = [1.0, 0.55]
     names = ["current pose, from hidden states", "future pose change, from hidden states",
              "future pose change, from the true current pose (no model)"]

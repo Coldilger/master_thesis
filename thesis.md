@@ -429,10 +429,11 @@ repeats, 95% CI by bootstrap over episodes; `probe_ci.py`), F1-VLA's
 features carry little of the current pose (+5.0% over a constant predictor
 [−0.1, +9.6]), mimic-video's none (−0.1% [−4.9, +3.9]), and neither carries
 the future pose change (0.0% [−0.2, +0.2] and 0.0% [−0.2, +0.3]). LDA-1B's
-carry both (+79.3% [+74.2, +83.7] and +56.8% [+44.8, +67.0]; 16 episodes),
-but the true current pose alone predicts the future change at least as well
-(+65.7% [+52.6, +76.1]), and its future readout is implied by the current
-pose (§5.5). The single-split numbers reported first (F1-VLA +12.3%,
+carry both (+86.3% [+82.8, +88.8] and +70.1% [+64.8, +74.3]; 48 episodes),
+and the true current pose alone predicts the future change almost as well
+(+68.9% [+60.2, +75.8]); most of its future readout follows from the current
+pose, with a small remainder (§5.5). On the first 16 episodes the values were
++79.3%, +56.8% and +65.7%. The single-split numbers reported first (F1-VLA +12.3%,
 mimic-video +2.9%, LDA-1B +81.7% / +58.7%) came from one favourable split of
 the episodes and are superseded by these.
 
@@ -482,19 +483,27 @@ dimensions, 600 samples) also damages it, so the erasure alone is not
 decisive. The residual test is: the true current pose predicts the future
 change better (+66%) than the features (+59%), and what it leaves unexplained
 is barely readable from the features (+3%, one split). LDA-1B's hidden state
-therefore encodes where the body is, from which the next movement follows,
-rather than separate information about the future. On Bridge even the true
+therefore mostly encodes where the body is, from which the next movement
+follows; on 48 episodes a small remainder beyond the pose appears (below). On Bridge even the true
 current pose predicts the future change by only 2-3%, so for F1-VLA and
 mimic-video this target leaves little room to show future information.
 
 With intervals (cross-fitted as in §5.4), conditional probing with the
 linear probe gives F1-VLA −0.5 points [−1.9, +1.2], mimic-video −0.5
-[−1.8, +1.1] and LDA-1B −5.3 [−10.1, −1.2]: adding the features to the true
-current pose never helps and in LDA-1B significantly hurts. The residual
-version gives at most a percent or two (F1-VLA +0.3 [−0.1, +0.6], mimic-video
-+0.1 [−0.2, +0.4], LDA-1B +1.2 [+0.5, +2.3]).
+[−1.8, +1.1]: adding the features to the true current pose does not help
+(residual version F1-VLA +0.3 [−0.1, +0.6], mimic-video +0.1 [−0.2, +0.4]).
+For LDA-1B the answer depends on the sample size. On 16 episodes the
+features made the prediction worse (−5.3 [−10.1, −1.2]; residual +1.2
+[+0.5, +2.3]): too few episodes to fit 5120 inputs. On 48 episodes (32 more
+live RoboCasa episodes, scene seeds 7016–7047) they add a small, significant
+amount: +4.0 points [+0.4, +8.5], residual +10.0% [+7.3, +13.3]. So LDA-1B's
+hidden state holds a little information about the next movement beyond the
+current pose. What it is has not been tested: the model sees a short frame
+history, so the remainder may be the recent motion (velocity) rather than a
+forecast. The direct test is to condition on the current and the previous
+pose as well.
 
-A nonlinear probe gives the same answer (`mlp_probes.py`; two-layer MLP,
+A nonlinear probe gave the same answer as the linear one at the same sample size (LDA-1B: the first 16 episodes; `mlp_probes.py`; two-layer MLP,
 weight decay and epochs chosen by episode-grouped cross-validation on the
 training episodes, 3 initialisation seeds). In conditional probing (Hewitt et
 al., 2021), adding the features to the true current pose lowers the

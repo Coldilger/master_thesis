@@ -155,9 +155,9 @@ Thesis §5.3 ·
 
 ![Experiment 4](figures/fig_exp4_probing.png)
 
-Only LDA-1B's hidden state lets a probe recover the pose, current (+79%
-[74, 84]) and future (+57% [45, 67]), but the true current pose alone
-predicts the future change at least as well (+66% [53, 76]; Experiment 5).
+Only LDA-1B's hidden state lets a probe recover the pose, current (+86%
+[83, 89]) and future (+70% [65, 74]; 48 episodes), and the true current pose
+alone predicts the future change almost as well (+69% [60, 76]; Experiment 5).
 F1-VLA (+5% [−0.1, +9.6] / 0%) and mimic-video (0% / 0%) carry barely any of
 the current pose and none of the future. Every episode held out once, 95%
 CI by bootstrap over episodes (single-split numbers, +12% for F1-VLA and +3%
@@ -181,7 +181,11 @@ current pose implying the next movement: the true current pose alone predicts
 the future change by +66%, and the part it does not explain is readable from
 the features by only +3%. The last bar per model in the Experiment 4 figure
 shows this residual. A nonlinear (MLP) probe agrees: adding the features to the true current pose
-lowers the future gain in all three models (−4 to −8 points).
+lowers the future gain in all three models (−4 to −8 points; LDA-1B on 16
+episodes). *Update 2026-12-17:* on 48 LDA-1B episodes the linear conditional
+gain turns positive, +4.0 points [+0.4, +8.5] (residual +10%): a small amount
+of information about the next movement beyond the current pose, possibly the
+recent motion from the frame history; not yet tested which.
 In F1-VLA the full, uncompressed forecast tokens are null too (conditional
 −0.3 points), while the action expert's hidden state predicts the next five
 steps (+25 to +29 points beyond the true pose): a positive control, since its

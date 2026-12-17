@@ -74,14 +74,14 @@ facts to say. Detailed Q&A: `meeting_prep_2026-12-16.md`.
 - Status today: F1 49/60 runs done, LDA 9/15, mimic not started.
 
 ## 14 · Exp 4 — Probing
-- **Point:** only LDA's hidden state holds the pose, and its “future” readout is no better than the current pose alone.
+- **Point:** only LDA's hidden state holds the pose, and its “future” readout is barely better than the current pose alone.
 - F1 +5% current pose (CI touches 0), mimic 0; neither holds the future.
-- LDA: current +79%, future +57%; true current pose alone predicts the future +66% (hatched bar).
+- LDA (48 episodes): current +86%, future +70%; true current pose alone predicts the future +69% (hatched bar).
 - Every episode held out once; earlier single-split numbers were favourable and are superseded.
 
 ## 15 · Exp 5 — Erasure and conditional probing
-- **Point:** no model holds information about its future beyond its present state.
-- Conditional probing (Hewitt 2021): adding hidden states to the true pose never helps (F1 −0.5, mimic −0.5, LDA −5.3 points; MLP agrees).
+- **Point:** F1 and mimic hold no information about their future beyond the present state; LDA a little (updated 17.12).
+- Conditional probing (Hewitt 2021): adding hidden states to the true pose: F1 −0.5, mimic −0.5, LDA +4.0 [+0.4, +8.5] on 48 episodes (−5.3 on 16: too few episodes). LDA's remainder may be recent motion; untested.
 - New row (F1): full uncompressed forecast tokens — still null (−0.3). Action expert — +29 points: positive control (it gets the state and outputs the plan). The probe finds future information where it exists, just not in the forecast tokens.
 - So a causal “erase the future” test has no target.
 
