@@ -304,7 +304,7 @@ episodes. Status 2026-12-13: F1-VLA main runs (step 8, 6 cm, 288 episodes,
 5 conditions) are running. LDA-1B pilot (50 scenes, 2026-12-14): 6 cm at
 step 24, before any grasp (first grasp ≥ step 75), drops success from 48% to
 12%, 3 cm to 42%; at step 72 the moved cup lands in the hand, so it is not
-used. mimic-video waits for the decoder-seed check. Thesis §6.5 ·
+used. LDA-1B main runs (2026-12-18, 150 scenes): the move costs about 24 points with the forecast off or on; forecast on − off is −3.3 pp without the move and −2.0 pp with it (interaction +1.3 [−11.3, +14.0]); stale forecast − control −1.3 vs 0.0 pp (interaction +1.3 [−6.7, +9.3]). No sign that the forecast matters more after a displacement. mimic-video waits for the decoder-seed check. Thesis §6.5 ·
 [F1-VLA](https://github.com/Coldilger/F1-VLA/blob/bridge-finetune/eval/bridge/experiment10_displace/README.md) ·
 [LDA-1B](https://github.com/Coldilger/LDA-1B/blob/bridge-finetune/eval/robocasa/experiment10_displace/README.md)
 
@@ -361,7 +361,7 @@ five more trained tasks finds no forecast effect in either type. Thesis
 
 | Experiment | Question | Thesis |
 |---|---|---|
-| 10 — Object displacement | Is foresight useful when the robot has to adapt? | §6.5 — F1-VLA main runs running; LDA-1B pilot done (step 24, 6 cm: 48% → 12%); mimic-video after the seed check |
+| 10 — Object displacement | Is foresight useful when the robot has to adapt? | §6.5 — LDA-1B done: no forecast × displacement interaction (+1.3 pp [−11.3, +14.0]); F1-VLA main runs running; mimic-video after the seed check |
 | mimic-video decoder seeds | How typical is the one noise sample all mimic results use? | §4.1, §7.3 — 3 seeds measured |
 | Probe intercept | Are the −250% probe gains an artefact? | §5.4 — yes, all three: current pose F1-VLA +12%, mimic-video +3%, LDA-1B +82%; future −1%, 0%, +59% |
 

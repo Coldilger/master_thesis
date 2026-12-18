@@ -59,4 +59,6 @@ seeds.
 
 - F1-VLA: `eval/bridge/experiment10_displace/` (`displace.py`,
   `main_inference_displace.py`, `displace_closed_loop.slurm`).
-- mimic-video, LDA-1B: to follow.
+- LDA-1B: `eval/robocasa/experiment10_displace/` (`displace_rc.py`, `run_client_displace.py`,
+  `analyze_exp10.py`, `analyze_direction.py`); results in its README.
+- mimic-video: to follow.

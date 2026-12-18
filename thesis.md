@@ -963,6 +963,8 @@ is moved towards the hand account for most of the early contacts (12 of 25,
 1 success). Proposed setting for the main runs: step 24, 6 cm. mimic-video waits
 for the decoder-seed check.
 
+*LDA-1B main runs (2026-12-18, 150 cup scenes, step 24, 6 cm; the cup is moved in every scene).* The move costs about 24 points with the forecast off (44.7% → 20.0%) or on (41.3% → 18.0%). Forecast on − off: −3.3 pp [−12.7, +6.0] without the move, −2.0 pp [−10.0, +6.0] with it; interaction +1.3 pp [−11.3, +14.0]. Stale forecast − control: −1.3 pp [−7.3, +4.7] without the move, 0.0 pp [−4.7, +4.7] with it; interaction +1.3 pp [−6.7, +9.3]. The stale forecast was applied (46% away from the fresh one at the two stale decisions) but changes the action about as much as redrawing the forecast's own noise, and the hand moves towards the cup's new side by the same amount with it as with the fresh one (difference 0.00 cm [−0.01, +0.01]). So for LDA-1B there is no sign that the forecast matters more when the robot has to adapt. F1-VLA main runs: still running.
+
 ![Experiment 10, F1-VLA pilot](slides/fig/q7_exp10_pilot.png)
 
 *Figure: Experiment 10, F1-VLA pilot. Success after moving the object at step 8 or 16 by 3 or 6 cm. Grey: control, with a dashed line at its level; Wilson 95% intervals; above each bar its success and the paired difference to the control, or n.s.; faded bars are not significant.*
